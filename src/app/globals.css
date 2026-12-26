@@ -36,6 +36,7 @@
   --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-script: var(--font-sacramento), "Sacramento", cursive;
 }
 
 html,
@@ -59,10 +60,194 @@ body {
 .editorial-grain {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 45;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.dossier-dot-grid {
+  background-image: radial-gradient(rgba(22, 20, 19, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes helloFlourishDraw {
+  0% {
+    stroke-dashoffset: 280;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes helloWordRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(6px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.01);
+    filter: blur(3px);
+  }
+}
+
+@keyframes helloProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cursorRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes keywordPop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hello-flourish {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: helloFlourishDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.hello-word-cycle {
+  animation: helloWordRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hello-progress-bar {
+  transform-origin: left center;
+  animation: helloProgressFill 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.keyword-pop {
+  animation: keywordPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cursor-ripple {
+  animation: cursorRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.case-prose h2 {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.case-prose h3 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.case-prose p {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.case-prose ul,
+.case-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  color: var(--ink-secondary);
+}
+
+.case-prose ul {
+  list-style-type: disc;
+}
+
+.case-prose ol {
+  list-style-type: decimal;
+}
+
+.case-prose li {
+  line-height: 1.68;
+  margin-bottom: 0.45rem;
+}
+
+.case-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 0.12rem 0.38rem;
+  color: var(--ink-primary);
+}
+
+.case-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+
+.case-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.case-prose a {
+  color: var(--accent-crimson);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-prose blockquote {
+  border-left: 3px solid var(--accent-crimson);
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+  color: var(--ink-secondary);
+  font-style: italic;
 }
 
 @media (prefers-reduced-motion: reduce) {

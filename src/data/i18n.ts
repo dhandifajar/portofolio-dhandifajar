@@ -1,32 +1,63 @@
 import type { Locale } from "@/types/i18n";
 
 export interface Dictionary {
+  preloader: {
+    words: string[];
+    skipHint: string;
+  };
   nav: {
+    home: string;
     projects: string;
-    experience: string;
+    coreStack: string;
     about: string;
+    experience: string;
+    contact: string;
     cv: string;
-    openMenu: string;
-    closeMenu: string;
+    menu: string;
+    close: string;
+    navLabel: string;
+    socialsTitle: string;
+    downloadCv: string;
   };
   hero: {
     roleTag: string;
-    line2Prefix: string;
-    line2Keyword: string;
+    regionTag: string;
+    headlineLine1Sans: string;
+    headlineLine1Serif: string;
+    headlineLine2Prefix: string;
+    rotatingKeywords: string[];
+    keywordHint: string;
+    intro: string;
     downloadCv: string;
-    viewWorks: string;
+    selectedWorks: string;
     copyEmail: string;
     emailCopied: string;
-    location: string;
-    folderTab: string;
-    folderNote: string;
-    glassTag: string;
-    glassTitle: string;
+    ledgerRoleLabel: string;
+    ledgerRoleValue: string;
+    ledgerFocusLabel: string;
+    ledgerFocusValue: string;
+    ledgerProfilesLabel: string;
   };
-  capabilities: {
+  coreStack: {
     tag: string;
     titleSans: string;
     titleSerif: string;
+    indexStrip: string;
+    categoryMeta: {
+      number: string;
+      tag: string;
+      titleSans: string;
+      titleSerif: string;
+    }[];
+  };
+  about: {
+    tag: string;
+    titleSans: string;
+    titleSerif: string;
+    lanyardBadgeTag: string;
+    lanyardHint: string;
+    facts: { label: string; value: string }[];
+    principlesHeading: string;
   };
   works: {
     tag: string;
@@ -67,17 +98,13 @@ export interface Dictionary {
     timeline: string;
     previous: string;
     next: string;
+    galleryLabel: string;
   };
   experience: {
     tag: string;
     titleSans: string;
     titleSerif: string;
     educationTag: string;
-  };
-  about: {
-    tag: string;
-    titleSans: string;
-    titleSerif: string;
   };
   cta: {
     tag: string;
@@ -92,32 +119,68 @@ export interface Dictionary {
 
 export const dictionary: Record<Locale, Dictionary> = {
   en: {
+    preloader: {
+      words: ["hello", "halo", "bonjour"],
+      skipHint: "Click or press Esc to skip · plays once per session",
+    },
     nav: {
+      home: "Home",
       projects: "Projects",
+      coreStack: "Core Stack",
+      about: "About Me",
       experience: "Experience",
-      about: "About",
+      contact: "Contact",
       cv: "CV",
-      openMenu: "Open menu",
-      closeMenu: "Close menu",
+      menu: "Menu",
+      close: "Close",
+      navLabel: "[ NAVIGATION ]",
+      socialsTitle: "Connect",
+      downloadCv: "Download CV",
     },
     hero: {
-      roleTag: "[ FULLSTACK SWE ]",
-      line2Prefix: "building reliable",
-      line2Keyword: "systems.",
+      roleTag: "[ FULLSTACK SOFTWARE ENGINEER ]",
+      regionTag: "[ INDONESIA · WIB ]",
+      headlineLine1Sans: "Engineering",
+      headlineLine1Serif: "software",
+      headlineLine2Prefix: "that feels",
+      rotatingKeywords: ["effortless.", "reliable.", "scalable.", "memorable."],
+      keywordHint: "Click to cycle keyword",
+      intro:
+        "I'm Dhandi Fajar — a Fullstack Software Engineer turning complex backend architecture and modern frontends into fast, dependable web products.",
       downloadCv: "Download CV",
-      viewWorks: "View Selected Works",
+      selectedWorks: "Selected Works",
       copyEmail: "Copy Email",
       emailCopied: "Email copied!",
-      location: "Indonesia · Remote Ready",
-      folderTab: "[ 01 / FEATURED ]",
-      folderNote: "ISR · RLS · Zero lag",
-      glassTag: "[ ENGINEERING FOCUS ]",
-      glassTitle: "Fullstack & Web Performance",
+      ledgerRoleLabel: "ROLE",
+      ledgerRoleValue: "Fullstack SWE",
+      ledgerFocusLabel: "CORE FOCUS",
+      ledgerFocusValue: "TypeScript · Next.js · PostgreSQL",
+      ledgerProfilesLabel: "PROFILES",
     },
-    capabilities: {
-      tag: "[ CAPABILITIES ]",
+    coreStack: {
+      tag: "[ TECHNICAL ARSENAL ]",
       titleSans: "Core",
       titleSerif: "Stack",
+      indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS",
+      categoryMeta: [
+        { number: "01", tag: "[ 01 / FRONTEND ]", titleSans: "Frontend", titleSerif: "Engineering" },
+        { number: "02", tag: "[ 02 / BACKEND ]", titleSans: "Backend", titleSerif: "& APIs" },
+        { number: "03", tag: "[ 03 / DATABASE ]", titleSans: "Database", titleSerif: "& Data" },
+        { number: "04", tag: "[ 04 / TOOLS & DEVOPS ]", titleSans: "Tools", titleSerif: "& Workflow" },
+      ],
+    },
+    about: {
+      tag: "[ 02 / ABOUT ME ]",
+      titleSans: "The engineer",
+      titleSerif: "behind the craft",
+      lanyardBadgeTag: "[ ID-2026 · DRAG OR CLICK TO FLIP ]",
+      lanyardHint: "Drag, swing, or click the badge to flip",
+      facts: [
+        { label: "BASE", value: "Indonesia (WIB)" },
+        { label: "DISCIPLINE", value: "Fullstack SWE" },
+        { label: "APPROACH", value: "Product & Perf" },
+      ],
+      principlesHeading: "[ ENGINEERING PRINCIPLES ]",
     },
     works: {
       tag: "[ SELECTED ]",
@@ -126,7 +189,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       viewAll: "View all projects →",
       featuredTag: "[ 01 / FEATURED ]",
       readCaseStudy: "Read Case Study →",
-      emptyState: "Projects are being curated. Check back soon or update via /admin.",
+      emptyState: "Projects are being curated. Check back soon or add one via /admin.",
       coverSlot: "16:10 COVER SLOT",
     },
     archive: {
@@ -159,17 +222,13 @@ export const dictionary: Record<Locale, Dictionary> = {
       timeline: "YEAR",
       previous: "Previous",
       next: "Next",
+      galleryLabel: "[ PROJECT GALLERY ]",
     },
     experience: {
       tag: "[ TRACK RECORD ]",
       titleSans: "Work",
       titleSerif: "Experience",
       educationTag: "[ EDUCATION ]",
-    },
-    about: {
-      tag: "[ ABOUT ]",
-      titleSans: "How I",
-      titleSerif: "Work",
     },
     cta: {
       tag: "[ LET'S TALK ]",
@@ -183,32 +242,68 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
   },
   id: {
+    preloader: {
+      words: ["halo", "hello", "bonjour"],
+      skipHint: "Klik atau tekan Esc untuk lewati · tampil 1× per sesi",
+    },
     nav: {
+      home: "Beranda",
       projects: "Proyek",
+      coreStack: "Core Stack",
+      about: "Tentang Saya",
       experience: "Pengalaman",
-      about: "Tentang",
+      contact: "Kontak",
       cv: "CV",
-      openMenu: "Buka menu",
-      closeMenu: "Tutup menu",
+      menu: "Menu",
+      close: "Tutup",
+      navLabel: "[ NAVIGASI ]",
+      socialsTitle: "Terhubung",
+      downloadCv: "Unduh CV",
     },
     hero: {
-      roleTag: "[ FULLSTACK SWE ]",
-      line2Prefix: "membangun",
-      line2Keyword: "sistem.",
+      roleTag: "[ FULLSTACK SOFTWARE ENGINEER ]",
+      regionTag: "[ INDONESIA · WIB ]",
+      headlineLine1Sans: "Merancang",
+      headlineLine1Serif: "software",
+      headlineLine2Prefix: "yang terasa",
+      rotatingKeywords: ["mulus.", "andal.", "skalabel.", "berkesan."],
+      keywordHint: "Klik untuk ganti kata",
+      intro:
+        "Saya Dhandi Fajar — Fullstack Software Engineer yang merangkai arsitektur backend tangguh dan frontend modern menjadi produk web yang cepat dan andal.",
       downloadCv: "Unduh CV",
-      viewWorks: "Lihat Karya Pilihan",
+      selectedWorks: "Karya Pilihan",
       copyEmail: "Salin Email",
       emailCopied: "Email disalin!",
-      location: "Indonesia · Siap Remote",
-      folderTab: "[ 01 / UNGGULAN ]",
-      folderNote: "ISR · RLS · Tanpa lag",
-      glassTag: "[ FOKUS ENGINEERING ]",
-      glassTitle: "Fullstack & Performa Web",
+      ledgerRoleLabel: "PERAN",
+      ledgerRoleValue: "Fullstack SWE",
+      ledgerFocusLabel: "FOKUS UTAMA",
+      ledgerFocusValue: "TypeScript · Next.js · PostgreSQL",
+      ledgerProfilesLabel: "PROFIL",
     },
-    capabilities: {
-      tag: "[ KAPABILITAS ]",
-      titleSans: "Stack",
-      titleSerif: "Utama",
+    coreStack: {
+      tag: "[ ARSENAL TEKNIS ]",
+      titleSans: "Core",
+      titleSerif: "Stack",
+      indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS",
+      categoryMeta: [
+        { number: "01", tag: "[ 01 / FRONTEND ]", titleSans: "Frontend", titleSerif: "Engineering" },
+        { number: "02", tag: "[ 02 / BACKEND ]", titleSans: "Backend", titleSerif: "& API" },
+        { number: "03", tag: "[ 03 / DATABASE ]", titleSans: "Database", titleSerif: "& Data" },
+        { number: "04", tag: "[ 04 / TOOLS & DEVOPS ]", titleSans: "Tools", titleSerif: "& Workflow" },
+      ],
+    },
+    about: {
+      tag: "[ 02 / TENTANG SAYA ]",
+      titleSans: "Insinyur di balik",
+      titleSerif: "karyanya",
+      lanyardBadgeTag: "[ ID-2026 · GESER ATAU KLIK UNTUK BALIK ]",
+      lanyardHint: "Geser, ayunkan, atau klik kartu untuk membalik",
+      facts: [
+        { label: "BASIS", value: "Indonesia (WIB)" },
+        { label: "DISIPLIN", value: "Fullstack SWE" },
+        { label: "PENDEKATAN", value: "Produk & Performa" },
+      ],
+      principlesHeading: "[ PRINSIP ENGINEERING ]",
     },
     works: {
       tag: "[ PILIHAN ]",
@@ -250,17 +345,13 @@ export const dictionary: Record<Locale, Dictionary> = {
       timeline: "TAHUN",
       previous: "Sebelumnya",
       next: "Berikutnya",
+      galleryLabel: "[ GALERI PROYEK ]",
     },
     experience: {
       tag: "[ REKAM JEJAK ]",
       titleSans: "Pengalaman",
       titleSerif: "Kerja",
       educationTag: "[ PENDIDIKAN ]",
-    },
-    about: {
-      tag: "[ TENTANG ]",
-      titleSans: "Cara Saya",
-      titleSerif: "Bekerja",
     },
     cta: {
       tag: "[ MARI BERDISKUSI ]",
