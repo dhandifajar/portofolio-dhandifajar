@@ -19,7 +19,7 @@ export function SelectedWorksSection({
   const prefix = locale === "id" ? "/id" : "";
 
   return (
-    <section id="projects" className="py-14 sm:py-16">
+    <section id="projects" className="bg-[var(--bg-subtle)] py-16 sm:py-20">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-9 px-5 sm:px-8">
         <AnimatedContent distance={24} duration={0.6} threshold={0.12}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

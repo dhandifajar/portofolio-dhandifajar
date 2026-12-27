@@ -52,7 +52,7 @@ export function SelectedWorksStack({
           title;
         const cardSurface =
           idx === 1
-            ? "bg-[#F5F1EB] border-[var(--border-hairline)]"
+            ? "bg-[var(--bg-canvas)] border-[var(--border-hairline)]"
             : "bg-[var(--bg-surface)] border-[var(--border-hairline)]";
         const fallbackGradient =
           PREVIEW_GRADIENTS[idx % PREVIEW_GRADIENTS.length];

@@ -60,28 +60,68 @@ export async function HomeView({ locale }: HomeViewProps) {
 
       <main id="main-content" className="flex flex-1 flex-col">
         <HeroSection locale={locale} copy={copy.hero} settings={settings} />
-        <SectionDivider label={copy.dividers.stack} variant="blueprint" />
+        <SectionDivider
+          label={copy.dividers.stack}
+          variant="grand-horizon"
+          from="canvas"
+          to="subtle"
+        />
         <CoreStackSection locale={locale} copy={copy.coreStack} />
-        <SectionDivider label={copy.dividers.about} variant="perforated" />
+        <SectionDivider
+          label={copy.dividers.about}
+          variant="golden-drifts"
+          from="subtle"
+          to="canvas"
+        />
         <AboutSection locale={locale} copy={copy.about} />
-        <SectionDivider label={copy.dividers.works} variant="checker" />
+        <SectionDivider
+          label={copy.dividers.works}
+          variant="seigaiha-ridge"
+          from="canvas"
+          to="subtle"
+        />
         <SelectedWorksSection
           locale={locale}
           copy={copy.works}
           projects={featuredProjects}
         />
-        <SectionDivider label={copy.dividers.experience} variant="pulse" />
+        <SectionDivider
+          label={copy.dividers.experience}
+          variant="crimson-crest"
+          from="subtle"
+          to="canvas"
+        />
         <ExperienceSection locale={locale} copy={copy.experience} />
-        <SectionDivider label={copy.dividers.activity} variant="blueprint" />
+        <SectionDivider
+          label={copy.dividers.activity}
+          variant="seigaiha-ridge"
+          from="canvas"
+          to="canvas"
+          flip={true}
+          compact={true}
+        />
         <GithubActivitySection
           locale={locale}
           copy={copy.activity}
           data={githubActivity}
           githubUrl={settings.github_url}
         />
-        <SectionDivider label={copy.dividers.cta} variant="checker" />
+        <SectionDivider
+          label={copy.dividers.cta}
+          variant="golden-drifts"
+          from="canvas"
+          to="canvas"
+          flip={true}
+          compact={true}
+        />
         <AtmosphericCtaBanner copy={copy.bannerCta} />
-        <SectionDivider label={copy.dividers.contact} variant="perforated" />
+        <SectionDivider
+          label={copy.dividers.contact}
+          variant="crimson-crest"
+          from="canvas"
+          to="canvas"
+          compact={true}
+        />
         <ContactCtaSection
           locale={locale}
           copy={copy.cta}
