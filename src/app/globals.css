@@ -227,6 +227,62 @@ body {
   animation: footerAsteriskSpin 22s linear infinite;
 }
 
+@keyframes thermalPaperFeed {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  14% {
+    transform: translate3d(0, -84%, 0);
+  }
+  20% {
+    transform: translate3d(0, -82%, 0);
+  }
+  36% {
+    transform: translate3d(0, -62%, 0);
+  }
+  43% {
+    transform: translate3d(0, -59%, 0);
+  }
+  60% {
+    transform: translate3d(0, -37%, 0);
+  }
+  67% {
+    transform: translate3d(0, -34%, 0);
+  }
+  84% {
+    transform: translate3d(0, -13%, 0);
+  }
+  91% {
+    transform: translate3d(0, -10%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes thermalPrinterBuzz {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-0.6px, 0.4px, 0);
+  }
+  50% {
+    transform: translate3d(0.6px, -0.4px, 0);
+  }
+  75% {
+    transform: translate3d(-0.4px, -0.3px, 0);
+  }
+}
+
+.thermal-paper-feed {
+  animation: thermalPaperFeed 2.15s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.thermal-printer-buzz {
+  animation: thermalPrinterBuzz 0.14s linear infinite;
+}
+
 .case-prose h2 {
   font-family: var(--font-sans);
   font-size: 1.5rem;

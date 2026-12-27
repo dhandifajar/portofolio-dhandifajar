@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { ContactGlitchBackdrop } from "./ContactGlitchBackdrop";
 import { ThermalReceiptPrinter } from "./ThermalReceiptPrinter";
 import type { Dictionary } from "@/data/i18n";
 import type { Locale } from "@/types/i18n";
@@ -28,8 +29,14 @@ export function ContactCtaSection({
     <section id="contact" className="py-12">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <AnimatedContent distance={28} duration={0.7} threshold={0.12}>
-          <div className="grid grid-cols-1 items-center gap-10 rounded-[24px] border border-[#292524] bg-[#161413] p-8 sm:p-12 lg:grid-cols-12 lg:gap-12 text-[#FAF8F5]">
-          <div className="flex flex-col gap-6 lg:col-span-7">
+          <div className="relative overflow-hidden grid grid-cols-1 items-center gap-10 rounded-[24px] border border-[#292524] bg-[#161413] p-8 sm:p-12 lg:grid-cols-12 lg:gap-12 text-[#FAF8F5]">
+          <ContactGlitchBackdrop />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#161413]/90 via-[#161413]/72 to-[#161413]/45"
+          />
+
+          <div className="relative z-10 flex flex-col gap-6 lg:col-span-7">
             <span className="font-mono text-xs font-medium tracking-[0.06em] text-[#F27A5E]">
               {copy.tag}
             </span>
@@ -89,7 +96,7 @@ export function ContactCtaSection({
             </div>
           </div>
 
-          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+          <div className="relative z-10 flex justify-center lg:col-span-5 lg:justify-end">
             <ThermalReceiptPrinter
               email={settings.email}
               isOpenToWork={settings.is_open_to_work}

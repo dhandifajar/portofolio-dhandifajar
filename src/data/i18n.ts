@@ -134,7 +134,9 @@ export interface Dictionary {
     tornCopied: string;
     tornDone: string;
     print: string;
+    printing: string;
     reprint: string;
+    idlePrompt: string;
   };
   cta: {
     tag: string;
@@ -312,7 +314,9 @@ export const dictionary: Record<Locale, Dictionary> = {
       tornCopied: "Torn & email copied!",
       tornDone: "Receipt torn off!",
       print: "PRINT",
+      printing: "PRINTING...",
       reprint: "PRINT ANOTHER",
+      idlePrompt: "PRESS PRINT TO DISPENSE",
     },
     cta: {
       tag: "[ LET'S TALK ]",
@@ -495,7 +499,9 @@ export const dictionary: Record<Locale, Dictionary> = {
       tornCopied: "Disobek & email disalin!",
       tornDone: "Struk berhasil disobek!",
       print: "CETAK",
+      printing: "MENCETAK...",
       reprint: "CETAK ULANG",
+      idlePrompt: "TEKAN CETAK UNTUK KELUARKAN STRUK",
     },
     cta: {
       tag: "[ MARI BERDISKUSI ]",

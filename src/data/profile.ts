@@ -193,7 +193,7 @@ export const defaultSiteSettings: SiteSettingsRow = {
   is_open_to_work: true,
   availability_en: "Open to Work",
   availability_id: "Terbuka untuk Peluang Baru",
-  email: "jackyfarsy@gmail.com",
+  email: "dhandifajar@gmail.com",
   linkedin_url: null,
   github_url: "https://github.com/dhandifajar",
   cv_url_en: null,

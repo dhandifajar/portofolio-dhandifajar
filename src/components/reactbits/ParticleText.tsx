@@ -24,6 +24,7 @@ export interface ParticleTextProps {
   fontWeight?: number | string;
   fontFamily?: string;
   glow?: boolean;
+  fillRatio?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -130,6 +131,7 @@ const ParticleText = ({
   fontWeight = 800,
   fontFamily = 'inherit',
   glow = true,
+  fillRatio = 0.92,
   className = '',
   style
 }: ParticleTextProps) => {
@@ -160,7 +162,8 @@ const ParticleText = ({
       fontSize,
       fontWeight,
       fontFamily,
-      glow
+      glow,
+      fillRatio
     };
     wakeRef.current();
   });
@@ -211,7 +214,7 @@ const ParticleText = ({
       !s.fontFamily || s.fontFamily === 'inherit'
         ? window.getComputedStyle(container).fontFamily || 'sans-serif'
         : s.fontFamily;
-    const layoutKey = (s: Settings) => [s.text, s.fontSize, s.fontWeight, family(s), s.density].join('|');
+    const layoutKey = (s: Settings) => [s.text, s.fontSize, s.fontWeight, family(s), s.density, s.fillRatio].join('|');
     const sizeKey = () => {
       const rect = container.getBoundingClientRect();
       return `${Math.floor(rect.width)}x${Math.floor(rect.height)}@${Math.min(window.devicePixelRatio || 1, 2)}`;
@@ -615,12 +618,16 @@ const ParticleText = ({
       if (!offCtx) return;
 
       const content = String(s.text || ' ');
-      const maxTextWidth = nextWidth * 0.92;
+      const maxTextWidth = nextWidth * s.fillRatio;
       offCtx.font = font;
       let metrics = offCtx.measureText(content);
-      const measuredWidth = Math.max(1, metrics.width);
-      if (measuredWidth > maxTextWidth) {
-        resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / measuredWidth));
+      const measuredInkWidth = Math.max(
+        1,
+        (metrics.actualBoundingBoxLeft || 0) + (metrics.actualBoundingBoxRight || metrics.width)
+      );
+      const refWidth = s.fillRatio >= 0.95 ? measuredInkWidth : Math.max(1, metrics.width);
+      if (refWidth > maxTextWidth || s.fillRatio >= 0.95) {
+        resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / refWidth));
         font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
         await waitForFonts(font);
         if (currentBuild !== buildId || !alive) return;
@@ -662,7 +669,7 @@ const ParticleText = ({
         }
       }
 
-      const maxParticles = Math.max(900, Math.min(5200, Math.floor((nextWidth * nextHeight) / 90)));
+      const maxParticles = Math.max(900, Math.min(8000, Math.floor((nextWidth * nextHeight) / 65)));
       const stride = Math.max(1, Math.ceil(targets.length / maxParticles));
       const selected = targets.filter((_, index) => index % stride === 0);
       const intro = introPending && !reducedMotion;
