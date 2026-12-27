@@ -138,17 +138,28 @@ export function ThermalReceiptPrinter({
         <div className="h-2.5 w-full rounded-full border border-black/80 bg-[#0B0A09] shadow-inner" />
       </div>
 
-      {/* Output Tray */}
-      <div className="relative -mt-1.5 w-full max-w-[276px] overflow-hidden pb-2">
+      {/* Fixed-height Output Dispenser Bay (zero layout jump) */}
+      <div className="relative -mt-1.5 h-[396px] w-full max-w-[276px] overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-[#0E0D0C]/55 shadow-[inset_0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-[2px]">
         {status === "idle" && (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-b-2xl border-x border-b border-[#3A3532]/80 bg-[#141211]/95 px-5 py-8 text-center shadow-[0_14px_30px_rgba(0,0,0,0.35)]">
-            <span className="font-mono text-[9.5px] tracking-[0.1em] text-[#A8A29E]">
+          <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 px-5 text-center">
+            {/* Subtle 80mm paper alignment guide */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-3.5 inset-y-4 rounded-xl border border-dashed border-white/12"
+            >
+              <span className="absolute -top-px -left-px h-3 w-3 border-t-2 border-l-2 border-[#F27A5E]/55" />
+              <span className="absolute -top-px -right-px h-3 w-3 border-t-2 border-r-2 border-[#F27A5E]/55" />
+              <span className="absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-[#F27A5E]/55" />
+              <span className="absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-[#F27A5E]/55" />
+            </div>
+
+            <span className="relative z-10 font-mono text-[9.5px] tracking-[0.1em] text-[#A8A29E]">
               {copy.idlePrompt}
             </span>
             <button
               type="button"
               onClick={startPrint}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D9411E] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-white shadow-[0_10px_24px_-6px_rgba(217,65,30,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#B83214]"
+              className="relative z-10 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D9411E] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-white shadow-[0_10px_24px_-6px_rgba(217,65,30,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#B83214]"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>{copy.print}</span>
@@ -254,7 +265,7 @@ export function ThermalReceiptPrinter({
         )}
 
         {status === "torn" && (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-b-2xl border-x border-b border-[#3A3532]/80 bg-[#141211]/95 px-4 py-8 text-center shadow-[0_14px_30px_rgba(0,0,0,0.35)]">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#22C55E]/40 bg-[#15803D]/20 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#86EFAC]">
               <Check className="h-3.5 w-3.5" />
               <span>{copied ? copy.tornCopied : copy.tornDone}</span>

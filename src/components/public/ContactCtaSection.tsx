@@ -33,7 +33,7 @@ export function ContactCtaSection({
           <ContactGlitchBackdrop />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#161413]/90 via-[#161413]/72 to-[#161413]/45"
+            className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_24%_50%,rgba(22,20,19,0.66)_0%,rgba(22,20,19,0.24)_52%,rgba(22,20,19,0.06)_100%)]"
           />
 
           <div className="relative z-10 flex flex-col gap-6 lg:col-span-7">

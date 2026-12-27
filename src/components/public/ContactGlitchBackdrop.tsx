@@ -42,21 +42,21 @@ export function ContactGlitchBackdrop() {
     >
       {shouldMount && (
         <DynamicLetterGlitch
-          baseColor="#57534E"
-          glitchColors={["#A82414", "#D9411E", "#F27A5E"]}
-          fontSize={13}
-          spacing={0.65}
-          density={0.85}
-          baseOpacity={0.14}
-          glitchAmount={0.35}
-          speed={0.55}
+          baseColor="#A8A29E"
+          glitchColors={["#FAF8F5", "#F27A5E", "#D9411E", "#FF8A65"]}
+          fontSize={14}
+          spacing={0.55}
+          density={0.92}
+          baseOpacity={0.34}
+          glitchAmount={0.62}
+          speed={0.85}
           smooth={true}
           interactive={true}
-          cursorRadius={150}
+          cursorRadius={165}
           clickEffect="tear"
           flow={0.45}
-          edgeFade={0.14}
-          centerFade={0.28}
+          edgeFade={0.08}
+          centerFade={0.12}
           intro={true}
           lightMode={false}
           className="h-full w-full"
