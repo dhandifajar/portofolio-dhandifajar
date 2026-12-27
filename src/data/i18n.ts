@@ -145,10 +145,32 @@ export interface Dictionary {
     subtitle: string;
   };
   bannerCta: {
-    lines: string[];
-    button: string;
-    pagerLine1: string;
-    pagerLine2: string;
+    eyebrow: string;
+    titleSans: string;
+    titleSerif: string;
+    subtitle: string;
+    deliverablesLabel: string;
+    stackLabel: string;
+    bestForLabel: string;
+    sendEmailPrefix: string;
+    copyEmail: string;
+    copiedLabel: string;
+    downloadCv: string;
+    jumpPrinter: string;
+    modes: {
+      id: string;
+      number: string;
+      tab: string;
+      pagerLine1: string;
+      pagerLine2: string;
+      headline: string;
+      summary: string;
+      deliverables: string[];
+      stack: string[];
+      bestFor: string;
+      mailSubject: string;
+      mailBody: string;
+    }[];
   };
   footer: {
     closingNote: string;
@@ -334,10 +356,101 @@ export const dictionary: Record<Locale, Dictionary> = {
         "Open to Fullstack Software Engineer roles, technical discussions, and high-impact collaborations. Reach out directly — no forms required.",
     },
     bannerCta: {
-      lines: ["want to", "hear how", "I can", "help?"],
-      button: "Talk to me",
-      pagerLine1: "PING: DHANDI",
-      pagerLine2: "STATUS: OPEN",
+      eyebrow: "[ HOW I CAN HELP ]",
+      titleSans: "Want to hear how",
+      titleSerif: "I can help?",
+      subtitle:
+        "Pick a role or problem below to see concrete deliverables, relevant stack, and open a pre-filled message in one click.",
+      deliverablesLabel: "KEY DELIVERABLES",
+      stackLabel: "CORE STACK",
+      bestForLabel: "BEST FOR",
+      sendEmailPrefix: "Discuss",
+      copyEmail: "Copy Email",
+      copiedLabel: "Copied!",
+      downloadCv: "Download CV",
+      jumpPrinter: "Contact card below",
+      modes: [
+        {
+          id: "fulltime",
+          number: "01",
+          tab: "Full-Time SWE",
+          pagerLine1: "MODE: 01/SWE",
+          pagerLine2: "STATUS: OPEN",
+          headline: "End-to-end ownership from schema to UI.",
+          summary:
+            "Plug straight into a product engineering team — translating specs into clean database models, resilient APIs, and accessible interfaces.",
+          deliverables: [
+            "Fullstack feature delivery with strict TypeScript contracts",
+            "Clean PR reviews, maintainable architecture, and automated checks",
+            "Close collaboration with Product, Design, and QA teams",
+          ],
+          stack: ["TypeScript", "Next.js", "Node.js", "PostgreSQL"],
+          bestFor: "Hiring teams & engineering leads",
+          mailSubject: "Fullstack SWE Opportunity — Dhandi Fajar",
+          mailBody:
+            "Hi Dhandi,\n\nWe're hiring for a Fullstack Software Engineer role and would love to schedule a quick chat.\n\nRole / Team:\nLocation / Mode:\n",
+        },
+        {
+          id: "mvp",
+          number: "02",
+          tab: "Web App & MVP",
+          pagerLine1: "MODE: 02/MVP",
+          pagerLine2: "READY TO SHIP",
+          headline: "Production web apps built to scale from day one.",
+          summary:
+            "Turn product ideas into fast, bilingual web platforms with authentication, admin CMS workflows, and clean media handling.",
+          deliverables: [
+            "App Router storefront paired with a secured admin dashboard",
+            "Authentication, Role/RLS guardrails, and file upload pipelines",
+            "Responsive editorial UI tuned for Core Web Vitals",
+          ],
+          stack: ["Next.js App Router", "Tailwind CSS", "Supabase", "Zod"],
+          bestFor: "Founders & product builders",
+          mailSubject: "Web App / MVP Collaboration — Dhandi Fajar",
+          mailBody:
+            "Hi Dhandi,\n\nI'd like to discuss building a web app / MVP together.\n\nProject summary:\nTarget timeline:\n",
+        },
+        {
+          id: "backend",
+          number: "03",
+          tab: "Backend & API",
+          pagerLine1: "MODE: 03/API",
+          pagerLine2: "DATA & AUTH",
+          headline: "Resilient APIs, clean schemas, and tight security.",
+          summary:
+            "Design predictable server logic, relational PostgreSQL migrations, indexing, and low-latency caching that hold up in production.",
+          deliverables: [
+            "Validated REST / GraphQL endpoints with clear error contracts",
+            "Normalized PostgreSQL schemas, migrations, and RLS policies",
+            "Caching layers, background jobs, and Dockerized local parity",
+          ],
+          stack: ["Node.js", "PostgreSQL", "Redis", "Docker"],
+          bestFor: "Systems & backend reliability",
+          mailSubject: "Backend & API Architecture — Dhandi Fajar",
+          mailBody:
+            "Hi Dhandi,\n\nWe need help designing or hardening our backend / API layer.\n\nCurrent stack:\nMain challenge:\n",
+        },
+        {
+          id: "perf",
+          number: "04",
+          tab: "Perf & SEO Audit",
+          pagerLine1: "MODE: 04/PERF",
+          pagerLine2: "CWV & A11Y",
+          headline: "Faster loads, cleaner rendering, stronger discoverability.",
+          summary:
+            "Diagnose slow bundles, caching bottlenecks, and metadata gaps so pages feel instant to users and clear to search engines.",
+          deliverables: [
+            "Core Web Vitals audit (LCP, CLS, INP) with prioritized fixes",
+            "RSC / ISR cache strategy to cut unnecessary client JavaScript",
+            "Technical SEO (canonical, hreflang, JSON-LD, sitemap) & WCAG AA",
+          ],
+          stack: ["Core Web Vitals", "ISR / Caching", "Technical SEO", "WCAG AA"],
+          bestFor: "Existing Next.js / React apps",
+          mailSubject: "Performance & SEO Audit — Dhandi Fajar",
+          mailBody:
+            "Hi Dhandi,\n\nWe'd love a performance, caching, or SEO review on our web app.\n\nSite URL:\nMain concern:\n",
+        },
+      ],
     },
     footer: {
       closingNote:
@@ -528,10 +641,101 @@ export const dictionary: Record<Locale, Dictionary> = {
         "Terbuka untuk posisi Fullstack Software Engineer, diskusi teknis, dan kolaborasi berdampak tinggi. Hubungi langsung tanpa formulir panjang.",
     },
     bannerCta: {
-      lines: ["ingin tahu", "bagaimana", "saya bisa", "membantu?"],
-      button: "Hubungi saya",
-      pagerLine1: "PING: DHANDI",
-      pagerLine2: "STATUS: SIAP",
+      eyebrow: "[ BAGAIMANA SAYA MEMBANTU ]",
+      titleSans: "Ingin tahu bagaimana",
+      titleSerif: "saya bisa membantu?",
+      subtitle:
+        "Pilih peran atau kebutuhan di bawah untuk melihat hasil kerja nyata, stack yang relevan, dan buka draf email siap kirim dalam satu klik.",
+      deliverablesLabel: "CAKUPAN KONTRIBUSI",
+      stackLabel: "CORE STACK",
+      bestForLabel: "COCOK UNTUK",
+      sendEmailPrefix: "Diskusikan",
+      copyEmail: "Salin Email",
+      copiedLabel: "Disalin!",
+      downloadCv: "Unduh CV",
+      jumpPrinter: "Kartu kontak di bawah",
+      modes: [
+        {
+          id: "fulltime",
+          number: "01",
+          tab: "Full-Time SWE",
+          pagerLine1: "MODE: 01/SWE",
+          pagerLine2: "STATUS: SIAP",
+          headline: "Kepemilikan fitur end-to-end dari skema sampai UI.",
+          summary:
+            "Langsung siap berkontribusi di tim engineering produk — menerjemahkan kebutuhan menjadi model database rapi, API andal, dan antarmuka aksesibel.",
+          deliverables: [
+            "Pengembangan fitur fullstack dengan kontrak TypeScript ketat",
+            "PR review rapi, arsitektur mudah dirawat, dan pengecekan otomatis",
+            "Kolaborasi dekat dengan tim Produk, Desain, dan QA",
+          ],
+          stack: ["TypeScript", "Next.js", "Node.js", "PostgreSQL"],
+          bestFor: "Tim rekrutmen & engineering lead",
+          mailSubject: "Peluang Fullstack SWE — Dhandi Fajar",
+          mailBody:
+            "Halo Dhandi,\n\nKami sedang membuka posisi Fullstack Software Engineer dan ingin menjadwalkan obrolan singkat.\n\nPeran / Tim:\nLokasi / Sistem kerja:\n",
+        },
+        {
+          id: "mvp",
+          number: "02",
+          tab: "Web App & MVP",
+          pagerLine1: "MODE: 02/MVP",
+          pagerLine2: "SIAP RILIS",
+          headline: "Aplikasi web produksi yang rapi dan siap berkembang.",
+          summary:
+            "Mengubah ide produk menjadi platform web cepat (termasuk dwibahasa) lengkap dengan autentikasi, dashboard admin CMS, dan manajemen media.",
+          deliverables: [
+            "Storefront App Router terpisah dari dashboard admin yang aman",
+            "Alur login, otorisasi RLS, dan upload file terstruktur",
+            "UI responsif editorial yang dioptimasi untuk Core Web Vitals",
+          ],
+          stack: ["Next.js App Router", "Tailwind CSS", "Supabase", "Zod"],
+          bestFor: "Founder & product builder",
+          mailSubject: "Kolaborasi Web App / MVP — Dhandi Fajar",
+          mailBody:
+            "Halo Dhandi,\n\nSaya ingin mendiskusikan pembuatan web app / MVP bersama.\n\nRingkasan proyek:\nTarget waktu:\n",
+        },
+        {
+          id: "backend",
+          number: "03",
+          tab: "Backend & API",
+          pagerLine1: "MODE: 03/API",
+          pagerLine2: "DATA & AUTH",
+          headline: "API tangguh, skema bersih, dan keamanan ketat.",
+          summary:
+            "Merancang logika server terukur, migrasi relasional PostgreSQL, indexing, serta caching latensi rendah yang tahan di produksi.",
+          deliverables: [
+            "Endpoint REST / GraphQL tervalidasi dengan kontrak error jelas",
+            "Skema PostgreSQL ternormalisasi, migrasi, dan policy RLS",
+            "Layer caching, background jobs, dan lingkungan Docker rapi",
+          ],
+          stack: ["Node.js", "PostgreSQL", "Redis", "Docker"],
+          bestFor: "Keandalan sistem & backend",
+          mailSubject: "Arsitektur Backend & API — Dhandi Fajar",
+          mailBody:
+            "Halo Dhandi,\n\nKami membutuhkan bantuan untuk merancang atau memperkuat layer backend / API.\n\nStack saat ini:\nTantangan utama:\n",
+        },
+        {
+          id: "perf",
+          number: "04",
+          tab: "Perf & SEO Audit",
+          pagerLine1: "MODE: 04/PERF",
+          pagerLine2: "CWV & A11Y",
+          headline: "Loading lebih cepat, rendering ringan, SEO lebih kuat.",
+          summary:
+            "Menelusuri bundle berat, bottleneck caching, dan celah metadata agar halaman terasa instan bagi pengunjung serta ramah mesin pencari.",
+          deliverables: [
+            "Audit Core Web Vitals (LCP, CLS, INP) dengan prioritas perbaikan",
+            "Strategi caching RSC / ISR untuk memangkas JS di sisi browser",
+            "SEO teknis (canonical, hreflang, JSON-LD, sitemap) & WCAG AA",
+          ],
+          stack: ["Core Web Vitals", "ISR / Caching", "Technical SEO", "WCAG AA"],
+          bestFor: "Aplikasi Next.js / React eksisting",
+          mailSubject: "Audit Performa & SEO — Dhandi Fajar",
+          mailBody:
+            "Halo Dhandi,\n\nKami ingin melakukan review performa, caching, atau SEO pada aplikasi web kami.\n\nURL situs:\nKendala utama:\n",
+        },
+      ],
     },
     footer: {
       closingNote:

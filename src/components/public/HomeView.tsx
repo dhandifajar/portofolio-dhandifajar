@@ -106,11 +106,15 @@ export async function HomeView({ locale }: HomeViewProps) {
         />
         <SectionDivider
           label={copy.dividers.cta}
-          theme="sky-sun"
+          theme="terracotta-gold"
           from="canvas"
           to="canvas"
         />
-        <AtmosphericCtaBanner copy={copy.bannerCta} />
+        <AtmosphericCtaBanner
+          copy={copy.bannerCta}
+          email={settings.email}
+          cvUrl={cvUrl}
+        />
         <SectionDivider
           label={copy.dividers.contact}
           theme="crimson-obsidian"
