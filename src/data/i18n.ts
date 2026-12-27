@@ -11,6 +11,7 @@ export interface Dictionary {
     coreStack: string;
     about: string;
     experience: string;
+    activity: string;
     contact: string;
     cv: string;
     menu: string;
@@ -106,14 +107,58 @@ export interface Dictionary {
     titleSerif: string;
     educationTag: string;
   };
+  activity: {
+    tag: string;
+    titleSans: string;
+    titleSerif: string;
+    subtitle: string;
+    last12Months: string;
+    contributionsLabel: string;
+    contributionSingular: string;
+    contributionPlural: string;
+    inLast12: string;
+    inYear: string;
+    emptyNotice: string;
+  };
+  receipt: {
+    headerSub: string;
+    role: string;
+    status: string;
+    open: string;
+    busy: string;
+    total: string;
+    ready: string;
+    tearHint: string;
+    tornCopied: string;
+    tornDone: string;
+    print: string;
+    reprint: string;
+  };
   cta: {
     tag: string;
     titleSans: string;
     titleSerif: string;
     subtitle: string;
   };
+  bannerCta: {
+    lines: string[];
+    button: string;
+    pagerLine1: string;
+    pagerLine2: string;
+  };
   footer: {
     builtWith: string;
+    particleHint: string;
+    navHeading: string;
+    connectHeading: string;
+    sayHiTitle: string;
+    sayHiSubtitle: string;
+    sayHiCta: string;
+    statusOpen: string;
+    statusBusy: string;
+    backToTop: string;
+    mascotAria: string;
+    mascotQuips: string[];
   };
 }
 
@@ -129,6 +174,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       coreStack: "Core Stack",
       about: "About Me",
       experience: "Experience",
+      activity: "Activity",
       contact: "Contact",
       cv: "CV",
       menu: "Menu",
@@ -144,7 +190,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       headlineLine1Serif: "software",
       headlineLine2Prefix: "that feels",
       rotatingKeywords: ["effortless.", "reliable.", "scalable.", "memorable."],
-      keywordHint: "Click to cycle keyword",
+      keywordHint: "Hover letters or click to cycle",
       intro:
         "I'm Dhandi Fajar — a Fullstack Software Engineer turning complex backend architecture and modern frontends into fast, dependable web products.",
       downloadCv: "Download CV",
@@ -230,6 +276,34 @@ export const dictionary: Record<Locale, Dictionary> = {
       titleSerif: "Experience",
       educationTag: "[ EDUCATION ]",
     },
+    activity: {
+      tag: "[ 05 / ACTIVITY ]",
+      titleSans: "Code footprint",
+      titleSerif: "on GitHub",
+      subtitle:
+        "Each bar represents a single day of public GitHub commits. Taller bars mean heavier shipping days.",
+      last12Months: "Last 12 mo",
+      contributionsLabel: "contributions",
+      contributionSingular: "contribution",
+      contributionPlural: "contributions",
+      inLast12: "in the last 12 months",
+      inYear: "in",
+      emptyNotice: "Offline fallback — connect network to load live data",
+    },
+    receipt: {
+      headerSub: "CANDIDATE SUMMARY · #2026-01",
+      role: "ROLE",
+      status: "STATUS",
+      open: "OPEN TO WORK",
+      busy: "AVAILABLE SOON",
+      total: "SUMMARY",
+      ready: "READY TO SHIP",
+      tearHint: "TEAR OFF TO COPY EMAIL",
+      tornCopied: "Torn & email copied!",
+      tornDone: "Receipt torn off!",
+      print: "PRINT",
+      reprint: "PRINT ANOTHER",
+    },
     cta: {
       tag: "[ LET'S TALK ]",
       titleSans: "Let's build something",
@@ -237,8 +311,31 @@ export const dictionary: Record<Locale, Dictionary> = {
       subtitle:
         "Open to Fullstack Software Engineer roles, technical discussions, and high-impact collaborations. Reach out directly — no forms required.",
     },
+    bannerCta: {
+      lines: ["want to", "hear how", "I can", "help?"],
+      button: "Talk to me",
+      pagerLine1: "PING: DHANDI",
+      pagerLine2: "STATUS: OPEN",
+    },
     footer: {
       builtWith: "[ Built with Next.js & Supabase ]",
+      particleHint: "[ HOVER TO SCATTER · CLICK TO BURST ]",
+      navHeading: "Navigation",
+      connectHeading: "Connect",
+      sayHiTitle: "Say Hi!",
+      sayHiSubtitle: "Interested in working together or hiring a Fullstack SWE?",
+      sayHiCta: "Let's Talk",
+      statusOpen: "Open to work · Indonesia (WIB)",
+      statusBusy: "Available soon · Indonesia (WIB)",
+      backToTop: "Back to top ↑",
+      mascotAria: "Interactive ASCII mascot peeking over the footer — click to say hi",
+      mascotQuips: [
+        "psst... click DHANDI ↓",
+        "hi recruiter! 👋",
+        "open to work · 2026",
+        "0 bugs (probably)",
+        "shipped with care ✦",
+      ],
     },
   },
   id: {
@@ -252,6 +349,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       coreStack: "Core Stack",
       about: "Tentang Saya",
       experience: "Pengalaman",
+      activity: "Aktivitas",
       contact: "Kontak",
       cv: "CV",
       menu: "Menu",
@@ -267,7 +365,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       headlineLine1Serif: "software",
       headlineLine2Prefix: "yang terasa",
       rotatingKeywords: ["mulus.", "andal.", "skalabel.", "berkesan."],
-      keywordHint: "Klik untuk ganti kata",
+      keywordHint: "Arahkan kursor atau klik untuk ganti kata",
       intro:
         "Saya Dhandi Fajar — Fullstack Software Engineer yang merangkai arsitektur backend tangguh dan frontend modern menjadi produk web yang cepat dan andal.",
       downloadCv: "Unduh CV",
@@ -353,6 +451,34 @@ export const dictionary: Record<Locale, Dictionary> = {
       titleSerif: "Kerja",
       educationTag: "[ PENDIDIKAN ]",
     },
+    activity: {
+      tag: "[ 05 / AKTIVITAS ]",
+      titleSans: "Jejak kode",
+      titleSerif: "di GitHub",
+      subtitle:
+        "Setiap balok mewakili satu hari kontribusi publik di GitHub. Makin tinggi baloknya, makin aktif hari tersebut.",
+      last12Months: "12 bulan",
+      contributionsLabel: "kontribusi",
+      contributionSingular: "kontribusi",
+      contributionPlural: "kontribusi",
+      inLast12: "dalam 12 bulan terakhir",
+      inYear: "pada tahun",
+      emptyNotice: "Mode offline — sambungkan internet untuk memuat data live",
+    },
+    receipt: {
+      headerSub: "RINGKASAN KANDIDAT · #2026-01",
+      role: "PERAN",
+      status: "STATUS",
+      open: "OPEN TO WORK",
+      busy: "SEGERA TERSEDIA",
+      total: "RINGKASAN",
+      ready: "SIAP KONTRIBUSI",
+      tearHint: "ROBEK UNTUK SALIN EMAIL",
+      tornCopied: "Disobek & email disalin!",
+      tornDone: "Struk berhasil disobek!",
+      print: "CETAK",
+      reprint: "CETAK ULANG",
+    },
     cta: {
       tag: "[ MARI BERDISKUSI ]",
       titleSans: "Bangun sistem yang",
@@ -360,8 +486,31 @@ export const dictionary: Record<Locale, Dictionary> = {
       subtitle:
         "Terbuka untuk posisi Fullstack Software Engineer, diskusi teknis, dan kolaborasi berdampak tinggi. Hubungi langsung tanpa formulir panjang.",
     },
+    bannerCta: {
+      lines: ["ingin tahu", "bagaimana", "saya bisa", "membantu?"],
+      button: "Hubungi saya",
+      pagerLine1: "PING: DHANDI",
+      pagerLine2: "STATUS: SIAP",
+    },
     footer: {
       builtWith: "[ Dibangun dengan Next.js & Supabase ]",
+      particleHint: "[ ARAHKAN KURSOR · KLIK UNTUK LEDAKKAN PARTIKEL ]",
+      navHeading: "Navigasi",
+      connectHeading: "Terhubung",
+      sayHiTitle: "Sapa Saya!",
+      sayHiSubtitle: "Tertarik berkolaborasi atau mencari Fullstack SWE?",
+      sayHiCta: "Yuk Ngobrol",
+      statusOpen: "Terbuka untuk kerja · Indonesia (WIB)",
+      statusBusy: "Segera tersedia · Indonesia (WIB)",
+      backToTop: "Kembali ke atas ↑",
+      mascotAria: "Maskot ASCII interaktif yang mengintip di atas footer — klik untuk menyapa",
+      mascotQuips: [
+        "psst... klik DHANDI ↓",
+        "halo recruiter! 👋",
+        "open to work · 2026",
+        "0 bug (semoga)",
+        "dirakit rapi ✦",
+      ],
     },
   },
 };

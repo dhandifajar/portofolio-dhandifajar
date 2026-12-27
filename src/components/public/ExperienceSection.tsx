@@ -1,3 +1,4 @@
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import type { Locale } from "@/types/i18n";
 import { pickLocalized } from "@/types/i18n";
 import type { Dictionary } from "@/data/i18n";
@@ -15,19 +16,27 @@ export function ExperienceSection({ locale, copy }: ExperienceSectionProps) {
       className="border-t border-[var(--border-hairline)] py-20"
     >
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-9 px-5 sm:px-8">
-        <div className="flex flex-col gap-2">
-          <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
-            {copy.tag}
-          </span>
-          <h2 className="flex items-baseline gap-2.5 font-sans text-[2.25rem] sm:text-[2.5rem] font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
-            <span>{copy.titleSans}</span>
-            <span className="font-serif text-[1.18em] font-normal italic text-[var(--accent-crimson)]">
-              {copy.titleSerif}
+        <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
+              {copy.tag}
             </span>
-          </h2>
-        </div>
+            <h2 className="flex items-baseline gap-2.5 font-sans text-[2.25rem] sm:text-[2.5rem] font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
+              <span>{copy.titleSans}</span>
+              <span className="font-serif text-[1.18em] font-normal italic text-[var(--accent-crimson)]">
+                {copy.titleSerif}
+              </span>
+            </h2>
+          </div>
+        </AnimatedContent>
 
-        <div className="flex flex-col border-t border-[var(--border-hairline)]">
+        <AnimatedContent
+          distance={24}
+          duration={0.6}
+          stagger={0.1}
+          threshold={0.12}
+          className="flex flex-col border-t border-[var(--border-hairline)]"
+        >
           {profileData.experience.map((item, idx) => (
             <div
               key={idx}
@@ -75,7 +84,7 @@ export function ExperienceSection({ locale, copy }: ExperienceSectionProps) {
               </p>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   );

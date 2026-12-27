@@ -10,6 +10,7 @@ import {
 } from "@/lib/queries/projects";
 import { renderMarkdownToHtml } from "@/lib/markdown";
 import { buildBreadcrumbJsonLd, buildProjectJsonLd } from "@/lib/seo";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import { SiteNavbar } from "./SiteNavbar";
 import { SiteFooter } from "./SiteFooter";
 import { JsonLd } from "./JsonLd";
@@ -237,47 +238,52 @@ export async function CaseStudyView({ locale, slug }: CaseStudyViewProps) {
           </div>
 
           {renderedHtml && (
-            <div
-              className="case-prose mx-auto w-full max-w-[740px]"
-              dangerouslySetInnerHTML={{ __html: renderedHtml }}
-            />
+            <AnimatedContent distance={24} duration={0.65} threshold={0.1}>
+              <div
+                className="case-prose mx-auto w-full max-w-[740px]"
+                dangerouslySetInnerHTML={{ __html: renderedHtml }}
+              />
+            </AnimatedContent>
           )}
 
           {project.project_images && project.project_images.length > 0 && (
-            <section className="flex flex-col gap-4 pt-4">
-              <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-muted)]">
-                {copy.caseStudy.galleryLabel}
-              </span>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {project.project_images.map((img) => {
-                  const caption = pickLocalized(
-                    locale,
-                    img.caption_en,
-                    img.caption_id
-                  );
-                  return (
-                    <figure key={img.id} className="flex flex-col gap-2.5">
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
-                        <Image
-                          src={img.url}
-                          alt={
-                            pickLocalized(locale, img.alt_en, img.alt_id) || title
-                          }
-                          fill
-                          sizes="(max-width: 768px) 100vw, 560px"
-                          className="object-cover"
-                        />
-                      </div>
-                      {caption && (
-                        <figcaption className="font-mono text-[11px] text-[var(--ink-muted)]">
-                          {caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  );
-                })}
-              </div>
-            </section>
+            <AnimatedContent distance={24} duration={0.65} threshold={0.1}>
+              <section className="flex flex-col gap-4 pt-4">
+                <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-muted)]">
+                  {copy.caseStudy.galleryLabel}
+                </span>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {project.project_images.map((img) => {
+                    const caption = pickLocalized(
+                      locale,
+                      img.caption_en,
+                      img.caption_id
+                    );
+                    return (
+                      <figure key={img.id} className="flex flex-col gap-2.5">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
+                          <Image
+                            src={img.url}
+                            alt={
+                              pickLocalized(locale, img.alt_en, img.alt_id) ||
+                              title
+                            }
+                            fill
+                            sizes="(max-width: 768px) 100vw, 560px"
+                            className="object-cover"
+                          />
+                        </div>
+                        {caption && (
+                          <figcaption className="font-mono text-[11px] text-[var(--ink-muted)]">
+                            {caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  })}
+                </div>
+              </section>
+            </AnimatedContent>
           )}
 
           {(prevProject || nextProject) && (
@@ -313,7 +319,16 @@ export async function CaseStudyView({ locale, slug }: CaseStudyViewProps) {
         </article>
       </main>
 
-      <SiteFooter locale={locale} copy={copy.footer} />
+      <SiteFooter
+        locale={locale}
+        copy={copy.footer}
+        navCopy={copy.nav}
+        email={settings.email}
+        githubUrl={settings.github_url}
+        linkedinUrl={settings.linkedin_url}
+        cvUrl={cvUrl}
+        isOpenToWork={settings.is_open_to_work}
+      />
     </>
   );
 }

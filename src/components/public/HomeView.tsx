@@ -2,6 +2,7 @@ import { dictionary } from "@/data/i18n";
 import { profileData } from "@/data/profile";
 import { pickLocalized, type Locale } from "@/types/i18n";
 import { getFeaturedProjects, getSiteSettings } from "@/lib/queries/projects";
+import { getGithubActivity } from "@/lib/queries/github";
 import { buildPersonJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 import { HelloPreloader } from "./HelloPreloader";
 import { SiteNavbar } from "./SiteNavbar";
@@ -10,6 +11,8 @@ import { CoreStackSection } from "./CoreStackSection";
 import { AboutSection } from "./AboutSection";
 import { SelectedWorksSection } from "./SelectedWorksSection";
 import { ExperienceSection } from "./ExperienceSection";
+import { GithubActivitySection } from "./GithubActivitySection";
+import { AtmosphericCtaBanner } from "./AtmosphericCtaBanner";
 import { ContactCtaSection } from "./ContactCtaSection";
 import { SiteFooter } from "./SiteFooter";
 import { JsonLd } from "./JsonLd";
@@ -20,9 +23,11 @@ interface HomeViewProps {
 
 export async function HomeView({ locale }: HomeViewProps) {
   const [featuredProjects, settings] = await Promise.all([
-    getFeaturedProjects(3),
+    getFeaturedProjects(4),
     getSiteSettings(),
   ]);
+
+  const githubActivity = await getGithubActivity(settings.github_url);
 
   const copy = dictionary[locale];
   const cvUrl = pickLocalized(locale, settings.cv_url_en, settings.cv_url_id);
@@ -62,15 +67,32 @@ export async function HomeView({ locale }: HomeViewProps) {
           projects={featuredProjects}
         />
         <ExperienceSection locale={locale} copy={copy.experience} />
+        <GithubActivitySection
+          locale={locale}
+          copy={copy.activity}
+          data={githubActivity}
+          githubUrl={settings.github_url}
+        />
+        <AtmosphericCtaBanner copy={copy.bannerCta} />
         <ContactCtaSection
           locale={locale}
           copy={copy.cta}
           heroCopy={copy.hero}
+          receiptCopy={copy.receipt}
           settings={settings}
         />
       </main>
 
-      <SiteFooter locale={locale} copy={copy.footer} />
+      <SiteFooter
+        locale={locale}
+        copy={copy.footer}
+        navCopy={copy.nav}
+        email={settings.email}
+        githubUrl={settings.github_url}
+        linkedinUrl={settings.linkedin_url}
+        cvUrl={cvUrl}
+        isOpenToWork={settings.is_open_to_work}
+      />
       <span className="sr-only">{profileData.name}</span>
     </>
   );

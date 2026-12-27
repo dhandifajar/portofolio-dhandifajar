@@ -1,3 +1,5 @@
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import ScrollReveal from "@/components/reactbits/ScrollReveal";
 import type { Locale } from "@/types/i18n";
 import { pickLocalized } from "@/types/i18n";
 import type { Dictionary } from "@/data/i18n";
@@ -22,7 +24,14 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
       className="border-t border-[var(--border-hairline)] py-20"
     >
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
+        <AnimatedContent
+          direction="horizontal"
+          reverse={true}
+          distance={28}
+          duration={0.75}
+          threshold={0.12}
+          className="lg:col-span-5"
+        >
           <LanyardShowcase
             badgeTag={copy.lanyardBadgeTag}
             hint={copy.lanyardHint}
@@ -30,26 +39,46 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
             name={profileData.name}
             role="Fullstack SWE"
           />
-        </div>
+        </AnimatedContent>
 
         <div className="flex flex-col gap-7 lg:col-span-7">
-          <div className="flex flex-col gap-3">
-            <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
-              {copy.tag}
-            </span>
-            <h2 className="flex flex-wrap items-baseline gap-x-3 font-sans text-[2.25rem] sm:text-[2.6rem] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink-primary)]">
-              <span>{copy.titleSans}</span>
-              <span className="font-serif text-[1.16em] font-normal italic text-[var(--accent-crimson)]">
-                {copy.titleSerif}
+          <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
+            <div className="flex flex-col gap-3">
+              <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
+                {copy.tag}
               </span>
-            </h2>
-          </div>
+              <h2 className="flex flex-wrap items-baseline gap-x-3 font-sans text-[2.25rem] sm:text-[2.6rem] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink-primary)]">
+                <span>{copy.titleSans}</span>
+                <span className="font-serif text-[1.16em] font-normal italic text-[var(--accent-crimson)]">
+                  {copy.titleSerif}
+                </span>
+              </h2>
+            </div>
+          </AnimatedContent>
 
-          <p className="max-w-[60ch] text-[16px] sm:text-[17px] leading-[1.7] text-[var(--ink-secondary)]">
+          <ScrollReveal
+            as="p"
+            mode="enter"
+            effect="fade"
+            enableBlur={true}
+            blurStrength={3}
+            baseOpacity={0.18}
+            baseRotation={0}
+            stagger={0.016}
+            duration={0.55}
+            containerClassName="my-0 max-w-[60ch]"
+            textClassName="text-[16px] sm:text-[17px] font-normal leading-[1.7] text-[var(--ink-secondary)]"
+          >
             {bio}
-          </p>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <AnimatedContent
+            distance={18}
+            duration={0.55}
+            stagger={0.08}
+            threshold={0.12}
+            className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+          >
             {copy.facts.map((fact) => (
               <div
                 key={fact.label}
@@ -63,14 +92,20 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
                 </span>
               </div>
             ))}
-          </div>
+          </AnimatedContent>
 
           <div className="flex flex-col gap-3 pt-1">
             <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--accent-crimson)]">
               {copy.principlesHeading}
             </span>
 
-            <div className="flex flex-col gap-3">
+            <AnimatedContent
+              distance={20}
+              duration={0.6}
+              stagger={0.09}
+              threshold={0.12}
+              className="flex flex-col gap-3"
+            >
               {profileData.principles.map((item) => (
                 <div
                   key={item.number}
@@ -93,7 +128,7 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
                   </div>
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </div>
       </div>

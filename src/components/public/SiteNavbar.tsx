@@ -33,6 +33,7 @@ export function SiteNavbar({
     { label: copy.about, ariaLabel: copy.about, link: `${homeHref}#about` },
     { label: copy.projects, ariaLabel: copy.projects, link: `${prefix}/projects` },
     { label: copy.experience, ariaLabel: copy.experience, link: `${homeHref}#experience` },
+    { label: copy.activity, ariaLabel: copy.activity, link: `${homeHref}#activity` },
     { label: copy.contact, ariaLabel: copy.contact, link: `${homeHref}#contact` },
   ];
 

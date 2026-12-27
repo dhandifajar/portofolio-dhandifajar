@@ -1,155 +1,113 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import TechText from "@/components/reactbits/TechText";
 
 interface FloatingCursorKeywordProps {
   words: string[];
   hintLabel: string;
 }
 
-type CursorPhase = "idle" | "approaching" | "clicking" | "leaving";
-
 export function FloatingCursorKeyword({
   words,
   hintLabel,
 }: FloatingCursorKeywordProps) {
   const [index, setIndex] = useState(0);
-  const [cursorPhase, setCursorPhase] = useState<CursorPhase>("idle");
-  const [rippleKey, setRippleKey] = useState(0);
-
-  const cycleWord = useCallback(() => {
-    setRippleKey((k) => k + 1);
-    setIndex((prev) => (prev + 1) % words.length);
-  }, [words.length]);
+  const [fontSize, setFontSize] = useState(64);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    let alive = true;
-    const timers: number[] = [];
-
-    const runCycle = () => {
-      if (!alive) return;
-      setCursorPhase("approaching");
-
-      timers.push(
-        window.setTimeout(() => {
-          if (!alive) return;
-          setCursorPhase("clicking");
-          cycleWord();
-        }, 900)
-      );
-
-      timers.push(
-        window.setTimeout(() => {
-          if (!alive) return;
-          setCursorPhase("leaving");
-        }, 1250)
-      );
-
-      timers.push(
-        window.setTimeout(() => {
-          if (!alive) return;
-          setCursorPhase("idle");
-        }, 2050)
-      );
+    const updateSizing = () => {
+      const w = window.innerWidth;
+      if (w < 640) setFontSize(38);
+      else if (w < 1024) setFontSize(54);
+      else setFontSize(64);
     };
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReducedMotion(mq.matches);
 
-    const initialTimer = window.setTimeout(runCycle, 1800);
-    const interval = window.setInterval(runCycle, 3400);
+    updateSizing();
+    syncMotion();
 
+    window.addEventListener("resize", updateSizing, { passive: true });
+    mq.addEventListener("change", syncMotion);
     return () => {
-      alive = false;
-      window.clearTimeout(initialTimer);
-      window.clearInterval(interval);
-      timers.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener("resize", updateSizing);
+      mq.removeEventListener("change", syncMotion);
     };
-  }, [cycleWord]);
+  }, []);
 
-  const handleManualClick = () => {
-    setCursorPhase("clicking");
-    cycleWord();
-    window.setTimeout(() => setCursorPhase("idle"), 260);
+  const currentWord = words[index] ?? words[0];
+
+  const handleCycle = () => {
+    setIndex((prev) => (prev + 1) % words.length);
   };
-
-  const cursorTransform =
-    cursorPhase === "approaching"
-      ? "translate(-18px, -16px) scale(1)"
-      : cursorPhase === "clicking"
-      ? "translate(-18px, -16px) scale(0.86)"
-      : cursorPhase === "leaving"
-      ? "translate(22px, 18px) scale(0.98)"
-      : "translate(18px, 16px) scale(0.96)";
 
   return (
     <span className="relative inline-flex items-center align-baseline">
-      <button
-        type="button"
-        onClick={handleManualClick}
-        title={hintLabel}
-        aria-label={`${words[index]} — ${hintLabel}`}
-        className="group relative inline-flex items-center justify-center border-[1.5px] border-[var(--accent-crimson)] bg-[var(--accent-soft)]/70 px-3.5 sm:px-5 py-0.5 sm:py-1 text-[var(--accent-crimson)] cursor-pointer transition-colors hover:bg-[var(--accent-soft)] min-w-[205px] sm:min-w-[300px] lg:min-w-[360px]"
-      >
+      <span className="relative inline-flex h-[58px] w-[235px] items-center justify-center border-[1.5px] border-[var(--accent-crimson)] bg-[var(--accent-soft)]/70 sm:h-[78px] sm:w-[340px] lg:h-[88px] lg:w-[405px]">
         <span
-          className="pointer-events-none absolute -top-1 -left-1 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
+          className="pointer-events-none absolute -top-1 -left-1 z-10 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
           aria-hidden="true"
         />
         <span
-          className="pointer-events-none absolute -top-1 -right-1 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
+          className="pointer-events-none absolute -top-1 -right-1 z-10 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
           aria-hidden="true"
         />
         <span
-          className="pointer-events-none absolute -bottom-1 -left-1 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
+          className="pointer-events-none absolute -bottom-1 -left-1 z-10 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
           aria-hidden="true"
         />
         <span
-          className="pointer-events-none absolute -bottom-1 -right-1 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
+          className="pointer-events-none absolute -bottom-1 -right-1 z-10 h-2 w-2 border-[1.5px] border-[var(--accent-crimson)] bg-white"
           aria-hidden="true"
         />
 
-        <span
-          key={words[index]}
-          aria-live="polite"
-          className="keyword-pop inline-block font-sans font-bold tracking-[-0.03em] leading-[1.02]"
-        >
-          {words[index]}
+        <span className="sr-only" aria-live="polite">
+          {currentWord}
         </span>
 
-        {rippleKey > 0 && (
-          <span
-            key={rippleKey}
-            className="cursor-ripple pointer-events-none absolute right-[24px] bottom-[18px] h-7 w-7 rounded-full border-2 border-[var(--accent-crimson)] bg-[var(--accent-crimson)]/15"
-            aria-hidden="true"
-          />
-        )}
+        <TechText
+          text={currentWord}
+          fontFamily='"Plus Jakarta Sans", system-ui, sans-serif'
+          fontWeight={700}
+          fontSize={fontSize}
+          letterSpacing={-0.04}
+          color="#A82414"
+          accentColor="#A82414"
+          align="center"
+          reveal="area"
+          reach={95}
+          softness={0.55}
+          dashLength={4}
+          dashGap={2.5}
+          strokeWidth={1.6}
+          lineStyle="dashed"
+          selection={true}
+          labels={false}
+          draggable={!reducedMotion}
+          sweep={!reducedMotion}
+          speed={0.9}
+          clickKick={!reducedMotion}
+          intro={reducedMotion ? "none" : "metrics"}
+          introDuration={1.1}
+          guides={false}
+          specks={10}
+          className="h-full w-full"
+        />
 
-        <span
-          className="pointer-events-none absolute -right-4 -bottom-5 z-20 flex items-start gap-0.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: cursorTransform }}
-          aria-hidden="true"
+        <button
+          type="button"
+          onClick={handleCycle}
+          title={hintLabel}
+          aria-label={`${hintLabel} (${currentWord})`}
+          className="absolute -bottom-3.5 right-3 z-20 inline-flex items-center gap-1 rounded-full border border-[var(--accent-crimson)]/40 bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.04em] text-[var(--accent-crimson)] shadow-sm transition-colors hover:bg-[var(--accent-crimson)] hover:text-white cursor-pointer"
         >
-          <svg
-            width="24"
-            height="26"
-            viewBox="0 0 24 26"
-            fill="none"
-            className="drop-shadow-[0_4px_10px_rgba(22,20,19,0.28)]"
-          >
-            <path
-              d="M3 2L20 12.2L11.8 14.2L8.4 22.5L3 2Z"
-              fill="#161413"
-              stroke="#FFFFFF"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span className="mt-3 rounded-full bg-[var(--accent-crimson)] px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-white shadow-sm">
-            DF
-          </span>
-        </span>
-      </button>
+          <RefreshCw className="h-2.5 w-2.5" />
+          <span>{String(index + 1).padStart(2, "0")}/{String(words.length).padStart(2, "0")}</span>
+        </button>
+      </span>
     </span>
   );
 }

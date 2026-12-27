@@ -2,6 +2,7 @@ import { dictionary } from "@/data/i18n";
 import { pickLocalized, type Locale } from "@/types/i18n";
 import { getPublishedProjects, getSiteSettings } from "@/lib/queries/projects";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import { SiteNavbar } from "./SiteNavbar";
 import { ProjectCategoryFilter } from "./ProjectCategoryFilter";
 import { SiteFooter } from "./SiteFooter";
@@ -57,16 +58,32 @@ export async function ProjectsArchiveView({ locale }: ProjectsArchiveViewProps) 
             </p>
           </div>
 
-          <ProjectCategoryFilter
-            locale={locale}
-            projects={projects}
-            copy={copy.archive}
-            worksCopy={copy.works}
-          />
+          <AnimatedContent
+            distance={20}
+            duration={0.6}
+            trigger="mount"
+            delay={0.06}
+          >
+            <ProjectCategoryFilter
+              locale={locale}
+              projects={projects}
+              copy={copy.archive}
+              worksCopy={copy.works}
+            />
+          </AnimatedContent>
         </div>
       </main>
 
-      <SiteFooter locale={locale} copy={copy.footer} />
+      <SiteFooter
+        locale={locale}
+        copy={copy.footer}
+        navCopy={copy.nav}
+        email={settings.email}
+        githubUrl={settings.github_url}
+        linkedinUrl={settings.linkedin_url}
+        cvUrl={cvUrl}
+        isOpenToWork={settings.is_open_to_work}
+      />
     </>
   );
 }
