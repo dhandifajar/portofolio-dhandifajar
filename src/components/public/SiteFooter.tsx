@@ -173,38 +173,36 @@ export function SiteFooter({
             </div>
 
             <LocaleSwitcher locale={locale} variant="dark" />
-          </div>
-        </div>
 
-        {/* Monumental edge-to-edge ParticleText wordmark */}
-        <ParticleTextFooter hint={copy.particleHint} />
-
-        {/* Bottom legal & credits strip */}
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-3 px-5 py-6 text-[12px] text-[#A8A29E] sm:flex-row sm:px-8">
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono text-[11px] text-[#78716C] md:justify-end">
               <span>
                 &copy; {profileData.year} {profileData.name}
               </span>
               <a
-                href={`mailto:${email}`}
-                className="font-mono text-[11px] transition-colors hover:text-[#FAF8F5]"
+                href="#main-content"
+                className="font-medium text-[#A8A29E] transition-colors hover:text-[#F27A5E]"
               >
-                {email}
+                {copy.backToTop}
               </a>
             </div>
+          </div>
+        </div>
 
-            <span className="font-mono text-[11px] text-[#78716C]">
-              {copy.builtWith}
-            </span>
-
+        {/* Reference-inspired Closing Editorial Row + Flush Edge-to-Edge ParticleText */}
+        <div className="border-t border-white/10 pt-10 sm:pt-14">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-5 px-5 pb-3 sm:px-8 lg:flex-row lg:items-end lg:px-10 lg:pb-4">
+            <p className="max-w-[460px] text-[13px] leading-[1.6] text-[#D6D3D1] sm:text-sm">
+              {copy.closingNote}
+            </p>
             <a
-              href="#main-content"
-              className="font-mono text-[11px] font-medium text-[#FAF8F5] transition-colors hover:text-[#F27A5E]"
+              href={`mailto:${email}`}
+              className="break-all font-sans text-[clamp(1.4rem,3.6vw,3rem)] font-bold leading-none tracking-[-0.03em] text-[#FAF8F5] transition-colors hover:text-[#F27A5E] sm:break-normal"
             >
-              {copy.backToTop}
+              {email}
             </a>
           </div>
+
+          <ParticleTextFooter />
         </div>
       </div>
     </footer>

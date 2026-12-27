@@ -151,8 +151,7 @@ export interface Dictionary {
     pagerLine2: string;
   };
   footer: {
-    builtWith: string;
-    particleHint: string;
+    closingNote: string;
     navHeading: string;
     connectHeading: string;
     sayHiTitle: string;
@@ -332,8 +331,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       pagerLine2: "STATUS: OPEN",
     },
     footer: {
-      builtWith: "[ Built with Next.js & Supabase ]",
-      particleHint: "[ HOVER TO SCATTER · CLICK TO BURST ]",
+      closingNote:
+        "Thank you for exploring my work. If you have any questions, ideas, or projects in mind, don't hesitate to get in touch. I'd love to bring your vision to life.",
       navHeading: "Navigation",
       connectHeading: "Connect",
       sayHiTitle: "Say Hi!",
@@ -517,8 +516,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       pagerLine2: "STATUS: SIAP",
     },
     footer: {
-      builtWith: "[ Dibangun dengan Next.js & Supabase ]",
-      particleHint: "[ ARAHKAN KURSOR · KLIK UNTUK LEDAKKAN PARTIKEL ]",
+      closingNote:
+        "Terima kasih telah menjelajahi karya saya. Jika ada pertanyaan, ide, atau proyek yang ingin didiskusikan, jangan ragu menghubungi saya. Mari wujudkan bersama.",
       navHeading: "Navigasi",
       connectHeading: "Terhubung",
       sayHiTitle: "Sapa Saya!",
