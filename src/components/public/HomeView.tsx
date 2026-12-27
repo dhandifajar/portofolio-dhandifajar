@@ -62,21 +62,21 @@ export async function HomeView({ locale }: HomeViewProps) {
         <HeroSection locale={locale} copy={copy.hero} settings={settings} />
         <SectionDivider
           label={copy.dividers.stack}
-          variant="grand-horizon"
+          theme="crimson"
           from="canvas"
           to="subtle"
         />
         <CoreStackSection locale={locale} copy={copy.coreStack} />
         <SectionDivider
           label={copy.dividers.about}
-          variant="golden-drifts"
+          theme="terracotta-gold"
           from="subtle"
           to="canvas"
         />
         <AboutSection locale={locale} copy={copy.about} />
         <SectionDivider
           label={copy.dividers.works}
-          variant="seigaiha-ridge"
+          theme="stone-crimson"
           from="canvas"
           to="subtle"
         />
@@ -87,18 +87,16 @@ export async function HomeView({ locale }: HomeViewProps) {
         />
         <SectionDivider
           label={copy.dividers.experience}
-          variant="crimson-crest"
+          theme="amber-stone"
           from="subtle"
           to="canvas"
         />
         <ExperienceSection locale={locale} copy={copy.experience} />
         <SectionDivider
           label={copy.dividers.activity}
-          variant="seigaiha-ridge"
+          theme="obsidian-terracotta"
           from="canvas"
           to="canvas"
-          flip={true}
-          compact={true}
         />
         <GithubActivitySection
           locale={locale}
@@ -108,19 +106,16 @@ export async function HomeView({ locale }: HomeViewProps) {
         />
         <SectionDivider
           label={copy.dividers.cta}
-          variant="golden-drifts"
+          theme="sky-sun"
           from="canvas"
           to="canvas"
-          flip={true}
-          compact={true}
         />
         <AtmosphericCtaBanner copy={copy.bannerCta} />
         <SectionDivider
           label={copy.dividers.contact}
-          variant="crimson-crest"
+          theme="crimson-obsidian"
           from="canvas"
           to="canvas"
-          compact={true}
         />
         <ContactCtaSection
           locale={locale}

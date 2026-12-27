@@ -188,17 +188,34 @@ body {
   animation: ctaFloatReverse 7.2s ease-in-out infinite;
 }
 
-.footer-checker-seam {
-  height: 28px;
+.footer-checker-row-1 {
+  height: 12px;
   width: 100%;
-  background-color: var(--bg-canvas);
-  background-image:
-    linear-gradient(45deg, #161413 25%, transparent 25%),
-    linear-gradient(-45deg, #161413 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #161413 75%),
-    linear-gradient(-45deg, transparent 75%, #161413 75%);
-  background-size: 28px 28px;
-  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    #faf8f5 0 14px,
+    #d9411e 14px 28px
+  );
+}
+
+.footer-checker-row-2 {
+  height: 12px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    #a82414 0 14px,
+    #161413 14px 28px
+  );
+}
+
+.footer-checker-row-3 {
+  height: 12px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    #161413 0 14px,
+    #681107 14px 28px
+  );
 }
 
 @keyframes mascotPeekBob {

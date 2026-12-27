@@ -49,11 +49,21 @@ export function SiteFooter({
           quips={copy.mascotQuips}
           ariaLabel={copy.mascotAria}
         />
-        <div aria-hidden="true" className="footer-checker-seam" />
+        <div aria-hidden="true" className="w-full overflow-hidden">
+          <div className="footer-checker-row-1" />
+          <div className="footer-checker-row-2" />
+          <div className="footer-checker-row-3" />
+        </div>
       </div>
 
-      {/* Full-bleed Obsidian monumental footer body */}
-      <div className="bg-[#161413] text-[#FAF8F5]">
+      {/* Full-bleed Obsidian monumental footer body with subtle Crimson atmosphere */}
+      <div className="relative overflow-hidden bg-[#161413] text-[#FAF8F5]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(168,36,20,0.2)_0%,rgba(22,20,19,0)_56%)]"
+        />
+
+        <div className="relative z-10">
         {/* Upper 3-column editorial band */}
         <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-10 px-5 pt-14 pb-8 sm:px-8 md:grid-cols-12 md:items-start md:pt-16">
           {/* Column 1: Navigation */}
@@ -203,6 +213,7 @@ export function SiteFooter({
           </div>
 
           <ParticleTextFooter />
+        </div>
         </div>
       </div>
     </footer>
