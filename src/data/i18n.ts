@@ -163,6 +163,15 @@ export interface Dictionary {
     mascotAria: string;
     mascotQuips: string[];
   };
+  dividers: {
+    stack: string;
+    about: string;
+    works: string;
+    experience: string;
+    activity: string;
+    cta: string;
+    contact: string;
+  };
 }
 
 export const dictionary: Record<Locale, Dictionary> = {
@@ -350,6 +359,15 @@ export const dictionary: Record<Locale, Dictionary> = {
         "shipped with care ✦",
       ],
     },
+    dividers: {
+      stack: "01 · CORE STACK",
+      about: "02 · ABOUT ME",
+      works: "03 · SELECTED WORKS",
+      experience: "04 · EXPERIENCE",
+      activity: "05 · GITHUB ACTIVITY",
+      cta: "06 · LET'S TALK",
+      contact: "07 · DIRECT CONTACT",
+    },
   },
   id: {
     preloader: {
@@ -534,6 +552,15 @@ export const dictionary: Record<Locale, Dictionary> = {
         "0 bug (semoga)",
         "dirakit rapi ✦",
       ],
+    },
+    dividers: {
+      stack: "01 · CORE STACK",
+      about: "02 · TENTANG SAYA",
+      works: "03 · KARYA PILIHAN",
+      experience: "04 · PENGALAMAN",
+      activity: "05 · AKTIVITAS GITHUB",
+      cta: "06 · MARI BERDISKUSI",
+      contact: "07 · KONTAK LANGSUNG",
     },
   },
 };

@@ -33,26 +33,30 @@ export function ThermalReceiptPrinter({
   copy,
 }: ThermalReceiptPrinterProps) {
   const printTimerRef = useRef<number | null>(null);
-  const [status, setStatus] = useState<"idle" | "printing" | "printed" | "torn">(
-    "idle"
-  );
+  const tearTimerRef = useRef<number | null>(null);
+  const [status, setStatus] = useState<
+    "idle" | "printing" | "printed" | "tearing" | "torn"
+  >("idle");
   const [printKey, setPrintKey] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    return () => {
-      if (printTimerRef.current !== null) {
-        window.clearTimeout(printTimerRef.current);
-      }
-    };
-  }, []);
-
-  const startPrint = useCallback(() => {
+  const clearTimers = useCallback(() => {
     if (printTimerRef.current !== null) {
       window.clearTimeout(printTimerRef.current);
       printTimerRef.current = null;
     }
+    if (tearTimerRef.current !== null) {
+      window.clearTimeout(tearTimerRef.current);
+      tearTimerRef.current = null;
+    }
+  }, []);
 
+  useEffect(() => {
+    return () => clearTimers();
+  }, [clearTimers]);
+
+  const startPrint = useCallback(() => {
+    clearTimers();
     setCopied(false);
     setPrintKey((prev) => prev + 1);
 
@@ -70,7 +74,7 @@ export function ThermalReceiptPrinter({
       setStatus("printed");
       printTimerRef.current = null;
     }, 2200);
-  }, []);
+  }, [clearTimers]);
 
   const handleTearOff = async () => {
     if (status !== "printed") return;
@@ -88,7 +92,21 @@ export function ThermalReceiptPrinter({
       document.body.removeChild(textarea);
     }
     setCopied(true);
-    setStatus("torn");
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      setStatus("torn");
+      return;
+    }
+
+    setStatus("tearing");
+    tearTimerRef.current = window.setTimeout(() => {
+      setStatus("torn");
+      tearTimerRef.current = null;
+    }, 780);
   };
 
   const buttonLabel =
@@ -114,7 +132,7 @@ export function ThermalReceiptPrinter({
                 "h-2 w-2 rounded-full transition-colors",
                 status === "printing"
                   ? "animate-pulse bg-[#F59E0B] shadow-[0_0_8px_#F59E0B]"
-                  : status === "torn"
+                  : status === "tearing" || status === "torn"
                     ? "bg-[#D9411E]"
                     : "bg-[#22C55E] shadow-[0_0_8px_rgba(34,197,94,0.65)]"
               )}
@@ -126,7 +144,7 @@ export function ThermalReceiptPrinter({
           <button
             type="button"
             onClick={startPrint}
-            disabled={status === "printing"}
+            disabled={status === "printing" || status === "tearing"}
             className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/[0.06] px-2.5 py-1 font-mono text-[9px] font-medium text-[#E7E5E4] transition-colors hover:border-[#F27A5E]/60 hover:text-white disabled:cursor-wait disabled:opacity-60"
           >
             <Printer className="h-2.5 w-2.5" />
@@ -142,7 +160,6 @@ export function ThermalReceiptPrinter({
       <div className="relative -mt-1.5 h-[396px] w-full max-w-[276px] overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-[#0E0D0C]/55 shadow-[inset_0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-[2px]">
         {status === "idle" && (
           <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 px-5 text-center">
-            {/* Subtle 80mm paper alignment guide */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-3.5 inset-y-4 rounded-xl border border-dashed border-white/12"
@@ -167,101 +184,127 @@ export function ThermalReceiptPrinter({
           </div>
         )}
 
-        {(status === "printing" || status === "printed") && (
-          <div
-            key={printKey}
-            className="thermal-paper-feed origin-top"
-          >
-            <div className="bg-[#FAF8F5] text-[#161413] shadow-[0_20px_36px_rgba(0,0,0,0.4)]">
-              <div className="h-2 w-full bg-gradient-to-b from-black/25 to-transparent" />
-
-              <div className="flex flex-col gap-2.5 px-5 pt-3 pb-4 font-mono text-[10px]">
-                <div className="text-center">
-                  <p className="text-xs font-bold tracking-[0.06em] text-[#161413]">
-                    DHANDI FAJAR &mdash; SWE
-                  </p>
-                  <p className="mt-0.5 text-[9px] text-[#78716C]">
-                    {copy.headerSub}
-                  </p>
+        {(status === "printing" ||
+          status === "printed" ||
+          status === "tearing") && (
+          <>
+            {status === "tearing" && (
+              <div
+                aria-hidden="true"
+                className="thermal-stub-fade pointer-events-none absolute inset-x-0 top-0 z-20"
+              >
+                <div className="h-2.5 w-full bg-[#FAF8F5] shadow-sm">
+                  <div className="h-1.5 w-full bg-gradient-to-b from-black/25 to-transparent" />
                 </div>
-
-                <div className="border-t border-dashed border-[#A8A29E]" />
-
-                <dl className="flex flex-col gap-1.5 text-[10px]">
-                  {[
-                    [copy.role, "Fullstack SWE"],
-                    ["FRONTEND", "Next.js / TS / UI"],
-                    ["BACKEND", "Node / APIs / RLS"],
-                    ["DATABASE", "Postgres / Supabase"],
-                    [copy.status, isOpenToWork ? copy.open : copy.busy],
-                  ].map(([label, val]) => (
-                    <div
-                      key={label}
-                      className="flex items-center justify-between gap-2"
-                    >
-                      <dt className="text-[#78716C]">{label}</dt>
-                      <dd
-                        className={cn(
-                          "font-semibold",
-                          label === copy.status && isOpenToWork
-                            ? "text-[#15803D]"
-                            : "text-[#161413]"
-                        )}
-                      >
-                        {val}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className="border-t border-dashed border-[#A8A29E]" />
-
-                <div className="flex items-center justify-between gap-2 text-[10px]">
-                  <span className="font-bold text-[#161413]">EMAIL</span>
-                  <span className="truncate font-semibold text-[#A82414]">
-                    {email}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between rounded bg-[#F3EFEA] px-2.5 py-1.5 text-[10px] font-bold">
-                  <span>{copy.total}</span>
-                  <span className="text-[#A82414]">{copy.ready}</span>
-                </div>
-
-                <div
-                  className="flex h-7 w-full items-stretch justify-between pt-1"
-                  aria-hidden="true"
-                >
-                  {[
-                    3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 3, 2, 1, 4, 1, 2, 1, 3, 1,
-                    2, 3, 1, 2,
-                  ].map((w, i) => (
-                    <span
-                      key={i}
-                      className="bg-[#161413]"
-                      style={{ width: `${w}px` }}
-                    />
-                  ))}
-                </div>
-
-                <p className="text-center text-[8.5px] tracking-[0.14em] text-[#78716C]">
-                  ID-2026-DHANDI-FAJAR
-                </p>
-
-                <button
-                  type="button"
-                  onClick={handleTearOff}
-                  disabled={status !== "printed"}
-                  className="mt-1 flex w-full cursor-pointer items-center justify-center gap-1.5 border-t-2 border-dashed border-[#A82414]/60 pt-2.5 text-[10px] font-bold tracking-[0.06em] text-[#A82414] transition-all hover:text-[#681107] disabled:cursor-wait disabled:opacity-40"
-                >
-                  <Scissors className="h-3 w-3" />
-                  <span>{status === "printing" ? copy.printing : copy.tearHint}</span>
-                </button>
+                <ZigZagEdge flip />
+                <div className="thermal-rip-slash -mt-1.5 h-[2px] w-full bg-gradient-to-r from-[#D9411E] via-[#F27A5E] to-[#FAF8F5]" />
               </div>
+            )}
 
-              <ZigZagEdge flip />
+            <div
+              key={printKey}
+              className={cn(
+                status === "tearing"
+                  ? "thermal-paper-tear pointer-events-none origin-top-left"
+                  : "thermal-paper-feed origin-top"
+              )}
+            >
+              {status === "tearing" && <ZigZagEdge />}
+              <div className="bg-[#FAF8F5] text-[#161413] shadow-[0_20px_36px_rgba(0,0,0,0.4)]">
+                {status !== "tearing" && (
+                  <div className="h-2 w-full bg-gradient-to-b from-black/25 to-transparent" />
+                )}
+
+                <div className="flex flex-col gap-2.5 px-5 pt-3 pb-4 font-mono text-[10px]">
+                  <div className="text-center">
+                    <p className="text-xs font-bold tracking-[0.06em] text-[#161413]">
+                      DHANDI FAJAR &mdash; SWE
+                    </p>
+                    <p className="mt-0.5 text-[9px] text-[#78716C]">
+                      {copy.headerSub}
+                    </p>
+                  </div>
+
+                  <div className="border-t border-dashed border-[#A8A29E]" />
+
+                  <dl className="flex flex-col gap-1.5 text-[10px]">
+                    {[
+                      [copy.role, "Fullstack SWE"],
+                      ["FRONTEND", "Next.js / TS / UI"],
+                      ["BACKEND", "Node / APIs / RLS"],
+                      ["DATABASE", "Postgres / Supabase"],
+                      [copy.status, isOpenToWork ? copy.open : copy.busy],
+                    ].map(([label, val]) => (
+                      <div
+                        key={label}
+                        className="flex items-center justify-between gap-2"
+                      >
+                        <dt className="text-[#78716C]">{label}</dt>
+                        <dd
+                          className={cn(
+                            "font-semibold",
+                            label === copy.status && isOpenToWork
+                              ? "text-[#15803D]"
+                              : "text-[#161413]"
+                          )}
+                        >
+                          {val}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="border-t border-dashed border-[#A8A29E]" />
+
+                  <div className="flex items-center justify-between gap-2 text-[10px]">
+                    <span className="font-bold text-[#161413]">EMAIL</span>
+                    <span className="truncate font-semibold text-[#A82414]">
+                      {email}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between rounded bg-[#F3EFEA] px-2.5 py-1.5 text-[10px] font-bold">
+                    <span>{copy.total}</span>
+                    <span className="text-[#A82414]">{copy.ready}</span>
+                  </div>
+
+                  <div
+                    className="flex h-7 w-full items-stretch justify-between pt-1"
+                    aria-hidden="true"
+                  >
+                    {[
+                      3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 3, 2, 1, 4, 1, 2, 1, 3,
+                      1, 2, 3, 1, 2,
+                    ].map((w, i) => (
+                      <span
+                        key={i}
+                        className="bg-[#161413]"
+                        style={{ width: `${w}px` }}
+                      />
+                    ))}
+                  </div>
+
+                  <p className="text-center text-[8.5px] tracking-[0.14em] text-[#78716C]">
+                    ID-2026-DHANDI-FAJAR
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={handleTearOff}
+                    disabled={status !== "printed"}
+                    className="mt-1 flex w-full cursor-pointer items-center justify-center gap-1.5 border-t-2 border-dashed border-[#A82414]/60 pt-2.5 text-[10px] font-bold tracking-[0.06em] text-[#A82414] transition-all hover:text-[#681107] disabled:cursor-wait disabled:opacity-40"
+                  >
+                    <Scissors className="h-3 w-3" />
+                    <span>
+                      {status === "printing" ? copy.printing : copy.tearHint}
+                    </span>
+                  </button>
+                </div>
+
+                <ZigZagEdge flip />
+              </div>
             </div>
-          </div>
+          </>
         )}
 
         {status === "torn" && (

@@ -7,6 +7,7 @@ import { buildPersonJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 import { HelloPreloader } from "./HelloPreloader";
 import { SiteNavbar } from "./SiteNavbar";
 import { HeroSection } from "./HeroSection";
+import { SectionDivider } from "./SectionDivider";
 import { CoreStackSection } from "./CoreStackSection";
 import { AboutSection } from "./AboutSection";
 import { SelectedWorksSection } from "./SelectedWorksSection";
@@ -59,21 +60,28 @@ export async function HomeView({ locale }: HomeViewProps) {
 
       <main id="main-content" className="flex flex-1 flex-col">
         <HeroSection locale={locale} copy={copy.hero} settings={settings} />
+        <SectionDivider label={copy.dividers.stack} variant="blueprint" />
         <CoreStackSection locale={locale} copy={copy.coreStack} />
+        <SectionDivider label={copy.dividers.about} variant="perforated" />
         <AboutSection locale={locale} copy={copy.about} />
+        <SectionDivider label={copy.dividers.works} variant="checker" />
         <SelectedWorksSection
           locale={locale}
           copy={copy.works}
           projects={featuredProjects}
         />
+        <SectionDivider label={copy.dividers.experience} variant="pulse" />
         <ExperienceSection locale={locale} copy={copy.experience} />
+        <SectionDivider label={copy.dividers.activity} variant="blueprint" />
         <GithubActivitySection
           locale={locale}
           copy={copy.activity}
           data={githubActivity}
           githubUrl={settings.github_url}
         />
+        <SectionDivider label={copy.dividers.cta} variant="checker" />
         <AtmosphericCtaBanner copy={copy.bannerCta} />
+        <SectionDivider label={copy.dividers.contact} variant="perforated" />
         <ContactCtaSection
           locale={locale}
           copy={copy.cta}

@@ -11,7 +11,6 @@ const DynamicLanyard = dynamic(
 );
 
 interface LanyardShowcaseProps {
-  badgeTag: string;
   hint: string;
   portraitSrc: string;
   name: string;
@@ -289,7 +288,6 @@ function StaticBadgeFallback({
 }
 
 export function LanyardShowcase({
-  badgeTag,
   hint,
   portraitSrc,
   name,
@@ -349,15 +347,9 @@ export function LanyardShowcase({
   return (
     <div
       ref={containerRef}
-      className="relative flex h-[480px] sm:h-[520px] w-full flex-col overflow-hidden rounded-[22px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] dossier-dot-grid"
+      className="relative flex w-full flex-col items-center"
     >
-      <div className="pointer-events-none relative z-10 flex items-center justify-between px-5 pt-4">
-        <span className="rounded-md bg-[var(--bg-surface)]/90 px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.06em] text-[var(--accent-crimson)] border border-[var(--border-hairline)]">
-          {badgeTag}
-        </span>
-      </div>
-
-      <div className="relative flex-1 w-full -mt-6">
+      <div className="relative h-[500px] w-full sm:h-[560px]">
         {textures ? (
           <WebGLErrorBoundary fallback={fallback}>
             <DynamicLanyard
@@ -368,9 +360,9 @@ export function LanyardShowcase({
               orientation="portrait"
               finish="matte"
               cornerRadius={0.07}
-              size={1.0}
+              size={0.9}
               anchor="center"
-              strapLength={0.95}
+              strapLength={0.74}
               strapColor="#A82414"
               strapWidth={1.05}
               metal="silver"
@@ -388,11 +380,9 @@ export function LanyardShowcase({
         )}
       </div>
 
-      <div className="pointer-events-none relative z-10 pb-4 text-center">
-        <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3 py-1 font-mono text-[10px] text-[var(--ink-secondary)]">
-          {hint}
-        </span>
-      </div>
+      <p className="pointer-events-none -mt-3 select-none text-center font-mono text-[10px] tracking-[0.06em] text-[var(--ink-muted)]">
+        {hint}
+      </p>
     </div>
   );
 }

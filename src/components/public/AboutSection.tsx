@@ -19,11 +19,8 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
   );
 
   return (
-    <section
-      id="about"
-      className="border-t border-[var(--border-hairline)] py-20"
-    >
-      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+    <section id="about" className="py-14 sm:py-16">
+      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <AnimatedContent
           direction="horizontal"
           reverse={true}
@@ -33,7 +30,6 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
           className="lg:col-span-5"
         >
           <LanyardShowcase
-            badgeTag={copy.lanyardBadgeTag}
             hint={copy.lanyardHint}
             portraitSrc="/images/dhandi-portrait.jpg"
             name={profileData.name}
@@ -41,7 +37,7 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
           />
         </AnimatedContent>
 
-        <div className="flex flex-col gap-7 lg:col-span-7">
+        <div className="flex flex-col gap-7 lg:col-span-7 lg:pt-6">
           <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
             <div className="flex flex-col gap-3">
               <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">

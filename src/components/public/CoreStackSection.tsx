@@ -51,10 +51,7 @@ const SURFACE_STYLES = [
 
 export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
   return (
-    <section
-      id="stack"
-      className="border-t border-[var(--border-hairline)] py-20"
-    >
+    <section id="stack" className="py-14 sm:py-16">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-10 px-5 sm:px-8">
         <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

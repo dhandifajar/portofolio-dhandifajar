@@ -56,16 +56,25 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${sacramento.variable} scroll-smooth`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] antialiased">
+      <body
+        className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] antialiased"
+        suppressHydrationWarning
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[var(--accent-crimson)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          suppressHydrationWarning
         >
           Skip to content
         </a>
         {children}
-        <div className="editorial-grain" aria-hidden="true" />
+        <div
+          className="editorial-grain"
+          aria-hidden="true"
+          suppressHydrationWarning
+        />
       </body>
     </html>
   );

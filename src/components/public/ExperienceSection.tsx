@@ -11,10 +11,7 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ locale, copy }: ExperienceSectionProps) {
   return (
-    <section
-      id="experience"
-      className="border-t border-[var(--border-hairline)] py-20"
-    >
+    <section id="experience" className="py-14 sm:py-16">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-9 px-5 sm:px-8">
         <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
           <div className="flex flex-col gap-2">
