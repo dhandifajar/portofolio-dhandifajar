@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { FloatingCursorKeyword } from "./FloatingCursorKeyword";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { HeroAsciiCompanion } from "./HeroAsciiCompanion";
 import type { Dictionary } from "@/data/i18n";
 import type { Locale } from "@/types/i18n";
 import { pickLocalized } from "@/types/i18n";
@@ -24,7 +25,7 @@ export function HeroSection({ locale, copy, settings }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 pt-32 pb-16 sm:px-8 sm:pt-36 sm:pb-24 text-center"
+      className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 pt-28 pb-16 sm:px-8 sm:pt-32 sm:pb-20 text-center"
     >
       <div className="mb-7 flex flex-wrap items-center justify-center gap-3">
         <span className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
@@ -90,53 +91,60 @@ export function HeroSection({ locale, copy, settings }: HeroSectionProps) {
         />
       </div>
 
-      <div className="mt-12 grid w-full max-w-[820px] grid-cols-1 gap-4 border-y border-[var(--border-hairline)] py-5 sm:grid-cols-3 sm:gap-6">
-        <div className="flex flex-col items-center gap-1">
-          <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-[var(--ink-muted)]">
-            {copy.ledgerRoleLabel}
-          </span>
-          <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
-            {copy.ledgerRoleValue}
-          </span>
-        </div>
+      <div className="mt-10 w-full max-w-[820px] sm:mt-11">
+        <HeroAsciiCompanion
+          messages={copy.catMessages}
+          ariaLabel={copy.catAria}
+        />
 
-        <div className="flex flex-col items-center gap-1 sm:border-x sm:border-[var(--border-hairline)]">
-          <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-[var(--ink-muted)]">
-            {copy.ledgerFocusLabel}
-          </span>
-          <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
-            {copy.ledgerFocusValue}
-          </span>
-        </div>
+        <div className="grid w-full grid-cols-1 gap-4 border-y border-[var(--border-hairline)] py-5 sm:grid-cols-3 sm:gap-6">
+          <div className="flex flex-col items-center gap-1">
+            <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-[var(--ink-muted)]">
+              {copy.ledgerRoleLabel}
+            </span>
+            <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
+              {copy.ledgerRoleValue}
+            </span>
+          </div>
 
-        <div className="flex flex-col items-center gap-1">
-          <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-[var(--ink-muted)]">
-            {copy.ledgerProfilesLabel}
-          </span>
-          <span className="flex items-center gap-3 text-[13px] font-semibold text-[var(--ink-primary)]">
-            {settings.github_url && (
-              <a
-                href={settings.github_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-[var(--accent-crimson)]"
-              >
-                GitHub ↗
-              </a>
-            )}
-            {settings.linkedin_url ? (
-              <a
-                href={settings.linkedin_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-[var(--accent-crimson)]"
-              >
-                LinkedIn ↗
-              </a>
-            ) : (
-              <span className="text-[var(--ink-muted)] font-normal">LinkedIn</span>
-            )}
-          </span>
+          <div className="flex flex-col items-center gap-1 sm:border-x sm:border-[var(--border-hairline)]">
+            <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-[var(--ink-muted)]">
+              {copy.ledgerFocusLabel}
+            </span>
+            <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
+              {copy.ledgerFocusValue}
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center gap-1">
+            <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-[var(--ink-muted)]">
+              {copy.ledgerProfilesLabel}
+            </span>
+            <span className="flex items-center gap-3 text-[13px] font-semibold text-[var(--ink-primary)]">
+              {settings.github_url && (
+                <a
+                  href={settings.github_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[var(--accent-crimson)]"
+                >
+                  GitHub ↗
+                </a>
+              )}
+              {settings.linkedin_url ? (
+                <a
+                  href={settings.linkedin_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[var(--accent-crimson)]"
+                >
+                  LinkedIn ↗
+                </a>
+              ) : (
+                <span className="text-[var(--ink-muted)] font-normal">LinkedIn</span>
+              )}
+            </span>
+          </div>
         </div>
       </div>
     </section>

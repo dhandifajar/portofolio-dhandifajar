@@ -38,6 +38,8 @@ export interface Dictionary {
     ledgerFocusLabel: string;
     ledgerFocusValue: string;
     ledgerProfilesLabel: string;
+    catAria: string;
+    catMessages: string[];
   };
   coreStack: {
     tag: string;
@@ -202,6 +204,14 @@ export const dictionary: Record<Locale, Dictionary> = {
       ledgerFocusLabel: "CORE FOCUS",
       ledgerFocusValue: "TypeScript · Next.js · PostgreSQL",
       ledgerProfilesLabel: "PROFILES",
+      catAria: "Dhandi's ASCII cat companion — click to chat",
+      catMessages: [
+        "hi! welcome to Dhandi's portfolio 👋",
+        "try hovering or clicking 'effortless.' ↑",
+        "looking for a Fullstack SWE? scroll ↓",
+        "psst... I'm also hiding in the footer!",
+        "click me anytime for a quick hello ✦",
+      ],
     },
     coreStack: {
       tag: "[ TECHNICAL ARSENAL ]",
@@ -377,6 +387,14 @@ export const dictionary: Record<Locale, Dictionary> = {
       ledgerFocusLabel: "FOKUS UTAMA",
       ledgerFocusValue: "TypeScript · Next.js · PostgreSQL",
       ledgerProfilesLabel: "PROFIL",
+      catAria: "Karakter kucing ASCII Dhandi — klik untuk menyapa",
+      catMessages: [
+        "halo! selamat datang di porto Dhandi 👋",
+        "coba hover/klik kotak 'mulus.' di atas ↑",
+        "cari Fullstack SWE? yuk scroll ↓",
+        "psst... aku juga ngintip di footer lho!",
+        "klik aku kapan aja kalau mau nyapa ✦",
+      ],
     },
     coreStack: {
       tag: "[ ARSENAL TEKNIS ]",
