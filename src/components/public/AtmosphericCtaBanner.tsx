@@ -46,7 +46,7 @@ export function AtmosphericCtaBanner({
   };
 
   return (
-    <section id="help" className="py-12 sm:py-16">
+    <section id="help" className="bg-[#EAE3D8] py-14 sm:py-16">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <AnimatedContent distance={28} duration={0.7} threshold={0.12}>
           <div className="relative isolate overflow-hidden rounded-[24px] border border-[#7F140A] bg-gradient-to-br from-[#C42D18] via-[#A82414] to-[#580E07] p-6 text-[#FAF8F5] shadow-[0_24px_64px_-28px_rgba(88,14,7,0.45)] sm:rounded-[28px] sm:p-10 lg:p-12">

@@ -9,13 +9,21 @@ export type DividerTheme =
   | "sky-sun"
   | "crimson-obsidian";
 
+export type DividerSurface = "canvas" | "linen" | "obsidian";
+
 interface SectionDividerProps {
   label: string;
   theme?: DividerTheme;
-  from?: "canvas" | "subtle";
-  to?: "canvas" | "subtle";
+  from?: DividerSurface;
+  to?: DividerSurface;
   className?: string;
 }
+
+const SURFACE_HEX: Record<DividerSurface, string> = {
+  canvas: "#FAF8F5",
+  linen: "#EAE3D8",
+  obsidian: "#161413",
+};
 
 const THEME_PALETTES: Record<
   DividerTheme,
@@ -37,9 +45,10 @@ export function SectionDivider({
   to = "canvas",
   className,
 }: SectionDividerProps) {
-  const fromColor = from === "subtle" ? "#F3EFEA" : "#FAF8F5";
-  const toColor = to === "subtle" ? "#F3EFEA" : "#FAF8F5";
+  const fromColor = SURFACE_HEX[from];
+  const toColor = SURFACE_HEX[to];
   const { accentTop, accentBottom } = THEME_PALETTES[theme];
+  const isDarkFrom = from === "obsidian";
 
   return (
     <div
@@ -49,14 +58,28 @@ export function SectionDivider({
     >
       {/* Subtle chapter coordinate strip above the colored checkered seam */}
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-5 pt-4 pb-2 sm:px-8">
-        <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.09em] text-[var(--ink-muted)]">
+        <span
+          className={cn(
+            "inline-flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.09em]",
+            isDarkFrom ? "text-[#A8A29E]" : "text-[var(--ink-muted)]"
+          )}
+        >
           <span
             className="h-2 w-2 shrink-0"
             style={{ backgroundColor: accentTop }}
           />
           <span>[ {label} ]</span>
         </span>
-        <span className="mx-4 h-px flex-1 bg-gradient-to-r from-[var(--border-hairline)] to-transparent" />
+        <span
+          className={cn(
+            "mx-4 h-px flex-1 bg-gradient-to-r to-transparent",
+            isDarkFrom
+              ? "from-white/15"
+              : from === "linen"
+                ? "from-[#CFC6B8]"
+                : "from-[var(--border-hairline)]"
+          )}
+        />
         <span className="inline-flex items-center gap-1">
           <span
             className="h-1.5 w-1.5"

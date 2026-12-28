@@ -15,35 +15,13 @@ interface HeroSectionProps {
 
 export function HeroSection({ locale, copy, settings }: HeroSectionProps) {
   const cvUrl = pickLocalized(locale, settings.cv_url_en, settings.cv_url_id);
-  const availability = pickLocalized(
-    locale,
-    settings.availability_en,
-    settings.availability_id
-  );
   const prefix = locale === "id" ? "/id" : "";
 
   return (
     <section
       id="hero"
-      className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 pt-28 pb-16 sm:px-8 sm:pt-32 sm:pb-20 text-center"
+      className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 pt-32 pb-16 sm:px-8 sm:pt-36 sm:pb-20 text-center"
     >
-      <div className="mb-7 flex flex-wrap items-center justify-center gap-3">
-        <span className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
-          {copy.roleTag}
-        </span>
-
-        {settings.is_open_to_work && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-open-bg)] px-3 py-1 text-xs font-semibold text-[var(--status-open)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-open)]" />
-            {availability}
-          </span>
-        )}
-
-        <span className="hidden sm:inline font-mono text-xs text-[var(--ink-muted)]">
-          {copy.regionTag}
-        </span>
-      </div>
-
       <h1 className="flex flex-col items-center gap-2 sm:gap-3 font-sans text-[2.45rem] sm:text-[3.75rem] lg:text-[4.35rem] font-bold leading-[1.03] tracking-[-0.035em] text-[var(--ink-primary)]">
         <span className="flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-4">
           <span>{copy.headlineLine1Sans}</span>

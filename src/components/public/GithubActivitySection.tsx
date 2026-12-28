@@ -19,10 +19,17 @@ export function GithubActivitySection({
   githubUrl,
 }: GithubActivitySectionProps) {
   return (
-    <section id="activity" className="py-10 sm:py-12">
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+    <section
+      id="activity"
+      className="relative overflow-hidden bg-[#161413] py-14 text-[#FAF8F5] sm:py-16"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(168,36,20,0.16)_0%,transparent_55%)]"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <AnimatedContent distance={28} duration={0.7} threshold={0.12}>
-          <div className="flex flex-col gap-5 rounded-[24px] border border-[#292524] bg-[#161413] p-5 text-[#FAF8F5] sm:p-8 lg:p-9">
+          <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
               <span className="font-mono text-xs font-medium tracking-[0.06em] text-[#F27A5E]">
                 {copy.tag}

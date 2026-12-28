@@ -13,21 +13,21 @@ interface CoreStackSectionProps {
 const SURFACE_STYLES = [
   {
     span: "lg:col-span-7",
-    card: "bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)]",
+    card: "bg-[#FAF8F5] border border-[#E6E0D8] text-[#161413]",
     tag: "text-[var(--accent-crimson)]",
-    num: "text-[#E6E0D8]",
+    num: "text-[#DFD7CC]",
     serif: "text-[var(--accent-crimson)]",
     desc: "text-[var(--ink-secondary)]",
-    chip: "bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--ink-primary)]",
+    chip: "bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[#161413]",
   },
   {
     span: "lg:col-span-5",
-    card: "bg-[#161413] border border-[#292524] text-[#FAF8F5]",
+    card: "bg-[#1F1C1A] border border-white/12 text-[#FAF8F5]",
     tag: "text-[#F27A5E]",
-    num: "text-[#292524]",
+    num: "text-white/10",
     serif: "text-[#F27A5E]",
     desc: "text-[#A8A29E]",
-    chip: "bg-[#292524] border border-[#44403C] text-[#FAF8F5]",
+    chip: "bg-[#2C2825] border border-white/10 text-[#FAF8F5]",
   },
   {
     span: "lg:col-span-5",
@@ -40,34 +40,41 @@ const SURFACE_STYLES = [
   },
   {
     span: "lg:col-span-7",
-    card: "bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--ink-primary)]",
+    card: "bg-[#EAE3D8] border border-[#D8CFC2] text-[#161413]",
     tag: "text-[var(--accent-crimson)]",
-    num: "text-[#D6CFC6]",
+    num: "text-[#CFC5B6]",
     serif: "text-[var(--accent-crimson)]",
     desc: "text-[var(--ink-secondary)]",
-    chip: "bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)]",
+    chip: "bg-[#FAF8F5] border border-[#D8CFC2] text-[#161413]",
   },
 ];
 
 export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
   return (
-    <section id="stack" className="bg-[var(--bg-subtle)] py-16 sm:py-20">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-10 px-5 sm:px-8">
+    <section
+      id="stack"
+      className="relative overflow-hidden bg-[#161413] py-16 text-[#FAF8F5] sm:py-20"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,36,20,0.16)_0%,transparent_55%)]"
+      />
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col gap-10 px-5 sm:px-8">
         <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-2">
-              <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
+              <span className="font-mono text-xs font-medium tracking-[0.06em] text-[#F27A5E]">
                 {copy.tag}
               </span>
-              <h2 className="flex items-baseline gap-2.5 font-sans text-[2.25rem] sm:text-[2.5rem] font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
+              <h2 className="flex items-baseline gap-2.5 font-sans text-[2.25rem] sm:text-[2.5rem] font-bold tracking-[-0.03em] text-[#FAF8F5]">
                 <span>{copy.titleSans}</span>
-                <span className="font-serif text-[1.18em] font-normal italic text-[var(--accent-crimson)]">
+                <span className="font-serif text-[1.18em] font-normal italic text-[#F27A5E]">
                   {copy.titleSerif}
                 </span>
               </h2>
             </div>
 
-            <p className="font-mono text-[11px] tracking-[0.05em] text-[var(--ink-muted)]">
+            <p className="font-mono text-[11px] tracking-[0.05em] text-[#A8A29E]">
               {copy.indexStrip}
             </p>
           </div>

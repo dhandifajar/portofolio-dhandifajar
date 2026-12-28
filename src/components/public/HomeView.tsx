@@ -64,13 +64,13 @@ export async function HomeView({ locale }: HomeViewProps) {
           label={copy.dividers.stack}
           theme="crimson"
           from="canvas"
-          to="subtle"
+          to="obsidian"
         />
         <CoreStackSection locale={locale} copy={copy.coreStack} />
         <SectionDivider
           label={copy.dividers.about}
           theme="terracotta-gold"
-          from="subtle"
+          from="obsidian"
           to="canvas"
         />
         <AboutSection locale={locale} copy={copy.about} />
@@ -78,7 +78,7 @@ export async function HomeView({ locale }: HomeViewProps) {
           label={copy.dividers.works}
           theme="stone-crimson"
           from="canvas"
-          to="subtle"
+          to="linen"
         />
         <SelectedWorksSection
           locale={locale}
@@ -88,7 +88,7 @@ export async function HomeView({ locale }: HomeViewProps) {
         <SectionDivider
           label={copy.dividers.experience}
           theme="amber-stone"
-          from="subtle"
+          from="linen"
           to="canvas"
         />
         <ExperienceSection locale={locale} copy={copy.experience} />
@@ -96,7 +96,7 @@ export async function HomeView({ locale }: HomeViewProps) {
           label={copy.dividers.activity}
           theme="obsidian-terracotta"
           from="canvas"
-          to="canvas"
+          to="obsidian"
         />
         <GithubActivitySection
           locale={locale}
@@ -107,8 +107,8 @@ export async function HomeView({ locale }: HomeViewProps) {
         <SectionDivider
           label={copy.dividers.cta}
           theme="terracotta-gold"
-          from="canvas"
-          to="canvas"
+          from="obsidian"
+          to="linen"
         />
         <AtmosphericCtaBanner
           copy={copy.bannerCta}
@@ -118,7 +118,7 @@ export async function HomeView({ locale }: HomeViewProps) {
         <SectionDivider
           label={copy.dividers.contact}
           theme="crimson-obsidian"
-          from="canvas"
+          from="linen"
           to="canvas"
         />
         <ContactCtaSection
