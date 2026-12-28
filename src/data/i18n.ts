@@ -107,6 +107,8 @@ export interface Dictionary {
     tag: string;
     titleSans: string;
     titleSerif: string;
+    canopyTag: string;
+    rootTag: string;
     educationTag: string;
   };
   activity: {
@@ -316,6 +318,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       tag: "[ TRACK RECORD ]",
       titleSans: "Work",
       titleSerif: "Experience",
+      canopyTag: "[ CAREER BRANCHES ]",
+      rootTag: "[ ROOTS & FOUNDATION ]",
       educationTag: "[ EDUCATION ]",
     },
     activity: {
@@ -601,6 +605,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       tag: "[ REKAM JEJAK ]",
       titleSans: "Pengalaman",
       titleSerif: "Kerja",
+      canopyTag: "[ CABANG KARIER ]",
+      rootTag: "[ AKAR & FONDASI ]",
       educationTag: "[ PENDIDIKAN ]",
     },
     activity: {

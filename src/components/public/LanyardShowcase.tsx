@@ -249,8 +249,8 @@ function StaticBadgeFallback({
   role: string;
 }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center px-6">
-      <div className="h-14 w-6 rounded-t-sm bg-gradient-to-b from-[#681107] to-[#A82414] shadow-sm" />
+    <div className="flex h-full w-full flex-col items-center justify-start px-6 pt-0">
+      <div className="h-24 w-8 rounded-none bg-gradient-to-b from-[#681107] to-[#A82414] shadow-sm" />
       <div className="h-3 w-8 rounded-sm bg-[#D6D3D1] shadow-sm" />
       <div className="w-[248px] overflow-hidden rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[0_24px_48px_rgba(22,20,19,0.14)]">
         <div className="h-1.5 w-full bg-gradient-to-r from-[#A82414] to-[#D9411E]" />
@@ -347,9 +347,9 @@ export function LanyardShowcase({
   return (
     <div
       ref={containerRef}
-      className="relative flex w-full flex-col items-center"
+      className="relative -mt-px flex w-full flex-col items-center"
     >
-      <div className="relative h-[500px] w-full sm:h-[560px]">
+      <div className="relative h-[520px] w-full sm:h-[580px]">
         {textures ? (
           <WebGLErrorBoundary fallback={fallback}>
             <DynamicLanyard
@@ -360,9 +360,9 @@ export function LanyardShowcase({
               orientation="portrait"
               finish="matte"
               cornerRadius={0.07}
-              size={0.9}
+              size={0.56}
               anchor="center"
-              strapLength={0.74}
+              strapLength={0.48}
               strapColor="#A82414"
               strapWidth={1.05}
               metal="silver"
@@ -380,7 +380,7 @@ export function LanyardShowcase({
         )}
       </div>
 
-      <p className="pointer-events-none -mt-3 select-none text-center font-mono text-[10px] tracking-[0.06em] text-[var(--ink-muted)]">
+      <p className="pointer-events-none -mt-2 select-none text-center font-mono text-[10px] tracking-[0.06em] text-[var(--ink-muted)]">
         {hint}
       </p>
     </div>

@@ -19,7 +19,7 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
   );
 
   return (
-    <section id="about" className="py-14 sm:py-16">
+    <section id="about" className="pt-0 pb-14 sm:pb-16">
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <AnimatedContent
           direction="horizontal"
@@ -37,7 +37,7 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
           />
         </AnimatedContent>
 
-        <div className="flex flex-col gap-7 lg:col-span-7 lg:pt-6">
+        <div className="flex flex-col gap-7 pt-4 sm:pt-8 lg:col-span-7 lg:pt-14">
           <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
             <div className="flex flex-col gap-3">
               <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
