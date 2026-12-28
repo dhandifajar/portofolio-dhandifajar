@@ -238,12 +238,14 @@ export interface Dictionary {
     mascotAria: string;
     mascotQuips: string[];
   };
+  ribbons: {
+    front: string[];
+    back: string[];
+  };
   dividers: {
-    stack: string;
     about: string;
     works: string;
     experience: string;
-    activity: string;
     cta: string;
     contact: string;
   };
@@ -644,12 +646,28 @@ export const dictionary: Record<Locale, Dictionary> = {
         "shipped with care ✦",
       ],
     },
+    ribbons: {
+      front: [
+        "FULLSTACK ENGINEERING",
+        "NEXT.JS & TYPESCRIPT",
+        "API ARCHITECTURE",
+        "POSTGRESQL & RLS",
+        "CORE WEB VITALS",
+        "CLEAN SYSTEMS",
+      ],
+      back: [
+        "SUB-SECOND INTERFACES",
+        "SCALABLE BACKENDS",
+        "DESIGN TO PRODUCTION",
+        "TYPE-SAFE CONTRACTS",
+        "ACCESSIBLE UX",
+        "ZERO-DOWNTIME SHIP",
+      ],
+    },
     dividers: {
-      stack: "01 · CORE STACK",
       about: "02 · ABOUT ME",
       works: "03 · SELECTED WORKS",
       experience: "04 · EXPERIENCE",
-      activity: "05 · GITHUB ACTIVITY",
       cta: "06 · LET'S TALK",
       contact: "07 · DIRECT CONTACT",
     },
@@ -1048,12 +1066,28 @@ export const dictionary: Record<Locale, Dictionary> = {
         "dirakit rapi ✦",
       ],
     },
+    ribbons: {
+      front: [
+        "FULLSTACK ENGINEERING",
+        "NEXT.JS & TYPESCRIPT",
+        "ARSITEKTUR API",
+        "POSTGRESQL & RLS",
+        "CORE WEB VITALS",
+        "SISTEM BERSIH",
+      ],
+      back: [
+        "ANTARMUKA CEPAT",
+        "BACKEND TANGGUH",
+        "DESAIN KE PRODUKSI",
+        "KONTRAK TYPE-SAFE",
+        "UX AKSESIBEL",
+        "RILIS ZERO-DOWNTIME",
+      ],
+    },
     dividers: {
-      stack: "01 · CORE STACK",
       about: "02 · TENTANG SAYA",
       works: "03 · KARYA PILIHAN",
       experience: "04 · PENGALAMAN",
-      activity: "05 · AKTIVITAS GITHUB",
       cta: "06 · MARI BERDISKUSI",
       contact: "07 · KONTAK LANGSUNG",
     },

@@ -8,6 +8,8 @@ import { HelloPreloader } from "./HelloPreloader";
 import { SiteNavbar } from "./SiteNavbar";
 import { HeroSection } from "./HeroSection";
 import { SectionDivider } from "./SectionDivider";
+import { CrossedMarqueeRibbons } from "./CrossedMarqueeRibbons";
+import { HalftoneWaveTransition } from "./HalftoneWaveTransition";
 import { CoreStackSection } from "./CoreStackSection";
 import { AboutSection } from "./AboutSection";
 import { SelectedWorksSection } from "./SelectedWorksSection";
@@ -60,11 +62,9 @@ export async function HomeView({ locale }: HomeViewProps) {
 
       <main id="main-content" className="flex flex-1 flex-col">
         <HeroSection locale={locale} copy={copy.hero} settings={settings} />
-        <SectionDivider
-          label={copy.dividers.stack}
-          theme="crimson"
-          from="canvas"
-          to="obsidian"
+        <CrossedMarqueeRibbons
+          frontItems={copy.ribbons.front}
+          backItems={copy.ribbons.back}
         />
         <CoreStackSection locale={locale} copy={copy.coreStack} />
         <SectionDivider
@@ -92,12 +92,7 @@ export async function HomeView({ locale }: HomeViewProps) {
           to="canvas"
         />
         <ExperienceSection locale={locale} copy={copy.experience} />
-        <SectionDivider
-          label={copy.dividers.activity}
-          theme="obsidian-terracotta"
-          from="canvas"
-          to="obsidian"
-        />
+        <HalftoneWaveTransition />
         <GithubActivitySection
           locale={locale}
           copy={copy.activity}
