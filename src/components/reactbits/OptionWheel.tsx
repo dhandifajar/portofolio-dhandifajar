@@ -34,6 +34,8 @@ export interface OptionWheelProps {
   loop?: boolean;
   draggable?: boolean;
   showNumbers?: boolean;
+  numberColor?: string;
+  autoFocus?: boolean;
   ariaLabel?: string;
   soundUrl?: string;
   soundVolume?: number;
@@ -80,6 +82,8 @@ const OptionWheel = ({
   loop = true,
   draggable = true,
   showNumbers = false,
+  numberColor = '#A82414',
+  autoFocus = false,
   ariaLabel = 'Option wheel',
   soundUrl = '',
   soundVolume = 0.5,
@@ -376,6 +380,12 @@ const OptionWheel = ({
     [applyTarget]
   );
 
+  useEffect(() => {
+    if (autoFocus) {
+      rootRef.current?.focus({ preventScroll: true });
+    }
+  }, [autoFocus]);
+
   useEffect(
     () => () => {
       if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
@@ -426,7 +436,8 @@ const OptionWheel = ({
             {showNumbers && (
               <span
                 aria-hidden="true"
-                className="font-mono text-[11px] font-semibold tracking-normal text-[#A82414]"
+                style={{ color: numberColor }}
+                className="font-mono text-[11px] font-semibold tracking-normal"
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
