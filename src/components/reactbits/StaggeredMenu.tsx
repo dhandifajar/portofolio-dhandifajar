@@ -1,7 +1,10 @@
 'use client';
 
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import OptionWheel from './OptionWheel';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export interface StaggeredMenuItem {
   label: string;
@@ -27,6 +30,8 @@ export interface StaggeredMenuProps {
   closeLabel?: string;
   navLabel?: string;
   socialsTitle?: string;
+  wheelHint?: string;
+  jumpLabel?: string;
   menuButtonColor?: string;
   openMenuButtonColor?: string;
   accentColor?: string;
@@ -35,6 +40,7 @@ export interface StaggeredMenuProps {
   closeOnClickAway?: boolean;
   onMenuOpen?: () => void;
   onMenuClose?: () => void;
+  onNavigate?: (link: string) => void;
 }
 
 export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
@@ -52,6 +58,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   closeLabel = 'Close',
   navLabel = '[ NAVIGATION ]',
   socialsTitle = 'Connect',
+  wheelHint = 'Scroll, drag, or ↑↓ to spin · Click or Enter to jump',
+  jumpLabel = 'Go to',
   menuButtonColor = '#161413',
   openMenuButtonColor = '#161413',
   changeMenuColorOnOpen = true,
@@ -59,9 +67,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   isFixed = false,
   closeOnClickAway = true,
   onMenuOpen,
-  onMenuClose
+  onMenuClose,
+  onNavigate
 }: StaggeredMenuProps) => {
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const openRef = useRef(false);
 
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -87,7 +97,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   const itemEntranceTweenRef = useRef<gsap.core.Tween | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const panel = panelRef.current;
       const preContainer = preLayersRef.current;
@@ -134,10 +144,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     }
     itemEntranceTweenRef.current?.kill();
 
-    const itemEls = Array.from(panel.querySelectorAll('.sm-panel-itemLabel')) as HTMLElement[];
-    const numberEls = Array.from(
-      panel.querySelectorAll('.sm-panel-list[data-numbering] .sm-panel-item')
-    ) as HTMLElement[];
+    const wheelStage = panel.querySelector('.sm-wheel-stage') as HTMLElement | null;
     const socialTitle = panel.querySelector('.sm-socials-title') as HTMLElement | null;
     const socialLinks = Array.from(panel.querySelectorAll('.sm-socials-link')) as HTMLElement[];
 
@@ -145,8 +152,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     const layerStates = layers.map(el => ({ el, start: offscreen }));
     const panelStart = offscreen;
 
-    if (itemEls.length) gsap.set(itemEls, { yPercent: 140, rotate: 10 });
-    if (numberEls.length) gsap.set(numberEls, { ['--sm-num-opacity' as string]: 0 });
+    if (wheelStage) gsap.set(wheelStage, { y: 18, opacity: 0 });
     if (socialTitle) gsap.set(socialTitle, { opacity: 0 });
     if (socialLinks.length) gsap.set(socialLinks, { y: 25, opacity: 0 });
 
@@ -167,23 +173,12 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       panelInsertTime
     );
 
-    if (itemEls.length) {
-      const itemsStartRatio = 0.15;
-      const itemsStart = panelInsertTime + panelDuration * itemsStartRatio;
-
+    if (wheelStage) {
       tl.to(
-        itemEls,
-        { yPercent: 0, rotate: 0, duration: 1, ease: 'power4.out', stagger: { each: 0.1, from: 'start' } },
-        itemsStart
+        wheelStage,
+        { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform' },
+        panelInsertTime + panelDuration * 0.18
       );
-
-      if (numberEls.length) {
-        tl.to(
-          numberEls,
-          { duration: 0.6, ease: 'power2.out', ['--sm-num-opacity' as string]: 1, stagger: { each: 0.08, from: 'start' } },
-          itemsStart + 0.1
-        );
-      }
     }
 
     if (socialTitle || socialLinks.length) {
@@ -246,13 +241,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       ease: 'power3.in',
       overwrite: 'auto',
       onComplete: () => {
-        const itemEls = Array.from(panel.querySelectorAll('.sm-panel-itemLabel')) as HTMLElement[];
-        if (itemEls.length) gsap.set(itemEls, { yPercent: 140, rotate: 10 });
-
-        const numberEls = Array.from(
-          panel.querySelectorAll('.sm-panel-list[data-numbering] .sm-panel-item')
-        ) as HTMLElement[];
-        if (numberEls.length) gsap.set(numberEls, { ['--sm-num-opacity' as string]: 0 });
+        const wheelStage = panel.querySelector('.sm-wheel-stage') as HTMLElement | null;
+        if (wheelStage) gsap.set(wheelStage, { y: 18, opacity: 0 });
 
         const socialTitle = panel.querySelector('.sm-socials-title') as HTMLElement | null;
         const socialLinks = Array.from(panel.querySelectorAll('.sm-socials-link')) as HTMLElement[];
@@ -378,6 +368,22 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       animateText(false);
     }
   }, [playClose, animateIcon, animateColor, animateText, onMenuClose]);
+
+  const handleActivateItem = useCallback(
+    (item?: StaggeredMenuItem) => {
+      if (!item) return;
+      closeMenu();
+      if (onNavigate) {
+        onNavigate(item.link);
+      } else if (typeof window !== 'undefined') {
+        window.location.assign(item.link);
+      }
+    },
+    [closeMenu, onNavigate]
+  );
+
+  const safeActiveIndex = items.length ? Math.min(activeIndex, items.length - 1) : 0;
+  const activeItem = items[safeActiveIndex];
 
   React.useEffect(() => {
     if (!open) return;
@@ -521,39 +527,76 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           className="staggered-menu-panel absolute top-0 right-0 h-full bg-white flex flex-col pt-24 pb-10 px-8 sm:px-12 overflow-y-auto z-10 pointer-events-auto shadow-2xl"
           aria-hidden={!open}
         >
-          <div className="sm-panel-inner flex-1 flex flex-col gap-6">
-            <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#78716C] uppercase">
-              {navLabel}
-            </p>
-            <ul
-              className="sm-panel-list list-none m-0 p-0 flex flex-col"
-              role="list"
-              data-numbering={displayItemNumbering || undefined}
-            >
-              {items && items.length > 0 &&
-                items.map((it, idx) => (
-                  <li
-                    className="sm-panel-itemWrap relative overflow-hidden border-b border-[#E6E0D8] last:border-b-0"
-                    key={it.label + idx}
+          <div className="sm-panel-inner flex-1 flex flex-col gap-5">
+            <div className="flex items-center justify-between gap-4 border-b border-[#E6E0D8] pb-3">
+              <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#78716C] uppercase">
+                {navLabel}
+              </p>
+              {items.length > 0 && (
+                <span className="font-mono text-[11px] font-semibold text-[#A82414]">
+                  {String(safeActiveIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+                </span>
+              )}
+            </div>
+
+            {items.length > 0 && (
+              <div className="sm-wheel-stage flex flex-1 flex-col justify-between gap-4">
+                <div className="relative flex flex-1 min-h-[300px] sm:min-h-[340px] items-center">
+                  {/* Focal guide bar aligned with the centered curved option */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-1/2 z-0 flex -translate-y-1/2 items-center gap-2"
                   >
-                    <a
-                      className="sm-panel-item group relative flex items-baseline gap-4 py-3.5 text-[#161413] font-bold text-[2.25rem] sm:text-[2.75rem] cursor-pointer leading-[1.05] tracking-[-0.03em] transition-colors duration-200 no-underline hover:text-[#A82414]"
-                      href={it.link}
-                      aria-label={it.ariaLabel}
-                      onClick={() => closeMenu()}
+                    <span className="h-2 w-2 rotate-45 bg-[#A82414] shrink-0" />
+                    <span className="h-px flex-1 bg-gradient-to-r from-[#A82414]/45 via-[#A82414]/15 to-transparent" />
+                  </div>
+
+                  {open && (
+                    <OptionWheel
+                      items={items.map(it => it.label)}
+                      defaultSelected={safeActiveIndex}
+                      onChange={idx => setActiveIndex(idx)}
+                      onActivate={idx => handleActivateItem(items[idx])}
+                      textColor="#A8A29E"
+                      activeColor="#161413"
+                      side="left"
+                      fontSize={2.15}
+                      spacing={1.65}
+                      curve={1.15}
+                      tilt={9}
+                      blur={1.25}
+                      fade={0.28}
+                      minOpacity={0.14}
+                      smoothing={160}
+                      inset={28}
+                      loop={true}
+                      draggable={true}
+                      showNumbers={displayItemNumbering}
+                      ariaLabel={navLabel}
+                      className="relative z-10 h-[300px] sm:h-[340px] w-full"
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-2.5">
+                  {activeItem && (
+                    <button
+                      type="button"
+                      onClick={() => handleActivateItem(activeItem)}
+                      className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-[#A82414] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#8F1D10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A82414]"
                     >
-                      {displayItemNumbering && (
-                        <span className="font-mono text-xs font-semibold text-[#A82414] tracking-normal">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                      )}
-                      <span className="sm-panel-itemLabel inline-block [transform-origin:50%_100%] will-change-transform">
-                        {it.label}
+                      <span>
+                        {jumpLabel} {activeItem.label}
                       </span>
-                    </a>
-                  </li>
-                ))}
-            </ul>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  )}
+                  <p className="font-mono text-[10.5px] leading-relaxed text-[#78716C]">
+                    {wheelHint}
+                  </p>
+                </div>
+              </div>
+            )}
 
             {displaySocials && socialItems && socialItems.length > 0 && (
               <div className="sm-socials mt-auto pt-6 border-t border-[#E6E0D8] flex flex-col gap-3" aria-label="Social links">

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback } from "react";
 import { ArrowDown } from "lucide-react";
 import { StaggeredMenu } from "@/components/reactbits/StaggeredMenu";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -24,8 +26,40 @@ export function SiteNavbar({
   githubUrl,
   linkedinUrl,
 }: SiteNavbarProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const prefix = locale === "id" ? "/id" : "";
   const homeHref = prefix || "/";
+
+  const handleNavigate = useCallback(
+    (link: string) => {
+      const [rawBase, hash] = link.split("#");
+      const targetBase = rawBase || "/";
+
+      if (hash && pathname === targetBase) {
+        const el = document.getElementById(hash);
+        if (el) {
+          const reduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches;
+          el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+          window.history.replaceState(null, "", `${targetBase}#${hash}`);
+          return;
+        }
+      }
+
+      if (!hash && pathname === targetBase) {
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        return;
+      }
+
+      router.push(link);
+    },
+    [pathname, router]
+  );
 
   const items = [
     { label: copy.home, ariaLabel: copy.home, link: homeHref },
@@ -56,6 +90,9 @@ export function SiteNavbar({
       closeLabel={copy.close}
       navLabel={copy.navLabel}
       socialsTitle={copy.socialsTitle}
+      wheelHint={copy.wheelHint}
+      jumpLabel={copy.jumpLabel}
+      onNavigate={handleNavigate}
       items={items}
       socialItems={socialItems}
       displaySocials={true}

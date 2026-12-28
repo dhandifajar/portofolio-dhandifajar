@@ -120,6 +120,25 @@ export const profileData = {
         "Sentry",
       ],
     },
+    {
+      number: "05",
+      title_en: "AI & Agents",
+      title_id: "AI & Agents",
+      description_en:
+        "Production LLM workflows, tool-calling protocols, retrieval pipelines, and model adaptation.",
+      description_id:
+        "Alur kerja LLM produksi, protokol tool-calling, pipeline retrieval, dan adaptasi model.",
+      tags: [
+        "MCP",
+        "Claude API",
+        "OpenAI API",
+        "AI Gateway",
+        "Agentic AI",
+        "RAG",
+        "Vector embeddings",
+        "LLM fine-tuning",
+      ],
+    },
   ] satisfies CapabilityItem[],
   experience: [
     {

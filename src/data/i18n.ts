@@ -19,6 +19,8 @@ export interface Dictionary {
     navLabel: string;
     socialsTitle: string;
     downloadCv: string;
+    wheelHint: string;
+    jumpLabel: string;
   };
   hero: {
     headlineLine1Sans: string;
@@ -271,6 +273,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       navLabel: "[ NAVIGATION ]",
       socialsTitle: "Connect",
       downloadCv: "Download CV",
+      wheelHint: "Scroll, drag, or ↑↓ to spin · Click or Enter to jump",
+      jumpLabel: "Go to",
     },
     hero: {
       headlineLine1Sans: "Engineering",
@@ -302,12 +306,13 @@ export const dictionary: Record<Locale, Dictionary> = {
       tag: "[ TECHNICAL ARSENAL ]",
       titleSans: "Core",
       titleSerif: "Stack",
-      indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS",
+      indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS · 05 AI & AGENTS",
       categoryMeta: [
         { number: "01", titleSans: "Frontend", titleSerif: "Engineering" },
         { number: "02", titleSans: "Backend", titleSerif: "& APIs" },
         { number: "03", titleSans: "Database", titleSerif: "& Data" },
         { number: "04", titleSans: "Tools", titleSerif: "& Workflow" },
+        { number: "05", titleSans: "AI &", titleSerif: "Agents" },
       ],
       keycapDeck: {
         hint: "Hover, click, or tap a key",
@@ -691,6 +696,8 @@ export const dictionary: Record<Locale, Dictionary> = {
       navLabel: "[ NAVIGASI ]",
       socialsTitle: "Terhubung",
       downloadCv: "Unduh CV",
+      wheelHint: "Scroll, geser, atau ↑↓ untuk putar · Klik atau Enter untuk buka",
+      jumpLabel: "Buka",
     },
     hero: {
       headlineLine1Sans: "Merancang",
@@ -722,12 +729,13 @@ export const dictionary: Record<Locale, Dictionary> = {
       tag: "[ ARSENAL TEKNIS ]",
       titleSans: "Core",
       titleSerif: "Stack",
-      indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS",
+      indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS · 05 AI & AGENTS",
       categoryMeta: [
         { number: "01", titleSans: "Frontend", titleSerif: "Engineering" },
         { number: "02", titleSans: "Backend", titleSerif: "& API" },
         { number: "03", titleSans: "Database", titleSerif: "& Data" },
         { number: "04", titleSans: "Tools", titleSerif: "& Workflow" },
+        { number: "05", titleSans: "AI &", titleSerif: "Agents" },
       ],
       keycapDeck: {
         hint: "Hover, klik, atau tekan tombol",

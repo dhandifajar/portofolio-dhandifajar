@@ -46,6 +46,14 @@ const SURFACE_STYLES = [
     desc: "text-[var(--ink-secondary)]",
     chip: "bg-[#FAF8F5] border border-[#D8CFC2] text-[#161413]",
   },
+  {
+    span: "lg:col-span-12",
+    card: "relative overflow-hidden bg-gradient-to-br from-[#241E1B] via-[#1B1715] to-[#141110] border border-[#F5CC65]/28 text-[#FAF8F5]",
+    num: "text-[#F5CC65]/18",
+    serif: "text-[#F5CC65]",
+    desc: "text-[#A8A29E]",
+    chip: "bg-white/[0.05] border border-[#F5CC65]/22 text-[#FAF8F5] transition-colors hover:border-[#F5CC65]/55",
+  },
 ];
 
 export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
@@ -98,6 +106,83 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
                 threshold={0.1}
                 className={theme.span}
               >
+                {idx === 4 ? (
+                  <article
+                    className={cn(
+                      "flex h-full flex-col gap-6 rounded-[20px] p-7 sm:p-8 transition-transform duration-200 hover:-translate-y-0.5 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8",
+                      theme.card
+                    )}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(245,204,101,0.16)_0%,transparent_70%)]"
+                    />
+                    <span
+                      className={cn(
+                        "pointer-events-none absolute top-6 right-7 hidden font-serif text-4xl italic leading-none select-none lg:block",
+                        theme.num
+                      )}
+                      aria-hidden="true"
+                    >
+                      {meta.number}
+                    </span>
+
+                    <div className="relative z-10 flex flex-col gap-3 lg:col-span-5">
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="flex flex-wrap items-baseline gap-2 pt-0.5 font-sans text-[1.65rem] sm:text-[1.8rem] font-bold tracking-[-0.025em]">
+                          <span>{meta.titleSans}</span>
+                          <span
+                            className={cn(
+                              "font-serif text-[1.16em] font-normal italic",
+                              theme.serif
+                            )}
+                          >
+                            {meta.titleSerif}
+                          </span>
+                        </h3>
+                        <span
+                          className={cn(
+                            "shrink-0 font-serif text-4xl italic leading-none select-none lg:hidden",
+                            theme.num
+                          )}
+                          aria-hidden="true"
+                        >
+                          {meta.number}
+                        </span>
+                      </div>
+
+                      <p className={cn("max-w-[44ch] text-sm leading-[1.62]", theme.desc)}>
+                        {desc}
+                      </p>
+                    </div>
+
+                    <ul
+                      className="relative z-10 flex flex-wrap gap-2.5 lg:col-span-7 lg:pr-12"
+                      role="list"
+                    >
+                      {cap.tags.map((tech, tIdx) => (
+                        <li
+                          key={tech}
+                          className={cn(
+                            "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-[11.5px] font-medium",
+                            theme.chip
+                          )}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              "size-1.5 shrink-0 rounded-full",
+                              tIdx % 2 === 0
+                                ? "bg-[#F5CC65] shadow-[0_0_8px_rgba(245,204,101,0.7)]"
+                                : "bg-[#F27A5E] shadow-[0_0_8px_rgba(242,122,94,0.65)]"
+                            )}
+                          />
+                          <span>{tech}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ) : (
                 <article
                   className={cn(
                     "flex h-full flex-col justify-between gap-5 rounded-[20px] p-7 sm:p-8 transition-transform duration-200 hover:-translate-y-0.5",
@@ -151,6 +236,7 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
                   </ul>
                 )}
               </article>
+                )}
               </AnimatedContent>
             );
           })}
