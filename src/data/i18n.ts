@@ -92,6 +92,16 @@ export interface Dictionary {
       }[];
       insights: Record<string, string>;
     };
+    frontendShowcase: {
+      filename: string;
+      badge: string;
+      pillars: { label: string; value: string }[];
+    };
+    dbPreview: {
+      tag: string;
+      engine: string;
+      rows: { key: string; value: string }[];
+    };
     backendCalls: {
       tag: string;
       replay: string;
@@ -125,9 +135,6 @@ export interface Dictionary {
     facts: { label: string; value: string }[];
     principlesHeading: string;
     findMeHeading: string;
-    findMeSub: string;
-    copyEmail: string;
-    emailCopied: string;
   };
   works: {
     tag: string;
@@ -442,6 +449,24 @@ export const dictionary: Record<Locale, Dictionary> = {
           "database:scale": "Versioned migrations & pooling handle growth cleanly.",
         },
       },
+      frontendShowcase: {
+        filename: "ui/design-system.tsx",
+        badge: "RSC · WCAG AA",
+        pillars: [
+          { label: "RENDERING", value: "Server + Client" },
+          { label: "STYLING", value: "Design Tokens" },
+          { label: "MOTION", value: "GPU · 60 FPS" },
+        ],
+      },
+      dbPreview: {
+        tag: "[ SCHEMA & RLS ]",
+        engine: "POSTGRES 16",
+        rows: [
+          { key: "INDEX", value: "btree (status, sort_order)" },
+          { key: "POLICY", value: "RLS: public read · auth write" },
+          { key: "MIGRATE", value: "versioned SQL · zero drift" },
+        ],
+      },
       backendCalls: {
         tag: "[ LIVE API PIPELINE ]",
         replay: "Replay",
@@ -482,10 +507,7 @@ export const dictionary: Record<Locale, Dictionary> = {
         { label: "APPROACH", value: "Product & Perf" },
       ],
       principlesHeading: "[ ENGINEERING PRINCIPLES ]",
-      findMeHeading: "[ FIND ME AT ]",
-      findMeSub: "Say hi, review my code, or connect for roles & collabs.",
-      copyEmail: "Copy email",
-      emailCopied: "Copied!",
+      findMeHeading: "Find me at",
     },
     works: {
       tag: "[ SELECTED ]",
@@ -892,6 +914,24 @@ export const dictionary: Record<Locale, Dictionary> = {
           "database:scale": "Migrasi berversi & pooling menangani pertumbuhan dengan rapi.",
         },
       },
+      frontendShowcase: {
+        filename: "ui/design-system.tsx",
+        badge: "RSC · WCAG AA",
+        pillars: [
+          { label: "RENDERING", value: "Server + Client" },
+          { label: "STYLING", value: "Design Tokens" },
+          { label: "GERAK", value: "GPU · 60 FPS" },
+        ],
+      },
+      dbPreview: {
+        tag: "[ SKEMA & RLS ]",
+        engine: "POSTGRES 16",
+        rows: [
+          { key: "INDEX", value: "btree (status, sort_order)" },
+          { key: "POLICY", value: "RLS: baca publik · tulis auth" },
+          { key: "MIGRASI", value: "SQL berversi · rapi" },
+        ],
+      },
       backendCalls: {
         tag: "[ ALUR API LANGSUNG ]",
         replay: "Ulangi",
@@ -932,10 +972,7 @@ export const dictionary: Record<Locale, Dictionary> = {
         { label: "PENDEKATAN", value: "Produk & Performa" },
       ],
       principlesHeading: "[ PRINSIP ENGINEERING ]",
-      findMeHeading: "[ TEMUKAN SAYA DI ]",
-      findMeSub: "Sapa langsung, cek kode saya, atau ajak kolaborasi.",
-      copyEmail: "Salin email",
-      emailCopied: "Disalin!",
+      findMeHeading: "Temukan saya di",
     },
     works: {
       tag: "[ PILIHAN ]",

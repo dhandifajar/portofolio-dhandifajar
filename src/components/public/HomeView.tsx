@@ -83,9 +83,9 @@ export async function HomeView({ locale }: HomeViewProps) {
         />
         <SectionDivider
           label={copy.dividers.works}
-          theme="crimson-obsidian"
+          theme="stone-crimson"
           from="canvas"
-          to="obsidian"
+          to="canvas"
         />
         <ScrollMaskStory
           copy={copy.scrollMask}

@@ -154,34 +154,36 @@ export function ScrollMaskStory({ copy, imageSrc }: ScrollMaskStoryProps) {
 
   if (reducedMotion) {
     return (
-      <section className="relative w-full overflow-hidden bg-[#161413]">
-        <div className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden sm:min-h-[460px]">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(217,65,30,0.42)_0%,rgba(22,20,19,0.9)_72%)]" />
-          <Image
-            src={imageSrc}
-            alt={copy.imageAlt}
-            fill
-            sizes="100vw"
-            quality={82}
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(22,20,19,0.52)_0%,rgba(22,20,19,0.22)_55%,rgba(22,20,19,0.62)_100%)]"
-          />
-          <div className="relative z-10 flex max-w-[780px] flex-col items-center gap-3 px-6 text-center">
-            <span className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#F5CC65]">
-              {copy.tag}
-            </span>
-            <h2 className="flex flex-wrap items-baseline justify-center gap-x-3 font-sans text-[clamp(2.35rem,6.5vw,5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#FAF8F5]">
-              <span>{copy.titleSans}</span>
-              <span className="font-serif text-[1.15em] font-normal italic text-[#F5CC65]">
-                {copy.titleSerif}
+      <section className="relative w-full overflow-hidden bg-[var(--bg-canvas)]">
+        <div className="mx-auto w-full max-w-[1200px] px-5 py-10 sm:px-8 sm:py-12">
+          <div className="relative flex min-h-[340px] w-full items-center justify-center overflow-hidden rounded-[24px] sm:min-h-[420px]">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(217,65,30,0.42)_0%,rgba(22,20,19,0.9)_72%)]" />
+            <Image
+              src={imageSrc}
+              alt={copy.imageAlt}
+              fill
+              sizes="(max-width: 1200px) 100vw, 1200px"
+              quality={82}
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(22,20,19,0.52)_0%,rgba(22,20,19,0.22)_55%,rgba(22,20,19,0.62)_100%)]"
+            />
+            <div className="relative z-10 flex max-w-[780px] flex-col items-center gap-3 px-6 text-center">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#F5CC65]">
+                {copy.tag}
               </span>
-            </h2>
-            <p className="max-w-[46ch] text-sm leading-relaxed text-[#E7E5E4] sm:text-base">
-              {copy.subtitle}
-            </p>
+              <h2 className="flex flex-wrap items-baseline justify-center gap-x-3 font-sans text-[clamp(2.2rem,5.5vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#FAF8F5]">
+                <span>{copy.titleSans}</span>
+                <span className="font-serif text-[1.15em] font-normal italic text-[#F5CC65]">
+                  {copy.titleSerif}
+                </span>
+              </h2>
+              <p className="max-w-[46ch] text-sm leading-relaxed text-[#E7E5E4] sm:text-base">
+                {copy.subtitle}
+              </p>
+            </div>
           </div>
         </div>
         {bottomSeam}
@@ -192,12 +194,12 @@ export function ScrollMaskStory({ copy, imageSrc }: ScrollMaskStoryProps) {
   return (
     <section
       ref={runwayRef}
-      className="relative flex w-full flex-col bg-[#161413]"
+      className="relative flex w-full flex-col bg-[var(--bg-canvas)]"
     >
-      <div className="relative h-[165vh] w-full bg-[#161413]">
+      <div className="relative h-[165vh] w-full bg-[var(--bg-canvas)]">
         <div
           ref={stageRef}
-          className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[#161413]"
+          className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[var(--bg-canvas)]"
         >
           {/* Feathered circular aperture layer */}
           <div
@@ -250,11 +252,11 @@ export function ScrollMaskStory({ copy, imageSrc }: ScrollMaskStoryProps) {
           {/* Bottom aperture scroll cue */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-[#161413]/75 px-3.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#E7E5E4] backdrop-blur-sm will-change-[opacity]"
+            className="pointer-events-none absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 px-3.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.06em] text-[var(--ink-secondary)] shadow-[0_4px_16px_rgba(22,20,19,0.08)] backdrop-blur-sm will-change-[opacity]"
             style={{ opacity: "var(--cue-o, 1)" }}
           >
             <span>{copy.scrollCue}</span>
-            <ArrowDown className="h-3 w-3 text-[#F5CC65]" />
+            <ArrowDown className="h-3 w-3 text-[var(--accent-crimson)]" />
           </div>
         </div>
       </div>

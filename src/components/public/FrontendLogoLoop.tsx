@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Dictionary } from "@/data/i18n";
 
 interface StackLogoItem {
   name: string;
@@ -243,11 +244,11 @@ function MarqueeRow({
     <div className="stack-marquee-row relative overflow-hidden py-1">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#FAF8F5] to-transparent sm:w-14"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F3EFEA] to-transparent sm:w-14"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#FAF8F5] to-transparent sm:w-14"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F3EFEA] to-transparent sm:w-14"
       />
       <div
         className={
@@ -271,11 +272,49 @@ function MarqueeRow({
   );
 }
 
-export function FrontendLogoLoop() {
+interface FrontendLogoLoopProps {
+  copy: Dictionary["coreStack"]["frontendShowcase"];
+}
+
+export function FrontendLogoLoop({ copy }: FrontendLogoLoopProps) {
   return (
-    <div className="flex flex-col gap-2.5 pt-2">
-      <MarqueeRow items={ROW_TOP} direction="left" />
-      <MarqueeRow items={ROW_BOTTOM} direction="right" />
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#E6E0D8] bg-[#F3EFEA]/85 p-3.5 sm:p-4">
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <div className="flex items-center gap-2">
+          <span className="flex items-center gap-1" aria-hidden="true">
+            <span className="size-2 rounded-full bg-[#D9411E]" />
+            <span className="size-2 rounded-full bg-[#E5B44A]" />
+            <span className="size-2 rounded-full bg-[#CFC6B8]" />
+          </span>
+          <span className="font-mono text-[10px] font-medium tracking-[0.04em] text-[#57534E]">
+            {copy.filename}
+          </span>
+        </div>
+        <span className="rounded-full border border-[#D8CFC2] bg-[#FAF8F5] px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-[0.05em] text-[#A82414]">
+          {copy.badge}
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <MarqueeRow items={ROW_TOP} direction="left" />
+        <MarqueeRow items={ROW_BOTTOM} direction="right" />
+      </div>
+
+      <div className="grid grid-cols-1 gap-2 border-t border-[#E6E0D8] pt-3 sm:grid-cols-3">
+        {copy.pillars.map((pillar) => (
+          <div
+            key={pillar.label}
+            className="flex flex-col gap-0.5 rounded-xl border border-[#E6E0D8] bg-[#FAF8F5] px-3 py-2"
+          >
+            <span className="font-mono text-[9px] font-semibold tracking-[0.08em] text-[#78716C]">
+              {pillar.label}
+            </span>
+            <span className="text-[12px] font-semibold text-[#161413]">
+              {pillar.value}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

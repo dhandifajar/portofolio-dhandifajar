@@ -1,11 +1,10 @@
-import { ArrowUpRight, Globe, Mail } from "lucide-react";
+import { Globe, Mail } from "lucide-react";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import type { Locale } from "@/types/i18n";
 import { pickLocalized } from "@/types/i18n";
 import type { Dictionary } from "@/data/i18n";
-import { profileData, type SocialAccountItem } from "@/data/profile";
+import { defaultSiteSettings, profileData, type SocialAccountItem } from "@/data/profile";
 import { AboutMarkerStatement } from "./AboutMarkerStatement";
-import { CopyEmailButton } from "./CopyEmailButton";
 import { LanyardShowcase } from "./LanyardShowcase";
 
 interface AboutSectionProps {
@@ -101,13 +100,14 @@ export function AboutSection({
   linkedinUrl,
 }: AboutSectionProps) {
   const socialLinks: ResolvedSocialLink[] = [];
+  const resolvedGithubUrl = githubUrl || defaultSiteSettings.github_url;
 
-  if (githubUrl) {
+  if (resolvedGithubUrl) {
     socialLinks.push({
       platform: "github",
       label: "GitHub",
-      handle: parseGithubHandle(githubUrl),
-      href: githubUrl,
+      handle: parseGithubHandle(resolvedGithubUrl),
+      href: resolvedGithubUrl,
       external: true,
     });
   }
@@ -159,50 +159,27 @@ export function AboutSection({
             />
           </AnimatedContent>
 
-          <AnimatedContent distance={20} duration={0.6} delay={0.08} threshold={0.12}>
-            <div className="flex flex-col gap-3.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-[0_1px_2px_rgba(22,20,19,0.03)]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--accent-crimson)]">
-                  {copy.findMeHeading}
-                </span>
-                <CopyEmailButton
-                  variant="link"
-                  email={email}
-                  label={copy.copyEmail}
-                  copiedLabel={copy.emailCopied}
-                />
-              </div>
+          <AnimatedContent distance={16} duration={0.55} delay={0.08} threshold={0.12}>
+            <div className="flex flex-col items-center gap-2.5 pt-1">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                {copy.findMeHeading}
+              </span>
 
-              <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
-                {copy.findMeSub}
-              </p>
-
-              <ul className="flex flex-col gap-2" role="list">
+              <ul
+                className="flex flex-wrap items-center justify-center gap-2.5"
+                role="list"
+              >
                 {socialLinks.map((item) => (
                   <li key={`${item.platform}-${item.href}`}>
                     <a
                       href={item.href}
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-crimson)]/45 hover:bg-[var(--bg-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-crimson)]/40"
+                      aria-label={`${item.label} (${item.handle})`}
+                      title={`${item.label} · ${item.handle}`}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[0_2px_10px_rgba(22,20,19,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-crimson)] hover:bg-[var(--accent-crimson)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-crimson)]/40"
                     >
-                      <span className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors group-hover:border-[var(--accent-crimson)]/35 group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent-crimson)]">
-                          <SocialPlatformIcon platform={item.platform} />
-                        </span>
-                        <span className="flex min-w-0 flex-col leading-tight">
-                          <span className="text-[13px] font-bold text-[var(--ink-primary)]">
-                            {item.label}
-                          </span>
-                          <span className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
-                            {item.handle}
-                          </span>
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-crimson)]"
-                        aria-hidden="true"
-                      />
+                      <SocialPlatformIcon platform={item.platform} />
                     </a>
                   </li>
                 ))}

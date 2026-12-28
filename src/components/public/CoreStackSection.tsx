@@ -8,6 +8,7 @@ import { CoreStackPatchbay } from "./CoreStackPatchbay";
 import { FrontendLogoLoop } from "./FrontendLogoLoop";
 import { ToolsKeycapDeck } from "./ToolsKeycapDeck";
 import { BackendCallChips } from "./BackendCallChips";
+import { DatabaseSchemaPreview } from "./DatabaseSchemaPreview";
 import { AiAgentLatticeBar } from "./AiAgentLatticeBar";
 
 interface CoreStackSectionProps {
@@ -221,10 +222,27 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
                 </div>
 
                 {idx === 0 ? (
-                  <FrontendLogoLoop />
+                  <FrontendLogoLoop copy={copy.frontendShowcase} />
                 ) : idx === 1 ? (
                   <div className="flex flex-col gap-3.5 pt-1">
                     <BackendCallChips copy={copy.backendCalls} />
+                    <ul className="flex flex-wrap gap-2" role="list">
+                      {cap.tags.map((tech) => (
+                        <li
+                          key={tech}
+                          className={cn(
+                            "rounded-lg px-3 py-1.5 font-mono text-[11px] font-medium",
+                            theme.chip
+                          )}
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : idx === 2 ? (
+                  <div className="flex flex-col gap-3.5 pt-1">
+                    <DatabaseSchemaPreview copy={copy.dbPreview} />
                     <ul className="flex flex-wrap gap-2" role="list">
                       {cap.tags.map((tech) => (
                         <li
