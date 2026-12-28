@@ -19,8 +19,6 @@ export interface Dictionary {
     navLabel: string;
     socialsTitle: string;
     downloadCv: string;
-    wheelHint: string;
-    jumpLabel: string;
   };
   hero: {
     headlineLine1Sans: string;
@@ -273,8 +271,6 @@ export const dictionary: Record<Locale, Dictionary> = {
       navLabel: "[ NAVIGATION ]",
       socialsTitle: "Connect",
       downloadCv: "Download CV",
-      wheelHint: "Scroll, drag, or ↑↓ to spin · Click or Enter to jump",
-      jumpLabel: "Go to",
     },
     hero: {
       headlineLine1Sans: "Engineering",
@@ -696,8 +692,6 @@ export const dictionary: Record<Locale, Dictionary> = {
       navLabel: "[ NAVIGASI ]",
       socialsTitle: "Terhubung",
       downloadCv: "Unduh CV",
-      wheelHint: "Scroll, geser, atau ↑↓ untuk putar · Klik atau Enter untuk buka",
-      jumpLabel: "Buka",
     },
     hero: {
       headlineLine1Sans: "Merancang",
