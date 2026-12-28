@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useInViewport } from "@/hooks/useInViewport";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const DynamicLetterGlitch = dynamic(
   () => import("@/components/reactbits/LetterGlitch"),
@@ -9,30 +10,12 @@ const DynamicLetterGlitch = dynamic(
 );
 
 export function ContactGlitchBackdrop() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [shouldMount, setShouldMount] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const el = containerRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldMount(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "160px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const reducedMotion = useReducedMotion();
+  const [containerRef, shouldMount] = useInViewport<HTMLDivElement>({
+    rootMargin: "180px",
+    once: true,
+    disabled: reducedMotion,
+  });
 
   return (
     <div
@@ -59,6 +42,7 @@ export function ContactGlitchBackdrop() {
           centerFade={0.12}
           intro={true}
           lightMode={false}
+          dpr={1.5}
           className="h-full w-full"
         />
       )}

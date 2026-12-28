@@ -21,8 +21,6 @@ export interface Dictionary {
     downloadCv: string;
   };
   hero: {
-    roleTag: string;
-    regionTag: string;
     headlineLine1Sans: string;
     headlineLine1Serif: string;
     headlineLine2Prefix: string;
@@ -48,7 +46,6 @@ export interface Dictionary {
     indexStrip: string;
     categoryMeta: {
       number: string;
-      tag: string;
       titleSans: string;
       titleSerif: string;
     }[];
@@ -112,7 +109,6 @@ export interface Dictionary {
       suffix: string;
     };
     replayMarks: string;
-    lanyardBadgeTag: string;
     lanyardHint: string;
     facts: { label: string; value: string }[];
     principlesHeading: string;
@@ -275,13 +271,11 @@ export const dictionary: Record<Locale, Dictionary> = {
       downloadCv: "Download CV",
     },
     hero: {
-      roleTag: "[ FULLSTACK SOFTWARE ENGINEER ]",
-      regionTag: "[ INDONESIA · WIB ]",
       headlineLine1Sans: "Engineering",
       headlineLine1Serif: "software",
       headlineLine2Prefix: "that feels",
       rotatingKeywords: ["effortless.", "reliable.", "scalable.", "memorable."],
-      keywordHint: "Hover letters or click to cycle",
+      keywordHint: "Hover or drag letters",
       intro:
         "I'm Dhandi Fajar — a Fullstack Software Engineer turning complex backend architecture and modern frontends into fast, dependable web products.",
       downloadCv: "Download CV",
@@ -308,10 +302,10 @@ export const dictionary: Record<Locale, Dictionary> = {
       titleSerif: "Stack",
       indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS",
       categoryMeta: [
-        { number: "01", tag: "[ 01 / FRONTEND ]", titleSans: "Frontend", titleSerif: "Engineering" },
-        { number: "02", tag: "[ 02 / BACKEND ]", titleSans: "Backend", titleSerif: "& APIs" },
-        { number: "03", tag: "[ 03 / DATABASE ]", titleSans: "Database", titleSerif: "& Data" },
-        { number: "04", tag: "[ 04 / TOOLS & DEVOPS ]", titleSans: "Tools", titleSerif: "& Workflow" },
+        { number: "01", titleSans: "Frontend", titleSerif: "Engineering" },
+        { number: "02", titleSans: "Backend", titleSerif: "& APIs" },
+        { number: "03", titleSans: "Database", titleSerif: "& Data" },
+        { number: "04", titleSans: "Tools", titleSerif: "& Workflow" },
       ],
       keycapDeck: {
         hint: "Hover, click, or tap a key",
@@ -438,7 +432,6 @@ export const dictionary: Record<Locale, Dictionary> = {
         suffix: " over-engineering.",
       },
       replayMarks: "Replay marks",
-      lanyardBadgeTag: "[ ID-2026 · DRAG OR CLICK TO FLIP ]",
       lanyardHint: "Drag, swing, or click the badge to flip",
       facts: [
         { label: "BASE", value: "Indonesia (WIB)" },
@@ -682,13 +675,11 @@ export const dictionary: Record<Locale, Dictionary> = {
       downloadCv: "Unduh CV",
     },
     hero: {
-      roleTag: "[ FULLSTACK SOFTWARE ENGINEER ]",
-      regionTag: "[ INDONESIA · WIB ]",
       headlineLine1Sans: "Merancang",
       headlineLine1Serif: "software",
       headlineLine2Prefix: "yang terasa",
       rotatingKeywords: ["mulus.", "andal.", "skalabel.", "berkesan."],
-      keywordHint: "Arahkan kursor atau klik untuk ganti kata",
+      keywordHint: "Arahkan kursor atau geser huruf",
       intro:
         "Saya Dhandi Fajar — Fullstack Software Engineer yang merangkai arsitektur backend tangguh dan frontend modern menjadi produk web yang cepat dan andal.",
       downloadCv: "Unduh CV",
@@ -715,10 +706,10 @@ export const dictionary: Record<Locale, Dictionary> = {
       titleSerif: "Stack",
       indexStrip: "01 FRONTEND · 02 BACKEND · 03 DATABASE · 04 TOOLS",
       categoryMeta: [
-        { number: "01", tag: "[ 01 / FRONTEND ]", titleSans: "Frontend", titleSerif: "Engineering" },
-        { number: "02", tag: "[ 02 / BACKEND ]", titleSans: "Backend", titleSerif: "& API" },
-        { number: "03", tag: "[ 03 / DATABASE ]", titleSans: "Database", titleSerif: "& Data" },
-        { number: "04", tag: "[ 04 / TOOLS & DEVOPS ]", titleSans: "Tools", titleSerif: "& Workflow" },
+        { number: "01", titleSans: "Frontend", titleSerif: "Engineering" },
+        { number: "02", titleSans: "Backend", titleSerif: "& API" },
+        { number: "03", titleSans: "Database", titleSerif: "& Data" },
+        { number: "04", titleSans: "Tools", titleSerif: "& Workflow" },
       ],
       keycapDeck: {
         hint: "Hover, klik, atau tekan tombol",
@@ -845,7 +836,6 @@ export const dictionary: Record<Locale, Dictionary> = {
         suffix: " yang tak perlu.",
       },
       replayMarks: "Ulangi coretan",
-      lanyardBadgeTag: "[ ID-2026 · GESER ATAU KLIK UNTUK BALIK ]",
       lanyardHint: "Geser, ayunkan, atau klik kartu untuk membalik",
       facts: [
         { label: "BASIS", value: "Indonesia (WIB)" },

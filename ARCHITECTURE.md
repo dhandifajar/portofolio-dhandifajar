@@ -365,3 +365,31 @@ Seluruh utilitas SEO dipusatkan di `src/lib/seo.ts`:
 | **ADR-03** | Bilingual via route prefix (`/` EN, `/id` ID) & kolom `_en`/`_id` | Library i18n runtime (mis. `next-intl` client) & tabel terjemahan terpisah | 0 KB overhead JS runtime, query SQL sangat sederhana & cepat, URL SEO-friendly (`hreflang` eksplisit). Trade-off: kurang cocok bila suatu hari butuh > 3 bahasa. |
 | **ADR-04** | Markdown disimpan di DB & dirender/di-sanitize di Server Component | Rich Text JSON (TipTap/Quill) atau MDX runtime | Ukuran bundle publik 0 KB untuk parser Markdown, sangat ramah bagi SWE untuk menulis snippet kode/arsitektur, aman dari XSS. Trade-off: editing visual tidak se-WYSIWYG editor blok besar. |
 | **ADR-05** | Pengalaman kerja & kemampuan statis di `src/data/profile.ts` pada MVP (P0) | Semua section langsung dinamis di Admin CMS | Mempercepat rilis MVP, menjaga konsistensi tipografi & layout HR 30-second scan, fokus CMS pada *Projects & Case Studies* yang paling sering diperbarui. Migrasi CMS penuh dilakukan di Phase 2. |
+
+---
+
+## 11. Performance, Anti-Lag & Clean Code Guardrails
+
+Standar rekayasa berikut wajib dijaga pada seluruh fitur lanjutan (termasuk Phase 4 Admin CMS dan penambahan komponen interaktif di masa depan):
+
+### 11.1 Shared Client Hooks (`src/hooks/`)
+- **`useReducedMotion()`:** Single source of truth berbasis `useSyncExternalStore` untuk `(prefers-reduced-motion: reduce)`. Jangan duplikasi `window.matchMedia` di dalam `useEffect` komponen.
+- **`useInViewport()`:** Hook `IntersectionObserver` standar untuk *lazy-mounting* island berat (WebGL/Canvas) dan mematikan animasi/timer saat keluar dari viewport.
+- **`useMascotBehavior()`:** Menangani gaze-tracking & kedipan karakter ASCII; hanya memasang listener `pointermove` pasif ketika karakter terlihat di layar dan tab aktif (`!document.hidden`).
+
+### 11.2 Budget Rendering Canvas & WebGL
+- **DPR Cap `≤ 1.5`:** Semua efek Canvas 2D dan WebGL (`ParticleText`, `LetterGlitch`, `Lanyard`, `TechText`) wajib membatasi resolusi backing store maksimal `1.5×` DPR agar tetap tajam namun ringan di layar Retina/HiDPI.
+- **Offscreen Blur Optimization:** Buffer efek glow/blur di Canvas dirender pada resolusi setengah (`0.5×`) untuk memangkas beban fill-rate GPU hingga `4×`.
+- **Mandatory Background-Tab Pause:** Setiap loop `requestAnimationFrame` wajib mengecek `!document.hidden` dan mendengarkan `visibilitychange`.
+- **Lazy Dynamic Import:** Island berbasis `three`, `webgl2`, atau Canvas besar wajib di-load via `next/dynamic(..., { ssr: false })` di balik `useInViewport()`.
+- **Hindari Full-Screen SVG Filter Overlay:** Jangan gunakan `fixed inset-0` dengan `<feTurbulence>` / noise SVG penuh layar karena memicu rasterisasi GPU berulang saat scroll.
+
+### 11.3 Disiplin Scroll & Event Handler
+- **Zero Non-Passive Wheel Listeners:** Jangan memasang listener `wheel` dengan `passive: false` kecuali fitur *smoothScroll* eksplisit diaktifkan (`smoothScroll={true}`), agar browser mempertahankan *compositor-threaded scrolling*.
+- **Viewport-Gated Pointer & Scroll Reads:** Listener global `pointermove`/`scroll` dilarang memanggil `getBoundingClientRect()` saat komponen sedang off-screen.
+- **Event Delegation untuk Grid Padat:** Komponen SVG/grid berjumlah ratusan node (mis. `GithubActivitySkyline`) wajib memakai event delegation pada container induk dan me-memoize formatter seperti `Intl.DateTimeFormat`.
+
+### 11.4 Disiplin Clean Code & Dead-Code Pruning
+- Pertahankan Server Component sebagai default (contoh: `FrontendLogoLoop`, `CoreStackSection`, `AboutSection`).
+- Setiap kali suatu komponen/copy diganti (seperti `ScrollReveal`, tag duplikat, atau keyframe CSS lama), hapus file, token CSS, dan field `i18n.ts`/`profile.ts` yatim pada commit yang sama.
+- Gunakan **Pure CSS 3D / CSS animations** terlebih dahulu sebelum menambah dependency WebGL/animasi berat baru.

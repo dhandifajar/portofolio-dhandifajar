@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useInViewport } from "@/hooks/useInViewport";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const DynamicParticleText = dynamic(
   () => import("@/components/reactbits/ParticleText"),
@@ -9,30 +10,12 @@ const DynamicParticleText = dynamic(
 );
 
 export function ParticleTextFooter() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [shouldMount, setShouldMount] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const el = containerRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldMount(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "140px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const reducedMotion = useReducedMotion();
+  const [containerRef, shouldMount] = useInViewport<HTMLDivElement>({
+    rootMargin: "320px",
+    once: true,
+    disabled: reducedMotion,
+  });
 
   return (
     <div ref={containerRef} className="relative w-full overflow-hidden pb-1 sm:pb-2">
@@ -45,17 +28,15 @@ export function ParticleTextFooter() {
             highlightColor="#FF5A36"
             highlightMode="motion"
             shape="circle"
-            intro="spiral"
-            scatter={240}
-            gatherDuration={1650}
-            stagger={380}
-            density={4}
+            intro="none"
+            scatter={0}
+            density={5}
             particleSize={1.45}
             pointerRepel={56}
             repelRadius={150}
             clickBurst={true}
             burstStrength={1.25}
-            idleDrift={0.55}
+            idleDrift={0.35}
             glow={true}
             fontSize="clamp(6rem, 26vw, 30rem)"
             fontWeight={800}

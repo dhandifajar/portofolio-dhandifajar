@@ -154,6 +154,7 @@ const ScrollStack = ({
     const target = windowed ? window : root;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const cache = new Map<string, string | number>();
+    let inView = true;
     let frame = 0;
     let glide = 0;
     let rest = 0;
@@ -317,6 +318,7 @@ const ScrollStack = ({
     };
 
     const onScroll = () => {
+      if (windowed && !inView) return;
       schedule();
       if (!gliding) settleSoon();
     };
@@ -346,11 +348,30 @@ const ScrollStack = ({
       settleSoon();
     };
 
-    const observer = new ResizeObserver(schedule);
+    const observer = new ResizeObserver(() => {
+      if (!windowed || inView) schedule();
+    });
     observer.observe(root);
     observer.observe(inner);
+    const viewObserver = windowed
+      ? new IntersectionObserver(
+          (entries) => {
+            const visibleNow = entries.some(entry => entry.isIntersecting);
+            if (visibleNow && !inView) {
+              inView = true;
+              schedule();
+            } else {
+              inView = visibleNow;
+            }
+          },
+          { rootMargin: '300px' }
+        )
+      : null;
+    if (viewObserver) viewObserver.observe(root);
     target.addEventListener('scroll', onScroll, { passive: true });
-    target.addEventListener('wheel', onWheel, { passive: false });
+    if (smoothScroll) {
+      target.addEventListener('wheel', onWheel, { passive: false });
+    }
     target.addEventListener('pointerdown', onPress, { passive: true });
     window.addEventListener('pointerup', onRelease, { passive: true });
     window.addEventListener('pointercancel', onRelease, { passive: true });
@@ -363,15 +384,18 @@ const ScrollStack = ({
       cancelAnimationFrame(glide);
       window.clearTimeout(rest);
       observer.disconnect();
+      viewObserver?.disconnect();
       target.removeEventListener('scroll', onScroll);
-      target.removeEventListener('wheel', onWheel);
+      if (smoothScroll) {
+        target.removeEventListener('wheel', onWheel);
+      }
       target.removeEventListener('pointerdown', onPress);
       window.removeEventListener('pointerup', onRelease);
       window.removeEventListener('pointercancel', onRelease);
       window.removeEventListener('resize', schedule);
       scheduleRef.current = null;
     };
-  }, [useWindowScroll]);
+  }, [useWindowScroll, smoothScroll]);
 
   return (
     <div

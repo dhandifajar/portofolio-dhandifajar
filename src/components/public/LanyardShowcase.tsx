@@ -2,8 +2,10 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Component, useEffect, useRef, useState } from "react";
+import { Component, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { useInViewport } from "@/hooks/useInViewport";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const DynamicLanyard = dynamic(
   () => import("@/components/reactbits/Lanyard"),
@@ -293,33 +295,15 @@ export function LanyardShowcase({
   name,
   role,
 }: LanyardShowcaseProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [shouldLoad3D, setShouldLoad3D] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const [containerRef, shouldLoad3D] = useInViewport<HTMLDivElement>({
+    rootMargin: "240px",
+    once: true,
+    disabled: reducedMotion,
+  });
   const [textures, setTextures] = useState<{ front: string; back: string } | null>(
     null
   );
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const el = containerRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldLoad3D(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "240px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!shouldLoad3D) return;

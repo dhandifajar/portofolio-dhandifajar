@@ -57,20 +57,6 @@ body {
   outline-offset: 2px;
 }
 
-.editorial-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-
-.dossier-dot-grid {
-  background-image: radial-gradient(rgba(22, 20, 19, 0.11) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
 @keyframes helloFlourishDraw {
   0% {
     stroke-dashoffset: 280;
@@ -117,28 +103,6 @@ body {
   }
 }
 
-@keyframes cursorRipple {
-  0% {
-    transform: translate(-50%, -50%) scale(0.3);
-    opacity: 0.75;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(2.4);
-    opacity: 0;
-  }
-}
-
-@keyframes keywordPop {
-  0% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .hello-flourish {
   stroke-dasharray: 280;
   stroke-dashoffset: 280;
@@ -152,14 +116,6 @@ body {
 .hello-progress-bar {
   transform-origin: left center;
   animation: helloProgressFill 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.keyword-pop {
-  animation: keywordPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.cursor-ripple {
-  animation: cursorRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes ctaFloatReverse {
@@ -214,21 +170,8 @@ body {
   }
 }
 
-@keyframes footerAsteriskSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .mascot-peek-bob {
   animation: mascotPeekBob 3.8s ease-in-out infinite;
-}
-
-.footer-asterisk-spin {
-  animation: footerAsteriskSpin 22s linear infinite;
 }
 
 @keyframes thermalPaperFeed {

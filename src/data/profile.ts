@@ -39,10 +39,6 @@ export const profileData = {
     "Fullstack Software Engineer crafting fast, maintainable web applications — from resilient backend APIs to refined, accessible interfaces.",
   heroSummary_id:
     "Fullstack Software Engineer yang merancang aplikasi web cepat dan mudah dirawat — dari API backend yang andal hingga antarmuka yang bersih dan aksesibel.",
-  aboutParagraph_en:
-    "I bridge product goals, crisp user experience, and solid software architecture. I care deeply about shipping code that stays fast for users and pleasant for the next engineer to read.",
-  aboutParagraph_id:
-    "Saya menjembatani tujuan produk, pengalaman pengguna yang bersih, dan arsitektur perangkat lunak yang solid. Fokus saya adalah menulis kode yang cepat bagi pengguna dan nyaman dirawat tim.",
   capabilities: [
     {
       number: "01",

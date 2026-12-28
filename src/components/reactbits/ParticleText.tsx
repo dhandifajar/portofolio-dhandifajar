@@ -10,7 +10,7 @@ export interface ParticleTextProps {
   highlightColor?: string;
   highlightMode?: 'motion' | 'gradient';
   shape?: 'circle' | 'square' | 'line';
-  intro?: 'gather' | 'rain' | 'spiral' | 'scan';
+  intro?: 'none' | 'gather' | 'rain' | 'spiral' | 'scan';
   scatter?: number;
   gatherDuration?: number;
   stagger?: number;
@@ -68,7 +68,7 @@ const REST_ANGLE = -Math.PI / 4;
 const BURST_SPRING = 18;
 const BURST_DAMPING = 7.5;
 const SCAN_FADE = [0, 0.12, 0.42, 0.78, 1, 0.78, 0.42, 0.12, 0];
-const FADE_FLOOR: Record<Intro, number> = { gather: 0, rain: 0.55, spiral: 0.45, scan: 0.35 };
+const FADE_FLOOR: Record<Intro, number> = { none: 1, gather: 0, rain: 0.55, spiral: 0.45, scan: 0.35 };
 
 const clamp = (value: number, min: number, max: number): number => Math.min(Math.max(value, min), max);
 const easeOutCubic = (t: number): number => 1 - Math.pow(1 - t, 3);
@@ -217,7 +217,7 @@ const ParticleText = ({
     const layoutKey = (s: Settings) => [s.text, s.fontSize, s.fontWeight, family(s), s.density, s.fillRatio].join('|');
     const sizeKey = () => {
       const rect = container.getBoundingClientRect();
-      return `${Math.floor(rect.width)}x${Math.floor(rect.height)}@${Math.min(window.devicePixelRatio || 1, 2)}`;
+      return `${Math.floor(rect.width)}x${Math.floor(rect.height)}@${Math.min(window.devicePixelRatio || 1, 1.5)}`;
     };
 
     const toRgb = (value: string): Rgb => {
@@ -258,7 +258,10 @@ const ParticleText = ({
 
     const startIntro = (initial: boolean) => {
       const s = settingsRef.current;
-      if (!particles.length || !s) return;
+      if (!particles.length || !s || s.intro === 'none') {
+        gathering = false;
+        return;
+      }
       introMode = s.intro;
       const spread = reducedMotion ? 0 : s.scatter;
       const tall = Math.max(1, bounds.bottom - bounds.top);
@@ -527,7 +530,7 @@ const ParticleText = ({
       if (s.glow) {
         layerCtx.setTransform(1, 0, 0, 1, 0, 0);
         layerCtx.clearRect(0, 0, layer.width, layer.height);
-        layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        layerCtx.setTransform(0.5, 0, 0, 0.5, 0, 0);
         layerCtx.fillStyle = glowColor;
         layerCtx.strokeStyle = glowColor;
         layerCtx.lineWidth = strokeWidth;
@@ -545,7 +548,7 @@ const ParticleText = ({
         layerCtx.globalAlpha = 1;
         if (lit) {
           ctx.shadowColor = glowColor;
-          ctx.shadowBlur = (3 + sizeBase * 1.5) * dpr;
+          ctx.shadowBlur = (2 + sizeBase * 1.1) * dpr;
           ctx.drawImage(layer, 0, 0, width, height);
           ctx.shadowBlur = 0;
           ctx.shadowColor = 'transparent';
@@ -571,7 +574,7 @@ const ParticleText = ({
 
     const frame = (now: number) => {
       raf = 0;
-      if (!alive) return;
+      if (!alive || document.hidden) return;
       const s = settingsRef.current;
       if (s) {
         const key = layoutKey(s);
@@ -582,11 +585,11 @@ const ParticleText = ({
         }
       }
       const busy = step(now);
-      if (busy && visible && alive) raf = requestAnimationFrame(frame);
+      if (busy && visible && alive && !document.hidden) raf = requestAnimationFrame(frame);
     };
 
     function wake(): void {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || document.hidden) return;
       last = 0;
       raf = requestAnimationFrame(frame);
     }
@@ -605,7 +608,7 @@ const ParticleText = ({
 
       if (nextWidth <= 0 || nextHeight <= 0) return;
 
-      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const resolvedFamily = family(s);
       let resolvedSize = resolveFontSize(s.fontSize, container, s.fontWeight, resolvedFamily);
       let font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
@@ -669,10 +672,10 @@ const ParticleText = ({
         }
       }
 
-      const maxParticles = Math.max(900, Math.min(8000, Math.floor((nextWidth * nextHeight) / 65)));
+      const maxParticles = Math.max(900, Math.min(4200, Math.floor((nextWidth * nextHeight) / 90)));
       const stride = Math.max(1, Math.ceil(targets.length / maxParticles));
       const selected = targets.filter((_, index) => index % stride === 0);
-      const intro = introPending && !reducedMotion;
+      const intro = introPending && !reducedMotion && s.intro !== 'none';
       introPending = false;
 
       width = nextWidth;
@@ -680,8 +683,8 @@ const ParticleText = ({
       dpr = nextDpr;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
-      layer.width = canvas.width;
-      layer.height = canvas.height;
+      layer.width = Math.max(1, Math.floor(width * 0.5));
+      layer.height = Math.max(1, Math.floor(height * 0.5));
 
       bounds.left = Infinity;
       bounds.right = -Infinity;
@@ -808,6 +811,11 @@ const ParticleText = ({
       wake();
     };
 
+    const handleVisibilityChange = () => {
+      if (!document.hidden) wake();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     motionQuery?.addEventListener?.('change', handleReduceMotionChange);
     canvas.addEventListener('pointerenter', handlePointerEnter);
     canvas.addEventListener('pointermove', handlePointerMove);
@@ -843,6 +851,7 @@ const ParticleText = ({
       intersectionObserver.disconnect();
       themeObserver.disconnect();
       schemeQuery?.removeEventListener?.('change', wake);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       motionQuery?.removeEventListener?.('change', handleReduceMotionChange);
       canvas.removeEventListener('pointerenter', handlePointerEnter);
       canvas.removeEventListener('pointermove', handlePointerMove);

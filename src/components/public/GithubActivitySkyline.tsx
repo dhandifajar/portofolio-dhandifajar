@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type MouseEvent, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/types/i18n";
 import type { ContributionDay, GithubActivityData } from "@/lib/queries/github";
@@ -243,15 +243,36 @@ export function GithubActivitySkyline({
     };
   }, [filteredDays, monthNames]);
 
+  const dateFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }),
+    [locale]
+  );
+
   const formatDate = (iso: string) => {
     const dt = new Date(`${iso}T00:00:00Z`);
-    return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC",
-    }).format(dt);
+    return dateFormatter.format(dt);
+  };
+
+  const handleSvgMouseOver = (event: MouseEvent<SVGSVGElement>) => {
+    const target = (event.target as Element | null)?.closest("[data-bar-idx]");
+    if (!target) return;
+    const idxAttr = target.getAttribute("data-bar-idx");
+    if (idxAttr === null) return;
+    const bar = bars[Number(idxAttr)];
+    if (bar && bar.day.date !== hovered?.day.date) {
+      setHovered(bar);
+    }
+  };
+
+  const handleSvgMouseLeave = () => {
+    if (hovered) setHovered(null);
   };
 
   const activeYears = data.availableYears.slice(0, 3);
@@ -339,11 +360,13 @@ export function GithubActivitySkyline({
         <svg
           viewBox={viewBox}
           preserveAspectRatio="xMidYMid meet"
+          onMouseOver={handleSvgMouseOver}
+          onMouseLeave={handleSvgMouseLeave}
           className="mx-auto block h-auto max-h-[300px] w-full min-w-[620px] select-none sm:max-h-[330px]"
           role="img"
           aria-label={`GitHub contribution skyline for ${data.usernames.join(", ")}`}
         >
-          {bars.map((bar) => {
+          {bars.map((bar, idx) => {
             const palette = LEVEL_COLORS[bar.day.level];
             const isActive = hovered?.day.date === bar.day.date;
             const yTop = bar.cy - bar.height;
@@ -355,12 +378,7 @@ export function GithubActivitySkyline({
             return (
               <g
                 key={bar.day.date}
-                onMouseEnter={() => setHovered(bar)}
-                onMouseLeave={() =>
-                  setHovered((prev) =>
-                    prev?.day.date === bar.day.date ? null : prev
-                  )
-                }
+                data-bar-idx={idx}
                 className="cursor-pointer transition-opacity duration-150"
                 style={{ opacity: hovered && !isActive ? 0.6 : 1 }}
               >

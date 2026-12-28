@@ -760,12 +760,12 @@ const TechText = ({
     const tick = (now: number) => {
       raf = 0;
       const s = settingsRef.current;
-      if (!s) return;
+      if (!s || document.hidden) return;
       if (sizeDirty) {
         sizeDirty = false;
         width = Math.max(1, container.clientWidth);
         height = Math.max(1, container.clientHeight);
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const pixelWidth = Math.round(width * dpr);
         const pixelHeight = Math.round(height * dpr);
         if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
@@ -955,11 +955,11 @@ const TechText = ({
         (guideAlpha > 0.005 && guideAlpha < 0.995) ||
         Math.abs(presence - (s.reveal === 'area' && active && dragging < 0 ? 1 : 0)) > 0.002 ||
         (frame.alpha > 0.01 && frame.alpha < 0.99);
-      if ((active || settling) && visible && alive) raf = requestAnimationFrame(tick);
+      if ((active || settling) && visible && alive && !document.hidden) raf = requestAnimationFrame(tick);
     };
 
     const wake = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };
@@ -1047,6 +1047,10 @@ const TechText = ({
     }
     const schemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
     schemeQuery?.addEventListener?.('change', wake);
+    const onVisibility = () => {
+      if (!document.hidden) wake();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     if (document.fonts) document.fonts.ready.then(fontsLoaded, fontsLoaded);
 
     resize();
@@ -1059,6 +1063,7 @@ const TechText = ({
       window.removeEventListener('resize', resize);
       intersectionObserver.disconnect();
       themeObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       schemeQuery?.removeEventListener?.('change', wake);
       container.style.cursor = '';
       container.removeEventListener('pointermove', onMove);

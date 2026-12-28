@@ -924,11 +924,13 @@ const LetterGlitch = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (!visible || document.hidden) return;
       locate(event);
       wake();
     };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (!visible || document.hidden) return;
       locate(event);
       const s = settingsRef.current;
       if (!pointer.inside || s.clickEffect === 'none' || reduce || !count) return;

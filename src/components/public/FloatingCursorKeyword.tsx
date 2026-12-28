@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import TechText from "@/components/reactbits/TechText";
+import { useInViewport } from "@/hooks/useInViewport";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface FloatingCursorKeywordProps {
   words: string[];
@@ -12,13 +14,15 @@ export function FloatingCursorKeyword({
   words,
   hintLabel,
 }: FloatingCursorKeywordProps) {
-  const wrapperRef = useRef<HTMLSpanElement | null>(null);
-  const isVisibleRef = useRef(true);
+  const reducedMotion = useReducedMotion();
+  const [wrapperRef, isInView] = useInViewport<HTMLSpanElement>({
+    rootMargin: "40px",
+    initialVisible: true,
+  });
   const isHoveredRef = useRef(false);
 
   const [index, setIndex] = useState(0);
   const [fontSize, setFontSize] = useState(64);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const updateSizing = () => {
@@ -27,46 +31,22 @@ export function FloatingCursorKeyword({
       else if (w < 1024) setFontSize(54);
       else setFontSize(64);
     };
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setReducedMotion(mq.matches);
 
     updateSizing();
-    syncMotion();
-
     window.addEventListener("resize", updateSizing, { passive: true });
-    mq.addEventListener("change", syncMotion);
-    return () => {
-      window.removeEventListener("resize", updateSizing);
-      mq.removeEventListener("change", syncMotion);
-    };
+    return () => window.removeEventListener("resize", updateSizing);
   }, []);
 
   useEffect(() => {
-    const el = wrapperRef.current;
-    if (!el) return;
+    if (!isInView || reducedMotion || words.length <= 1) return undefined;
+    const timer = window.setInterval(() => {
+      if (!isHoveredRef.current && !document.hidden) {
+        setIndex((prev) => (prev + 1) % words.length);
+      }
+    }, 3400);
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisibleRef.current = entries.some((entry) => entry.isIntersecting);
-      },
-      { rootMargin: "40px" }
-    );
-    io.observe(el);
-
-    let timer: number | null = null;
-    if (!reducedMotion && words.length > 1) {
-      timer = window.setInterval(() => {
-        if (isVisibleRef.current && !isHoveredRef.current && !document.hidden) {
-          setIndex((prev) => (prev + 1) % words.length);
-        }
-      }, 3400);
-    }
-
-    return () => {
-      io.disconnect();
-      if (timer !== null) window.clearInterval(timer);
-    };
-  }, [reducedMotion, words.length]);
+    return () => window.clearInterval(timer);
+  }, [isInView, reducedMotion, words.length]);
 
   const currentWord = words[index] ?? words[0];
 

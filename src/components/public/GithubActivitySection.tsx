@@ -1,5 +1,4 @@
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
-import ScrollReveal from "@/components/reactbits/ScrollReveal";
 import type { Locale } from "@/types/i18n";
 import type { Dictionary } from "@/data/i18n";
 import type { GithubActivityData } from "@/lib/queries/github";
@@ -40,21 +39,9 @@ export function GithubActivitySection({
                   {copy.titleSerif}
                 </span>
               </h2>
-              <ScrollReveal
-                as="p"
-                mode="enter"
-                effect="fade"
-                enableBlur={true}
-                blurStrength={2.5}
-                baseOpacity={0.22}
-                baseRotation={0}
-                stagger={0.02}
-                duration={0.5}
-                containerClassName="my-0 max-w-[540px]"
-                textClassName="text-sm sm:text-[15px] font-normal leading-relaxed text-[#A8A29E]"
-              >
+              <p className="max-w-[540px] text-sm sm:text-[15px] font-normal leading-relaxed text-[#A8A29E]">
                 {copy.subtitle}
-              </ScrollReveal>
+              </p>
             </div>
 
             <GithubActivitySkyline

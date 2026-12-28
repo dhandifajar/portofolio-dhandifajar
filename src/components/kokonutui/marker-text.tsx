@@ -10,9 +10,7 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
-import { RotateCcw } from "lucide-react";
 import {
-  type ComponentProps,
   createContext,
   type ElementType,
   type ReactNode,
@@ -25,8 +23,8 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 export type MarkType = "highlight" | "underline" | "circle" | "box" | "strike";
@@ -114,27 +112,9 @@ const MASK_SPAN = 20_000;
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeReducedMotion(onStoreChange: () => void) {
-  if (typeof window === "undefined") {
-    return () => undefined;
-  }
-  const query = window.matchMedia(REDUCED_MOTION_QUERY);
-  query.addEventListener("change", onStoreChange);
-  return () => query.removeEventListener("change", onStoreChange);
-}
-
-function getReducedMotionSnapshot() {
-  if (typeof window === "undefined") {
-    return false;
-  }
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getReducedMotionServerSnapshot() {
-  return false;
-}
+/** How much of the block, or of the screen, is in view before marks draw. */
+const SEEN_SHARE = 0.6;
+const SEEN_STEPS = Array.from({ length: 61 }, (_, i) => i / 100);
 
 /** Deterministic noise, so a resize redraws the same wobble. */
 function random(seed: number) {
@@ -484,11 +464,7 @@ export function MarkerText({
   const [seen, setSeen] = useState(false);
   // `armed` turns the transitions on. Hiding is instant, drawing is not.
   const [armed, setArmed] = useState(false);
-  const reduced = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
-  );
+  const reduced = useReducedMotion();
   const measureRef = useRef<() => void>(() => undefined);
   const onDrawnRef = useRef(onDrawn);
   const totalRef = useRef(0);
@@ -698,61 +674,5 @@ export function MarkerText({
         {layer(false)}
       </Tag>
     </MarkerContext.Provider>
-  );
-}
-
-export interface MarkerTextDemoProps
-  extends Omit<ComponentProps<"div">, "children"> {
-  className?: string;
-}
-
-/** How much of the block, or of the screen, is in view before marks draw. */
-const SEEN_SHARE = 0.6;
-const SEEN_STEPS = Array.from({ length: 61 }, (_, i) => i / 100);
-
-export default function MarkerTextDemo({
-  className,
-  ...props
-}: MarkerTextDemoProps) {
-  const [round, setRound] = useState(0);
-  const [done, setDone] = useState(false);
-
-  const replay = () => {
-    setDone(false);
-    setRound((r) => r + 1);
-  };
-
-  return (
-    <div {...props} className={cn("w-full max-w-xl px-2 py-6", className)}>
-      <MarkerText
-        className="text-zinc-900 dark:text-zinc-100"
-        key={round}
-        onDrawn={() => setDone(true)}
-        show={round === 0 ? undefined : true}
-      >
-        <h2 className="text-balance font-semibold text-3xl leading-[1.15] tracking-tight sm:text-[2.6rem]">
-          Notes that keep up with <Mark>how fast you think</Mark>.
-        </h2>
-        <p className="mt-6 text-[17px] text-zinc-600 leading-8 dark:text-zinc-400">
-          Every edit syncs{" "}
-          <Mark type="underline">the moment you stop typing</Mark>, search opens
-          in <Mark type="circle">under a second</Mark>, and your notes live in a{" "}
-          <Mark type="box">plain folder</Mark> you own. No accounts, no{" "}
-          <Mark type="strike">monthly fee</Mark> lock-in.
-        </p>
-      </MarkerText>
-      <button
-        className={cn(
-          "mt-8 inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-medium text-[13px] text-zinc-500 transition-[color,opacity] duration-200 hover:text-zinc-900 dark:hover:text-zinc-100",
-          done ? "opacity-100" : "pointer-events-none opacity-0"
-        )}
-        disabled={!done}
-        onClick={replay}
-        type="button"
-      >
-        <RotateCcw className="size-3.5" />
-        Replay
-      </button>
-    </div>
   );
 }

@@ -70,11 +70,6 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-        <div
-          className="editorial-grain"
-          aria-hidden="true"
-          suppressHydrationWarning
-        />
       </body>
     </html>
   );
