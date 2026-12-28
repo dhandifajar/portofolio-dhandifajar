@@ -57,6 +57,18 @@ export interface Dictionary {
     tag: string;
     titleSans: string;
     titleSerif: string;
+    markerBio: {
+      prefix: string;
+      underline: string;
+      mid1: string;
+      circle: string;
+      mid2: string;
+      box: string;
+      mid3: string;
+      strike: string;
+      suffix: string;
+    };
+    replayMarks: string;
     lanyardBadgeTag: string;
     lanyardHint: string;
     facts: { label: string; value: string }[];
@@ -263,6 +275,18 @@ export const dictionary: Record<Locale, Dictionary> = {
       tag: "[ 02 / ABOUT ME ]",
       titleSans: "The engineer",
       titleSerif: "behind the craft",
+      markerBio: {
+        prefix: "I bridge ",
+        underline: "product goals",
+        mid1: ", crisp user experience, and ",
+        circle: "solid architecture",
+        mid2: ". I care deeply about shipping ",
+        box: "fast, readable code",
+        mid3: " — built for real teams, with no ",
+        strike: "bloated",
+        suffix: " over-engineering.",
+      },
+      replayMarks: "Replay marks",
       lanyardBadgeTag: "[ ID-2026 · DRAG OR CLICK TO FLIP ]",
       lanyardHint: "Drag, swing, or click the badge to flip",
       facts: [
@@ -550,6 +574,18 @@ export const dictionary: Record<Locale, Dictionary> = {
       tag: "[ 02 / TENTANG SAYA ]",
       titleSans: "Insinyur di balik",
       titleSerif: "karyanya",
+      markerBio: {
+        prefix: "Saya menjembatani ",
+        underline: "tujuan produk",
+        mid1: ", pengalaman pengguna yang bersih, dan ",
+        circle: "arsitektur solid",
+        mid2: ". Fokus saya menulis ",
+        box: "kode cepat & rapi",
+        mid3: " — nyaman dirawat tim, tanpa ",
+        strike: "kode rumit",
+        suffix: " yang tak perlu.",
+      },
+      replayMarks: "Ulangi coretan",
       lanyardBadgeTag: "[ ID-2026 · GESER ATAU KLIK UNTUK BALIK ]",
       lanyardHint: "Geser, ayunkan, atau klik kartu untuk membalik",
       facts: [

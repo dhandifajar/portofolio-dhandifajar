@@ -1,9 +1,9 @@
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
-import ScrollReveal from "@/components/reactbits/ScrollReveal";
 import type { Locale } from "@/types/i18n";
 import { pickLocalized } from "@/types/i18n";
 import type { Dictionary } from "@/data/i18n";
 import { profileData } from "@/data/profile";
+import { AboutMarkerStatement } from "./AboutMarkerStatement";
 import { LanyardShowcase } from "./LanyardShowcase";
 
 interface AboutSectionProps {
@@ -12,12 +12,6 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ locale, copy }: AboutSectionProps) {
-  const bio = pickLocalized(
-    locale,
-    profileData.aboutParagraph_en,
-    profileData.aboutParagraph_id
-  );
-
   return (
     <section id="about" className="pt-0 pb-14 sm:pb-16">
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
@@ -38,35 +32,13 @@ export function AboutSection({ locale, copy }: AboutSectionProps) {
         </AnimatedContent>
 
         <div className="flex flex-col gap-7 pt-4 sm:pt-8 lg:col-span-7 lg:pt-14">
-          <AnimatedContent distance={22} duration={0.6} threshold={0.12}>
-            <div className="flex flex-col gap-3">
-              <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)]">
-                {copy.tag}
-              </span>
-              <h2 className="flex flex-wrap items-baseline gap-x-3 font-sans text-[2.25rem] sm:text-[2.6rem] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink-primary)]">
-                <span>{copy.titleSans}</span>
-                <span className="font-serif text-[1.16em] font-normal italic text-[var(--accent-crimson)]">
-                  {copy.titleSerif}
-                </span>
-              </h2>
-            </div>
-          </AnimatedContent>
-
-          <ScrollReveal
-            as="p"
-            mode="enter"
-            effect="fade"
-            enableBlur={true}
-            blurStrength={3}
-            baseOpacity={0.18}
-            baseRotation={0}
-            stagger={0.016}
-            duration={0.55}
-            containerClassName="my-0 max-w-[60ch]"
-            textClassName="text-[16px] sm:text-[17px] font-normal leading-[1.7] text-[var(--ink-secondary)]"
-          >
-            {bio}
-          </ScrollReveal>
+          <AboutMarkerStatement
+            tag={copy.tag}
+            titleSans={copy.titleSans}
+            titleSerif={copy.titleSerif}
+            bio={copy.markerBio}
+            replayLabel={copy.replayMarks}
+          />
 
           <AnimatedContent
             distance={18}
