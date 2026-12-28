@@ -17,7 +17,6 @@ const SURFACE_STYLES = [
   {
     span: "lg:col-span-7",
     card: "bg-[#FAF8F5] border border-[#E6E0D8] text-[#161413]",
-    tag: "text-[var(--accent-crimson)]",
     num: "text-[#DFD7CC]",
     serif: "text-[var(--accent-crimson)]",
     desc: "text-[var(--ink-secondary)]",
@@ -26,7 +25,6 @@ const SURFACE_STYLES = [
   {
     span: "lg:col-span-5",
     card: "bg-[#1F1C1A] border border-white/12 text-[#FAF8F5]",
-    tag: "text-[#F27A5E]",
     num: "text-white/10",
     serif: "text-[#F27A5E]",
     desc: "text-[#A8A29E]",
@@ -35,7 +33,6 @@ const SURFACE_STYLES = [
   {
     span: "lg:col-span-5",
     card: "bg-gradient-to-br from-[#DF4A23] via-[#A82414] to-[#681107] border border-white/20 text-white",
-    tag: "text-[#FFE4DF]",
     num: "text-white/20",
     serif: "text-[#FFE4DF]",
     desc: "text-[#FFE4DF]/85",
@@ -44,7 +41,6 @@ const SURFACE_STYLES = [
   {
     span: "lg:col-span-7",
     card: "bg-[#EAE3D8] border border-[#D8CFC2] text-[#161413]",
-    tag: "text-[var(--accent-crimson)]",
     num: "text-[#CFC5B6]",
     serif: "text-[var(--accent-crimson)]",
     desc: "text-[var(--ink-secondary)]",
@@ -108,19 +104,22 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
                     theme.card
                   )}
                 >
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="flex flex-wrap items-baseline gap-2 pt-0.5 font-sans text-[1.65rem] sm:text-[1.8rem] font-bold tracking-[-0.025em]">
+                      <span>{meta.titleSans}</span>
+                      <span
+                        className={cn(
+                          "font-serif text-[1.16em] font-normal italic",
+                          theme.serif
+                        )}
+                      >
+                        {meta.titleSerif}
+                      </span>
+                    </h3>
                     <span
                       className={cn(
-                        "font-mono text-[11px] font-medium tracking-[0.06em]",
-                        theme.tag
-                      )}
-                    >
-                      {meta.tag}
-                    </span>
-                    <span
-                      className={cn(
-                        "font-serif text-4xl italic leading-none select-none",
+                        "shrink-0 font-serif text-4xl italic leading-none select-none",
                         theme.num
                       )}
                       aria-hidden="true"
@@ -128,18 +127,6 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
                       {meta.number}
                     </span>
                   </div>
-
-                  <h3 className="flex flex-wrap items-baseline gap-2 font-sans text-[1.65rem] sm:text-[1.8rem] font-bold tracking-[-0.025em]">
-                    <span>{meta.titleSans}</span>
-                    <span
-                      className={cn(
-                        "font-serif text-[1.16em] font-normal italic",
-                        theme.serif
-                      )}
-                    >
-                      {meta.titleSerif}
-                    </span>
-                  </h3>
 
                   <p className={cn("text-sm leading-[1.62]", theme.desc)}>{desc}</p>
                 </div>
