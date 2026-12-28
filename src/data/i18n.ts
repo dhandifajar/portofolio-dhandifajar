@@ -52,6 +52,49 @@ export interface Dictionary {
       titleSans: string;
       titleSerif: string;
     }[];
+    keycapDeck: {
+      hint: string;
+      keyBadgePrefix: string;
+      keys: {
+        id:
+          | "git"
+          | "docker"
+          | "actions"
+          | "vercel"
+          | "linux"
+          | "postman"
+          | "vitest"
+          | "playwright"
+          | "figma"
+          | "sentry";
+        keyLabel: string;
+        name: string;
+        category: string;
+        note: string;
+      }[];
+    };
+    patchbay: {
+      tag: string;
+      titleSans: string;
+      titleSerif: string;
+      hint: string;
+      routesLabel: string;
+      liveCountSuffix: string;
+      disconnected: string;
+      resetLabel: string;
+      idleTargetDetail: string;
+      sources: {
+        id: "frontend" | "backend" | "database";
+        name: string;
+        detail: string;
+      }[];
+      targets: {
+        id: "ux" | "security" | "scale";
+        name: string;
+        detail: string;
+      }[];
+      insights: Record<string, string>;
+    };
   };
   about: {
     tag: string;
@@ -270,6 +313,114 @@ export const dictionary: Record<Locale, Dictionary> = {
         { number: "03", tag: "[ 03 / DATABASE ]", titleSans: "Database", titleSerif: "& Data" },
         { number: "04", tag: "[ 04 / TOOLS & DEVOPS ]", titleSans: "Tools", titleSerif: "& Workflow" },
       ],
+      keycapDeck: {
+        hint: "Hover, click, or tap a key",
+        keyBadgePrefix: "KEY",
+        keys: [
+          {
+            id: "git",
+            keyLabel: "G",
+            name: "Git & GitHub",
+            category: "VERSIONING",
+            note: "Clean commits, PR reviews, and branching workflows built for teams.",
+          },
+          {
+            id: "docker",
+            keyLabel: "D",
+            name: "Docker",
+            category: "CONTAINERS",
+            note: "Reproducible local and production parity without environment drift.",
+          },
+          {
+            id: "actions",
+            keyLabel: "A",
+            name: "GitHub Actions",
+            category: "CI / CD",
+            note: "Automated lint, typecheck, and test gates on every pull request.",
+          },
+          {
+            id: "vercel",
+            keyLabel: "V",
+            name: "Vercel",
+            category: "EDGE DEPLOY",
+            note: "Preview URLs per branch and fast zero-downtime edge releases.",
+          },
+          {
+            id: "linux",
+            keyLabel: "L",
+            name: "Linux / Bash",
+            category: "SHELL",
+            note: "Comfortable scripting builds, logs, SSH ops, and server diagnostics.",
+          },
+          {
+            id: "postman",
+            keyLabel: "P",
+            name: "Postman",
+            category: "API QA",
+            note: "Structured endpoint collections to verify auth flows and edge cases.",
+          },
+          {
+            id: "vitest",
+            keyLabel: "T",
+            name: "Vitest / Jest",
+            category: "UNIT TESTS",
+            note: "Fast unit and integration checks guarding core business logic.",
+          },
+          {
+            id: "playwright",
+            keyLabel: "W",
+            name: "Playwright",
+            category: "E2E QA",
+            note: "End-to-end browser verification across critical user flows.",
+          },
+          {
+            id: "figma",
+            keyLabel: "F",
+            name: "Figma",
+            category: "DESIGN SYNC",
+            note: "Translating spacing, typography, and tokens accurately into code.",
+          },
+          {
+            id: "sentry",
+            keyLabel: "S",
+            name: "Sentry",
+            category: "MONITORING",
+            note: "Actionable stack traces and runtime alerts before users report bugs.",
+          },
+        ],
+      },
+      patchbay: {
+        tag: "[ INTERACTIVE · ARCHITECTURE PATCHBAY ]",
+        titleSans: "Wire the stack",
+        titleSerif: "end-to-end",
+        hint: "Drag any plug to unplug or re-route a layer into a different outcome — or brush across the cables.",
+        routesLabel: "[ ACTIVE SIGNAL ROUTES ]",
+        liveCountSuffix: "LIVE",
+        disconnected: "Unplugged",
+        resetLabel: "Reset wiring",
+        idleTargetDetail: "Waiting for signal",
+        sources: [
+          { id: "frontend", name: "Frontend UI", detail: "RSC & Typed UI" },
+          { id: "backend", name: "Backend API", detail: "Node · Auth · Zod" },
+          { id: "database", name: "PostgreSQL", detail: "Indexed SQL & RLS" },
+        ],
+        targets: [
+          { id: "ux", name: "Fast UX", detail: "Waiting for signal" },
+          { id: "security", name: "Data Guard", detail: "Waiting for signal" },
+          { id: "scale", name: "Ship Ready", detail: "Waiting for signal" },
+        ],
+        insights: {
+          "frontend:ux": "Server Components & lean bundles keep interactions snappy.",
+          "frontend:security": "Strict TypeScript & Zod schemas guard every user input.",
+          "frontend:scale": "Modular component boundaries keep UI iteration fast.",
+          "backend:ux": "Low-latency APIs & smart caching cut waiting states.",
+          "backend:security": "Validated endpoints, auth middleware, and clear error contracts.",
+          "backend:scale": "Predictable services & CI checks keep releases dependable.",
+          "database:ux": "Targeted SQL indexes eliminate slow page queries.",
+          "database:security": "Normalized schemas & Row Level Security isolate data safely.",
+          "database:scale": "Versioned migrations & pooling handle growth cleanly.",
+        },
+      },
     },
     about: {
       tag: "[ 02 / ABOUT ME ]",
@@ -569,6 +720,114 @@ export const dictionary: Record<Locale, Dictionary> = {
         { number: "03", tag: "[ 03 / DATABASE ]", titleSans: "Database", titleSerif: "& Data" },
         { number: "04", tag: "[ 04 / TOOLS & DEVOPS ]", titleSans: "Tools", titleSerif: "& Workflow" },
       ],
+      keycapDeck: {
+        hint: "Hover, klik, atau tekan tombol",
+        keyBadgePrefix: "TOMBOL",
+        keys: [
+          {
+            id: "git",
+            keyLabel: "G",
+            name: "Git & GitHub",
+            category: "VERSIONING",
+            note: "Riwayat commit rapi, review PR, dan alur branch yang nyaman untuk tim.",
+          },
+          {
+            id: "docker",
+            keyLabel: "D",
+            name: "Docker",
+            category: "KONTAINER",
+            note: "Lingkungan lokal dan produksi yang konsisten tanpa masalah beda setup.",
+          },
+          {
+            id: "actions",
+            keyLabel: "A",
+            name: "GitHub Actions",
+            category: "CI / CD",
+            note: "Otomasi lint, typecheck, dan pengujian di setiap pull request.",
+          },
+          {
+            id: "vercel",
+            keyLabel: "V",
+            name: "Vercel",
+            category: "EDGE DEPLOY",
+            note: "URL preview tiap branch dan rilis cepat ke edge tanpa downtime.",
+          },
+          {
+            id: "linux",
+            keyLabel: "L",
+            name: "Linux / Bash",
+            category: "SHELL",
+            note: "Terbiasa scripting build, membaca log, operasi SSH, dan diagnosa server.",
+          },
+          {
+            id: "postman",
+            keyLabel: "P",
+            name: "Postman",
+            category: "API QA",
+            note: "Koleksi endpoint terstruktur untuk menguji alur auth dan edge case.",
+          },
+          {
+            id: "vitest",
+            keyLabel: "T",
+            name: "Vitest / Jest",
+            category: "UNIT TEST",
+            note: "Pengujian unit dan integrasi cepat untuk menjaga logika bisnis inti.",
+          },
+          {
+            id: "playwright",
+            keyLabel: "W",
+            name: "Playwright",
+            category: "E2E QA",
+            note: "Verifikasi alur browser end-to-end pada skenario penting pengguna.",
+          },
+          {
+            id: "figma",
+            keyLabel: "F",
+            name: "Figma",
+            category: "SINKRON DESAIN",
+            note: "Menerjemahkan spacing, tipografi, dan token desain ke kode secara presisi.",
+          },
+          {
+            id: "sentry",
+            keyLabel: "S",
+            name: "Sentry",
+            category: "MONITORING",
+            note: "Pelacakan stack trace dan peringatan runtime sebelum bug dilaporkan user.",
+          },
+        ],
+      },
+      patchbay: {
+        tag: "[ INTERAKTIF · PATCHBAY ARSITEKTUR ]",
+        titleSans: "Rangkai stack",
+        titleSerif: "end-to-end",
+        hint: "Tarik konektor mana saja untuk mencabut atau memindahkan jalur ke output lain — atau usap kabelnya.",
+        routesLabel: "[ JALUR SINYAL AKTIF ]",
+        liveCountSuffix: "AKTIF",
+        disconnected: "Terlepas",
+        resetLabel: "Reset kabel",
+        idleTargetDetail: "Menunggu sinyal",
+        sources: [
+          { id: "frontend", name: "Frontend UI", detail: "RSC & Typed UI" },
+          { id: "backend", name: "Backend API", detail: "Node · Auth · Zod" },
+          { id: "database", name: "PostgreSQL", detail: "Indexed SQL & RLS" },
+        ],
+        targets: [
+          { id: "ux", name: "UX Cepat", detail: "Menunggu sinyal" },
+          { id: "security", name: "Data Aman", detail: "Menunggu sinyal" },
+          { id: "scale", name: "Siap Rilis", detail: "Menunggu sinyal" },
+        ],
+        insights: {
+          "frontend:ux": "Server Components & bundle ramping menjaga interaksi terasa instan.",
+          "frontend:security": "TypeScript ketat & skema Zod memvalidasi setiap input pengguna.",
+          "frontend:scale": "Batas komponen modular membuat iterasi UI tetap cepat.",
+          "backend:ux": "API latensi rendah & caching cerdas memangkas waktu tunggu.",
+          "backend:security": "Endpoint tervalidasi, middleware auth, dan kontrak error jelas.",
+          "backend:scale": "Layanan terprediksi & cek CI menjaga rilis tetap andal.",
+          "database:ux": "Index SQL tepat sasaran menghilangkan query halaman yang lambat.",
+          "database:security": "Skema ternormalisasi & Row Level Security mengisolasi data aman.",
+          "database:scale": "Migrasi berversi & pooling menangani pertumbuhan dengan rapi.",
+        },
+      },
     },
     about: {
       tag: "[ 02 / TENTANG SAYA ]",

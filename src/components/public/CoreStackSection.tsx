@@ -4,6 +4,9 @@ import { pickLocalized } from "@/types/i18n";
 import type { Dictionary } from "@/data/i18n";
 import { profileData } from "@/data/profile";
 import { cn } from "@/lib/utils";
+import { CoreStackPatchbay } from "./CoreStackPatchbay";
+import { FrontendLogoLoop } from "./FrontendLogoLoop";
+import { ToolsKeycapDeck } from "./ToolsKeycapDeck";
 
 interface CoreStackSectionProps {
   locale: Locale;
@@ -141,24 +144,34 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
                   <p className={cn("text-sm leading-[1.62]", theme.desc)}>{desc}</p>
                 </div>
 
-                <ul className="flex flex-wrap gap-2 pt-1" role="list">
-                  {cap.tags.map((tech) => (
-                    <li
-                      key={tech}
-                      className={cn(
-                        "rounded-lg px-3 py-1.5 font-mono text-[11px] font-medium",
-                        theme.chip
-                      )}
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                {idx === 0 ? (
+                  <FrontendLogoLoop />
+                ) : idx === 3 ? (
+                  <ToolsKeycapDeck copy={copy.keycapDeck} />
+                ) : (
+                  <ul className="flex flex-wrap gap-2 pt-1" role="list">
+                    {cap.tags.map((tech) => (
+                      <li
+                        key={tech}
+                        className={cn(
+                          "rounded-lg px-3 py-1.5 font-mono text-[11px] font-medium",
+                          theme.chip
+                        )}
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </article>
               </AnimatedContent>
             );
           })}
         </div>
+
+        <AnimatedContent distance={26} duration={0.65} delay={0.12} threshold={0.1}>
+          <CoreStackPatchbay copy={copy.patchbay} />
+        </AnimatedContent>
       </div>
     </section>
   );
