@@ -74,7 +74,13 @@ export async function HomeView({ locale }: HomeViewProps) {
           from="obsidian"
           to="canvas"
         />
-        <AboutSection locale={locale} copy={copy.about} />
+        <AboutSection
+          locale={locale}
+          copy={copy.about}
+          email={settings.email}
+          githubUrl={settings.github_url}
+          linkedinUrl={settings.linkedin_url}
+        />
         <SectionDivider
           label={copy.dividers.works}
           theme="crimson-obsidian"

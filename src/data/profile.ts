@@ -26,6 +26,13 @@ export interface PrincipleItem {
   description_id: string;
 }
 
+export interface SocialAccountItem {
+  platform: "instagram" | "x" | "threads" | "youtube" | "website";
+  label: string;
+  handle: string;
+  url: string;
+}
+
 export const profileData = {
   name: "Dhandi Fajar",
   firstName: "Dhandi",
@@ -201,6 +208,12 @@ export const profileData = {
         "Keputusan teknis selalu berangkat dari kebutuhan pengguna dan dampak bisnis nyata.",
     },
   ] satisfies PrincipleItem[],
+  /**
+   * Optional extra social profiles rendered in About Me ("Find me at").
+   * GitHub, LinkedIn, and Email are pulled automatically from Supabase `site_settings`.
+   * Example: { platform: "instagram", label: "Instagram", handle: "@username", url: "https://instagram.com/username" }
+   */
+  socials: [] as SocialAccountItem[],
 };
 
 export const defaultSiteSettings: SiteSettingsRow = {

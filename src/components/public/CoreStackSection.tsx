@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { CoreStackPatchbay } from "./CoreStackPatchbay";
 import { FrontendLogoLoop } from "./FrontendLogoLoop";
 import { ToolsKeycapDeck } from "./ToolsKeycapDeck";
+import { BackendCallChips } from "./BackendCallChips";
+import { AiAgentLatticeBar } from "./AiAgentLatticeBar";
 
 interface CoreStackSectionProps {
   locale: Locale;
@@ -154,6 +156,8 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
                       <p className={cn("max-w-[44ch] text-sm leading-[1.62]", theme.desc)}>
                         {desc}
                       </p>
+
+                      <AiAgentLatticeBar copy={copy.aiLattice} />
                     </div>
 
                     <ul
@@ -218,6 +222,23 @@ export function CoreStackSection({ locale, copy }: CoreStackSectionProps) {
 
                 {idx === 0 ? (
                   <FrontendLogoLoop />
+                ) : idx === 1 ? (
+                  <div className="flex flex-col gap-3.5 pt-1">
+                    <BackendCallChips copy={copy.backendCalls} />
+                    <ul className="flex flex-wrap gap-2" role="list">
+                      {cap.tags.map((tech) => (
+                        <li
+                          key={tech}
+                          className={cn(
+                            "rounded-lg px-3 py-1.5 font-mono text-[11px] font-medium",
+                            theme.chip
+                          )}
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ) : idx === 3 ? (
                   <ToolsKeycapDeck copy={copy.keycapDeck} />
                 ) : (

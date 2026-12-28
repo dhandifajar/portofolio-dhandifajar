@@ -92,6 +92,18 @@ export interface Dictionary {
       }[];
       insights: Record<string, string>;
     };
+    backendCalls: {
+      tag: string;
+      replay: string;
+      hintRunning: string;
+      hintRetry: string;
+      hintAllGood: string;
+    };
+    aiLattice: {
+      phases: [string, string, string];
+      doneLabel: string;
+      replay: string;
+    };
   };
   about: {
     tag: string;
@@ -112,6 +124,10 @@ export interface Dictionary {
     lanyardHint: string;
     facts: { label: string; value: string }[];
     principlesHeading: string;
+    findMeHeading: string;
+    findMeSub: string;
+    copyEmail: string;
+    emailCopied: string;
   };
   works: {
     tag: string;
@@ -426,6 +442,22 @@ export const dictionary: Record<Locale, Dictionary> = {
           "database:scale": "Versioned migrations & pooling handle growth cleanly.",
         },
       },
+      backendCalls: {
+        tag: "[ LIVE API PIPELINE ]",
+        replay: "Replay",
+        hintRunning: "Running request lifecycle...",
+        hintRetry: "Cold cache miss — click REDIS chip to retry",
+        hintAllGood: "All checks passed cleanly.",
+      },
+      aiLattice: {
+        phases: [
+          "Routing via AI Gateway",
+          "Embedding RAG context",
+          "Invoking MCP tools",
+        ],
+        doneLabel: "Agent ready in",
+        replay: "Replay",
+      },
     },
     about: {
       tag: "[ 02 / ABOUT ME ]",
@@ -450,6 +482,10 @@ export const dictionary: Record<Locale, Dictionary> = {
         { label: "APPROACH", value: "Product & Perf" },
       ],
       principlesHeading: "[ ENGINEERING PRINCIPLES ]",
+      findMeHeading: "[ FIND ME AT ]",
+      findMeSub: "Say hi, review my code, or connect for roles & collabs.",
+      copyEmail: "Copy email",
+      emailCopied: "Copied!",
     },
     works: {
       tag: "[ SELECTED ]",
@@ -856,6 +892,22 @@ export const dictionary: Record<Locale, Dictionary> = {
           "database:scale": "Migrasi berversi & pooling menangani pertumbuhan dengan rapi.",
         },
       },
+      backendCalls: {
+        tag: "[ ALUR API LANGSUNG ]",
+        replay: "Ulangi",
+        hintRunning: "Menjalankan siklus request...",
+        hintRetry: "Cache miss — klik chip REDIS untuk coba lagi",
+        hintAllGood: "Semua pengecekan berhasil.",
+      },
+      aiLattice: {
+        phases: [
+          "Routing via AI Gateway",
+          "Embedding konteks RAG",
+          "Memanggil tools MCP",
+        ],
+        doneLabel: "Agen siap dalam",
+        replay: "Ulangi",
+      },
     },
     about: {
       tag: "[ 02 / TENTANG SAYA ]",
@@ -880,6 +932,10 @@ export const dictionary: Record<Locale, Dictionary> = {
         { label: "PENDEKATAN", value: "Produk & Performa" },
       ],
       principlesHeading: "[ PRINSIP ENGINEERING ]",
+      findMeHeading: "[ TEMUKAN SAYA DI ]",
+      findMeSub: "Sapa langsung, cek kode saya, atau ajak kolaborasi.",
+      copyEmail: "Salin email",
+      emailCopied: "Disalin!",
     },
     works: {
       tag: "[ PILIHAN ]",
