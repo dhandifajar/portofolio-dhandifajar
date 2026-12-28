@@ -12,6 +12,7 @@ import { CrossedMarqueeRibbons } from "./CrossedMarqueeRibbons";
 import { HalftoneWaveTransition } from "./HalftoneWaveTransition";
 import { CoreStackSection } from "./CoreStackSection";
 import { AboutSection } from "./AboutSection";
+import { ScrollMaskStory } from "./ScrollMaskStory";
 import { SelectedWorksSection } from "./SelectedWorksSection";
 import { ExperienceSection } from "./ExperienceSection";
 import { GithubActivitySection } from "./GithubActivitySection";
@@ -76,9 +77,13 @@ export async function HomeView({ locale }: HomeViewProps) {
         <AboutSection locale={locale} copy={copy.about} />
         <SectionDivider
           label={copy.dividers.works}
-          theme="stone-crimson"
+          theme="crimson-obsidian"
           from="canvas"
-          to="linen"
+          to="obsidian"
+        />
+        <ScrollMaskStory
+          copy={copy.scrollMask}
+          imageSrc="/images/scroll-mask-editorial.jpg"
         />
         <SelectedWorksSection
           locale={locale}

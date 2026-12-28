@@ -238,6 +238,14 @@ export interface Dictionary {
     mascotAria: string;
     mascotQuips: string[];
   };
+  scrollMask: {
+    tag: string;
+    titleSans: string;
+    titleSerif: string;
+    subtitle: string;
+    scrollCue: string;
+    imageAlt: string;
+  };
   ribbons: {
     front: string[];
     back: string[];
@@ -646,6 +654,15 @@ export const dictionary: Record<Locale, Dictionary> = {
         "0 bugs (probably)",
         "shipped with care ✦",
       ],
+    },
+    scrollMask: {
+      tag: "[ 03 · SELECTED WORKS ]",
+      titleSans: "Crafted for",
+      titleSerif: "real users.",
+      subtitle: "Architecture, performance, and design working in lockstep.",
+      scrollCue: "Scroll to open",
+      imageAlt:
+        "Minimalist architectural horizon bathed in warm terracotta and golden dusk light",
     },
     ribbons: {
       front: [
@@ -1067,6 +1084,15 @@ export const dictionary: Record<Locale, Dictionary> = {
         "0 bug (semoga)",
         "dirakit rapi ✦",
       ],
+    },
+    scrollMask: {
+      tag: "[ 03 · KARYA PILIHAN ]",
+      titleSans: "Dirancang untuk",
+      titleSerif: "dunia nyata.",
+      subtitle: "Arsitektur, performa, dan desain yang berjalan selaras.",
+      scrollCue: "Scroll untuk membuka",
+      imageAlt:
+        "Horizon arsitektur minimalis bermandikan cahaya senja terakota dan emas hangat",
     },
     ribbons: {
       front: [

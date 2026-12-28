@@ -8,12 +8,14 @@ import { cn } from "@/lib/utils";
 interface LocaleSwitcherProps {
   locale: Locale;
   variant?: "light" | "dark";
+  size?: "sm" | "md";
   className?: string;
 }
 
 export function LocaleSwitcher({
   locale,
   variant = "light",
+  size = "md",
   className,
 }: LocaleSwitcherProps) {
   const pathname = usePathname() || "/";
@@ -25,11 +27,13 @@ export function LocaleSwitcher({
   const idHref = basePath === "/" ? "/id" : `/id${basePath}`;
 
   const isDark = variant === "dark";
+  const isSmall = size === "sm";
 
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full border p-1",
+        "inline-flex items-center gap-0.5 rounded-full border",
+        isSmall ? "p-0.5" : "p-1",
         isDark
           ? "border-white/15 bg-white/5"
           : "border-[var(--border-hairline)] bg-[var(--bg-surface)]",
@@ -41,7 +45,8 @@ export function LocaleSwitcher({
       <Link
         href={enHref}
         className={cn(
-          "rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors",
+          "rounded-full font-mono font-semibold transition-colors",
+          isSmall ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]",
           locale === "en"
             ? isDark
               ? "bg-[#FAF8F5] text-[#161413]"
@@ -57,7 +62,8 @@ export function LocaleSwitcher({
       <Link
         href={idHref}
         className={cn(
-          "rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors",
+          "rounded-full font-mono font-semibold transition-colors",
+          isSmall ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]",
           locale === "id"
             ? isDark
               ? "bg-[#FAF8F5] text-[#161413]"

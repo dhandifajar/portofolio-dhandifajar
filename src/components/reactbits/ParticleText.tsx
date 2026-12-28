@@ -628,8 +628,8 @@ const ParticleText = ({
         1,
         (metrics.actualBoundingBoxLeft || 0) + (metrics.actualBoundingBoxRight || metrics.width)
       );
-      const refWidth = s.fillRatio >= 0.95 ? measuredInkWidth : Math.max(1, metrics.width);
-      if (refWidth > maxTextWidth || s.fillRatio >= 0.95) {
+      const refWidth = s.fillRatio >= 0.9 ? measuredInkWidth : Math.max(1, metrics.width);
+      if (refWidth > maxTextWidth || s.fillRatio >= 0.9) {
         resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / refWidth));
         font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
         await waitForFonts(font);
@@ -638,12 +638,12 @@ const ParticleText = ({
         metrics = offCtx.measureText(content);
       }
 
-      const left = Math.ceil(metrics.actualBoundingBoxLeft || 0);
+      const left = Math.ceil(Math.max(0, metrics.actualBoundingBoxLeft || 0));
       const right = Math.ceil(metrics.actualBoundingBoxRight || metrics.width);
       const ascent = Math.ceil(metrics.actualBoundingBoxAscent || resolvedSize * 0.78);
       const descent = Math.ceil(metrics.actualBoundingBoxDescent || resolvedSize * 0.22);
       const padding = Math.max(12, Math.ceil(resolvedSize * 0.08));
-      const textWidth = Math.max(1, left + right);
+      const textWidth = Math.max(1, Math.ceil(Math.max(metrics.width, left + right)));
       const textHeight = Math.max(1, ascent + descent);
 
       offscreen.width = textWidth + padding * 2;
@@ -653,24 +653,36 @@ const ParticleText = ({
       offCtx.textAlign = 'left';
       offCtx.textBaseline = 'alphabetic';
       offCtx.fillStyle = '#ffffff';
-      offCtx.fillText(content, padding - left, padding + ascent);
+      offCtx.fillText(content, padding + left, padding + ascent);
 
       const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
-      const targets: Target[] = [];
+      const rawTargets: Target[] = [];
       const sampleStep = Math.max(2, Math.floor(s.density));
+      let inkMinX = Infinity;
+      let inkMaxX = -Infinity;
+      let inkMinY = Infinity;
+      let inkMaxY = -Infinity;
 
       for (let y = 0; y < offscreen.height; y += sampleStep) {
         for (let x = 0; x < offscreen.width; x += sampleStep) {
           const alpha = imageData.data[(y * offscreen.width + x) * 4 + 3];
           if (alpha > 40) {
-            targets.push({
-              x: nextWidth / 2 - offscreen.width / 2 + x,
-              y: nextHeight / 2 - offscreen.height / 2 + y,
-              alpha: alpha / 255
-            });
+            if (x < inkMinX) inkMinX = x;
+            if (x > inkMaxX) inkMaxX = x;
+            if (y < inkMinY) inkMinY = y;
+            if (y > inkMaxY) inkMaxY = y;
+            rawTargets.push({ x, y, alpha: alpha / 255 });
           }
         }
       }
+
+      const inkCenterX = rawTargets.length ? (inkMinX + inkMaxX) / 2 : offscreen.width / 2;
+      const inkCenterY = rawTargets.length ? (inkMinY + inkMaxY) / 2 : offscreen.height / 2;
+      const targets: Target[] = rawTargets.map(pt => ({
+        x: nextWidth / 2 + (pt.x - inkCenterX),
+        y: nextHeight / 2 + (pt.y - inkCenterY),
+        alpha: pt.alpha
+      }));
 
       const maxParticles = Math.max(900, Math.min(4200, Math.floor((nextWidth * nextHeight) / 90)));
       const stride = Math.max(1, Math.ceil(targets.length / maxParticles));

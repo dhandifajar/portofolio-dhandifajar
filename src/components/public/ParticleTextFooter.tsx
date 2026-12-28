@@ -18,12 +18,15 @@ export function ParticleTextFooter() {
   });
 
   return (
-    <div ref={containerRef} className="relative w-full overflow-hidden pb-1 sm:pb-2">
-      <div className="relative flex h-[27vw] min-h-[120px] max-h-[430px] w-full items-center justify-center overflow-hidden px-0">
+    <div
+      ref={containerRef}
+      className="relative flex h-[20vw] min-h-[92px] max-h-[300px] w-full items-center justify-center overflow-hidden pb-0"
+    >
+      <div className="relative h-[26vw] min-h-[120px] max-h-[390px] w-full translate-y-[14%]">
         {shouldMount ? (
           <DynamicParticleText
             text="DHANDI"
-            fillRatio={0.992}
+            fillRatio={0.92}
             color="#FAF8F5"
             highlightColor="#FF5A36"
             highlightMode="motion"
@@ -54,7 +57,7 @@ export function ParticleTextFooter() {
               x="500"
               y="188"
               textAnchor="middle"
-              textLength="992"
+              textLength="920"
               lengthAdjust="spacingAndGlyphs"
               className="font-sans text-[230px] font-extrabold tracking-[-0.045em]"
             >
