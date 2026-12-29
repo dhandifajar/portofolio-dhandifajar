@@ -173,6 +173,7 @@ export const getSiteSettings = unstable_cache(
       ...row,
       email: row.email || defaultSiteSettings.email,
       github_url: row.github_url || defaultSiteSettings.github_url,
+      linkedin_url: row.linkedin_url || defaultSiteSettings.linkedin_url,
     };
   },
   ["site-settings"],

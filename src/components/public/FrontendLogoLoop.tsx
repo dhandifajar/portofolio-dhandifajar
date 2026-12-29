@@ -81,6 +81,19 @@ const ROW_TOP: StackLogoItem[] = [
     ),
   },
   {
+    name: "Flutter (Dart)",
+    icon: (
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0">
+        <path fill="#45D1FD" d="M14.3 2 4.5 11.8l3 3L20.3 2h-6Z" />
+        <path
+          fill="#45D1FD"
+          d="M14.3 10.9 9 16.2l3 3 2.3-2.3 6-6h-6Z"
+        />
+        <path fill="#02569B" d="M12 19.2 14.3 21.5h6l-5.3-5.3-3 3Z" />
+      </svg>
+    ),
+  },
+  {
     name: "Tailwind CSS",
     icon: (
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0">

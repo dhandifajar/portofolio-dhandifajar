@@ -358,9 +358,9 @@ export function ThermalReceiptPrinter({
                     <dl className="flex flex-col gap-1.5 text-[10px]">
                       {[
                         [copy.role, "Fullstack SWE"],
-                        ["FRONTEND", "Next.js / TS / UI"],
-                        ["BACKEND", "Node / APIs / RLS"],
-                        ["DATABASE", "Postgres / Supabase"],
+                        ["WEB / APP", "Next.js · Flutter"],
+                        ["BACKEND", "Laravel · Node · API"],
+                        ["DATA / AI", "Postgres · Gemini AI"],
                         [copy.status, isOpenToWork ? copy.open : copy.busy],
                       ].map(([label, val]) => (
                         <div

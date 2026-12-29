@@ -35,17 +35,18 @@ export interface SocialAccountItem {
 
 export const profileData = {
   name: "Dhandi Fajar",
+  fullName: "Fajar Ramadhandi Hidayat",
   firstName: "Dhandi",
   lastName: "Fajar",
   year: "2026",
   metaDescription_en:
-    "Dhandi Fajar — Fullstack Programmer & Software Engineer building fast, maintainable web applications from resilient backend APIs to refined user interfaces.",
+    "Dhandi Fajar (Fajar Ramadhandi Hidayat) — Fullstack Software Engineer & Information Systems student building fast web and mobile applications with Next.js, Laravel, Flutter, and AI.",
   metaDescription_id:
-    "Dhandi Fajar — Fullstack Programmer & Software Engineer yang membangun aplikasi web cepat dan terawat, dari API backend yang tangguh hingga antarmuka yang bersih.",
+    "Dhandi Fajar (Fajar Ramadhandi Hidayat) — Fullstack Software Engineer & mahasiswa Sistem Informasi yang membangun aplikasi web dan mobile cepat dengan Next.js, Laravel, Flutter, dan AI.",
   heroSummary_en:
-    "Fullstack Software Engineer crafting fast, maintainable web applications — from resilient backend APIs to refined, accessible interfaces.",
+    "Fullstack Software Engineer crafting fast web and mobile applications — from resilient Next.js & Laravel backends to refined Flutter & React interfaces.",
   heroSummary_id:
-    "Fullstack Software Engineer yang merancang aplikasi web cepat dan mudah dirawat — dari API backend yang andal hingga antarmuka yang bersih dan aksesibel.",
+    "Fullstack Software Engineer yang merancang aplikasi web dan mobile cepat — dari backend Next.js & Laravel yang andal hingga antarmuka Flutter & React yang bersih.",
   capabilities: [
     {
       number: "01",
@@ -59,6 +60,7 @@ export const profileData = {
         "TypeScript",
         "React",
         "Next.js",
+        "Flutter (Dart)",
         "Tailwind CSS",
         "HTML5 / CSS3",
         "Zustand / Redux",
@@ -79,9 +81,9 @@ export const profileData = {
         "Node.js",
         "Express",
         "NestJS",
-        "Go / Python",
+        "Laravel / PHP",
         "REST API",
-        "GraphQL",
+        "Strapi",
         "JWT / OAuth",
         "Redis",
         "Zod",
@@ -99,7 +101,7 @@ export const profileData = {
         "PostgreSQL",
         "Supabase",
         "MySQL",
-        "MongoDB",
+        "MariaDB",
         "Prisma",
         "Drizzle ORM",
         "SQL Tuning",
@@ -136,6 +138,7 @@ export const profileData = {
       description_id:
         "Alur kerja LLM produksi, protokol tool-calling, pipeline retrieval, dan adaptasi model.",
       tags: [
+        "Google Gemini API",
         "MCP",
         "Claude API",
         "OpenAI API",
@@ -149,36 +152,52 @@ export const profileData = {
   ] satisfies CapabilityItem[],
   experience: [
     {
-      period_en: "[ PERIOD — PRESENT ]",
-      period_id: "[ PERIODE — SEKARANG ]",
-      role: "Fullstack Software Engineer",
-      company: "[ Company Name · Remote / City ]",
+      period_en: "[ AUG 2025 — DEC 2025 ]",
+      period_id: "[ AGU 2025 — DES 2025 ]",
+      role: "Full-Stack Developer (Intern)",
+      company: "PT. Jawa Pos Media Televisi · Surabaya, Indonesia",
       bullets_en: [
-        "Owned end-to-end delivery of customer-facing web apps and backend APIs (replace with your measurable impact).",
-        "Improved reliability, schema modeling, and frontend performance with automated CI/CD checks.",
+        'Modernized Portaljtv.com and developed the "Innoverse" mobile app using Next.js, Laravel, and Flutter, focusing on high-performance SSR, Mobile-First responsiveness, and real-time data synchronization.',
+        "Integrated Google Gemini API (2.5 Flash) to build an AI-powered news assistant for automated content summarization and NLP-based information retrieval.",
       ],
       bullets_id: [
-        "Memimpin pengembangan end-to-end aplikasi web dan API backend (ganti dengan dampak terukur Anda).",
-        "Meningkatkan keandalan, pemodelan skema, dan performa frontend melalui otomasi CI/CD.",
+        'Memodernisasi Portaljtv.com dan mengembangkan aplikasi mobile "Innoverse" menggunakan Next.js, Laravel, dan Flutter dengan fokus pada SSR berperforma tinggi, desain Mobile-First, dan sinkronisasi data real-time.',
+        "Mengintegrasikan Google Gemini API (2.5 Flash) untuk membangun asisten berita berbasis AI dengan ringkasan otomatis dan pencarian informasi berbasis NLP.",
       ],
     },
     {
-      period_en: "[ START — END ]",
-      period_id: "[ MULAI — SELESAI ]",
-      role: "Software Engineer",
-      company: "[ Previous Company · City ]",
+      period_en: "[ APR 2024 — APR 2025 ]",
+      period_id: "[ APR 2024 — APR 2025 ]",
+      role: "Student Welfare Advocacy Staff",
+      company: "BEM Faculty of Computer Science, UPNVJT · Surabaya",
       bullets_en: [
-        "Built internal tooling and RESTful services integrated with PostgreSQL databases (replace with real metrics).",
-        "Collaborated closely with product & design teams to ship maintainable features on schedule.",
+        "Managed student advocacy cases across academic and financial issues, ensuring timely resolution and coordinated documentation.",
+        "Strengthened student–faculty transparency by analyzing campus and national policy issues to support informed decisions.",
       ],
       bullets_id: [
-        "Membangun tools internal dan layanan RESTful terintegrasi PostgreSQL (ganti dengan metrik asli).",
-        "Berkolaborasi erat dengan tim produk & desain untuk merilis fitur yang mudah dirawat tepat waktu.",
+        "Menangani kasus advokasi mahasiswa di bidang akademik dan finansial dengan penyelesaian tepat waktu serta dokumentasi terkoordinasi.",
+        "Memperkuat transparansi mahasiswa dan fakultas melalui analisis isu kebijakan kampus serta nasional untuk pengambilan keputusan.",
+      ],
+    },
+    {
+      period_en: "[ SEP 2024 — DEC 2024 ]",
+      period_id: "[ SEP 2024 — DES 2024 ]",
+      role: "Committee Chair & Division Lead",
+      company: "KASTRA · Fasilkom Fest · Fasilkom Tech — UPNVJT",
+      bullets_en: [
+        "Chaired KASTRA Fasilkom 2024 (national public policy seminar & forum), drawing 750+ hybrid registrants and overseeing 30+ committee members across 6 divisions.",
+        "Led the 30-member Security & Licensing Division for Fasilkom Fest 2024 across 10+ sub-events and coordinated logistics across 12+ sessions for Fasilkom Tech 2024 (9-session national data-analyst bootcamp).",
+      ],
+      bullets_id: [
+        "Memimpin KASTRA Fasilkom 2024 (seminar & forum kebijakan publik nasional) dengan 750+ pendaftar hybrid serta mengoordinasikan 30+ panitia di 6 divisi.",
+        "Memimpin 30 anggota Divisi Keamanan & Perizinan Fasilkom Fest 2024 (10+ sub-acara) serta mengoordinasikan logistik di 12+ sesi Fasilkom Tech 2024 (bootcamp nasional data analyst 9 sesi).",
       ],
     },
   ] satisfies ExperienceItem[],
-  education_en: "[ Degree / Major ] — [ University Name ] · [ Graduation Year ]",
-  education_id: "[ Gelar / Jurusan ] — [ Nama Universitas ] · [ Tahun Lulus ]",
+  education_en:
+    'B.S. in Information Systems — Universitas Pembangunan Nasional "Veteran" Jawa Timur · Jul 2023 – Present (GPA 3.79 / 4.00)',
+  education_id:
+    'S1 Sistem Informasi — Universitas Pembangunan Nasional "Veteran" Jawa Timur · Jul 2023 – Sekarang (IPK 3.79 / 4.00)',
   principles: [
     {
       number: "01",
@@ -222,7 +241,7 @@ export const defaultSiteSettings: SiteSettingsRow = {
   availability_en: "Open to Work",
   availability_id: "Terbuka untuk Peluang Baru",
   email: "dhandifajar@gmail.com",
-  linkedin_url: null,
+  linkedin_url: "https://www.linkedin.com/in/fajar-ramadhandi-hidayat",
   github_url: "https://github.com/dhandifajar",
   cv_url_en: null,
   cv_storage_path_en: null,

@@ -75,8 +75,17 @@ export function buildPersonJsonLd(params: {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profileData.name,
+    alternateName: profileData.fullName,
     jobTitle: "Fullstack Software Engineer",
     url: getSiteUrl(),
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: 'Universitas Pembangunan Nasional "Veteran" Jawa Timur',
+    },
+    homeLocation: {
+      "@type": "Place",
+      name: "Surabaya, Indonesia",
+    },
     ...(params.email ? { email: `mailto:${params.email}` } : {}),
     sameAs,
     knowsAbout: [
@@ -89,6 +98,11 @@ export function buildPersonJsonLd(params: {
       "PostgreSQL",
       "Supabase",
       "Web Performance",
+      "Laravel",
+      "Flutter",
+      "MySQL",
+      "Google Gemini API",
+      "UI/UX Design",
     ],
   };
 }

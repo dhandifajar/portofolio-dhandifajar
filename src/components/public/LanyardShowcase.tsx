@@ -91,23 +91,27 @@ function createBackBadgeDataUrl(): string {
 
   ctx.fillStyle = "#FAF8F5";
   ctx.font = "700 66px sans-serif";
-  ctx.fillText("dhandi", 76, 290);
+  ctx.fillText("dhandi", 76, 280);
   ctx.fillStyle = "#F27A5E";
   ctx.font = "italic 74px Georgia, serif";
-  ctx.fillText("fajar.", 310, 292);
+  ctx.fillText("fajar.", 310, 282);
+
+  ctx.fillStyle = "#A8A29E";
+  ctx.font = "500 18px monospace";
+  ctx.fillText("FAJAR RAMADHANDI HIDAYAT", 76, 326);
 
   ctx.strokeStyle = "rgba(255,255,255,0.12)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(76, 344);
-  ctx.lineTo(w - 76, 344);
+  ctx.moveTo(76, 354);
+  ctx.lineTo(w - 76, 354);
   ctx.stroke();
 
   const specs = [
     ["ROLE", "Fullstack Software Engineer"],
-    ["STACK", "TypeScript · Next.js · PostgreSQL"],
-    ["FOCUS", "Performance · Clean Architecture"],
-    ["BASE", "Indonesia (WIB / UTC+7)"],
+    ["STACK", "Next.js · Laravel · Flutter"],
+    ["FOCUS", "Web, Mobile & Gemini AI"],
+    ["BASE", "Surabaya, Indonesia (WIB)"],
   ];
 
   specs.forEach(([k, v], i) => {
@@ -236,7 +240,7 @@ function createFrontBadgeDataUrl(img: HTMLImageElement, name: string, role: stri
 
   ctx.fillStyle = "#78716C";
   ctx.font = "500 19px monospace";
-  ctx.fillText("INDONESIA · WIB", w - 230, 1026);
+  ctx.fillText("SURABAYA · WIB", w - 230, 1026);
 
   return canvas.toDataURL("image/png");
 }
