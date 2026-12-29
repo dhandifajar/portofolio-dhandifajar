@@ -145,6 +145,20 @@ export interface Dictionary {
     readCaseStudy: string;
     emptyState: string;
     coverSlot: string;
+    folderDossier: {
+      tag: string;
+      title: string;
+      hint: string;
+      modeFlap: string;
+      modeBook: string;
+      activeBadge: string;
+      pages: {
+        tab: string;
+        title: string;
+        subtitle: string;
+        ctaLabel: string;
+      }[];
+    };
   };
   archive: {
     tag: string;
@@ -532,6 +546,34 @@ export const dictionary: Record<Locale, Dictionary> = {
       readCaseStudy: "Read Case Study →",
       emptyState: "Projects are being curated. Check back soon or add one via /admin.",
       coverSlot: "16:10 COVER SLOT",
+      folderDossier: {
+        tag: "[ INTERACTIVE DOSSIER ]",
+        title: "Open the project & CV folder",
+        hint: "Click the folder to open, hover or drag pages out, or switch Flap / Book mode.",
+        modeFlap: "Flap",
+        modeBook: "Book",
+        activeBadge: "SELECTED PAGE",
+        pages: [
+          {
+            tab: "Case Studies",
+            title: "Curated Case Studies",
+            subtitle: "Fullstack systems, APIs, and measurable engineering outcomes.",
+            ctaLabel: "Browse all projects →",
+          },
+          {
+            tab: "Resume / CV",
+            title: "Dhandi Fajar — Resume",
+            subtitle: "HR-ready overview covering roles, core stack, and direct contact.",
+            ctaLabel: "Open / Request CV →",
+          },
+          {
+            tab: "Architecture",
+            title: "System Blueprint",
+            subtitle: "How Next.js App Router, APIs, and PostgreSQL RLS connect end-to-end.",
+            ctaLabel: "Inspect Core Stack →",
+          },
+        ],
+      },
     },
     archive: {
       tag: "[ ARCHIVE ]",
@@ -1011,6 +1053,34 @@ export const dictionary: Record<Locale, Dictionary> = {
       readCaseStudy: "Baca Studi Kasus →",
       emptyState: "Proyek sedang dikurasi. Silakan cek kembali atau tambahkan lewat /admin.",
       coverSlot: "SLOT SAMPUL 16:10",
+      folderDossier: {
+        tag: "[ ARSIP INTERAKTIF ]",
+        title: "Buka folder proyek & CV",
+        hint: "Klik folder untuk membuka, hover atau tarik halamannya, atau coba mode Flap / Book.",
+        modeFlap: "Flap",
+        modeBook: "Book",
+        activeBadge: "HALAMAN DIPILIH",
+        pages: [
+          {
+            tab: "Studi Kasus",
+            title: "Arsip Studi Kasus",
+            subtitle: "Sistem fullstack, API, dan hasil engineering yang terukur.",
+            ctaLabel: "Lihat semua proyek →",
+          },
+          {
+            tab: "Resume / CV",
+            title: "Dhandi Fajar — CV",
+            subtitle: "Ringkasan ramah HR berisi pengalaman, stack inti, dan kontak langsung.",
+            ctaLabel: "Buka / Minta CV →",
+          },
+          {
+            tab: "Arsitektur",
+            title: "Cetak Biru Sistem",
+            subtitle: "Bagaimana Next.js App Router, API, dan PostgreSQL RLS terhubung end-to-end.",
+            ctaLabel: "Lihat Core Stack →",
+          },
+        ],
+      },
     },
     archive: {
       tag: "[ ARSIP ]",

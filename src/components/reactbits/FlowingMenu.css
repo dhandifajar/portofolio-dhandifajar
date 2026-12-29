@@ -185,9 +185,11 @@
   height: calc(56cqh * var(--flowing-menu-band, 1));
   aspect-ratio: 2.2 / 1;
   margin: 0 calc(3.5cqh * var(--flowing-menu-band, 1));
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   background-position: center;
   background-size: cover;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .flowing-menu[data-shape='rounded'] .flowing-menu__image {

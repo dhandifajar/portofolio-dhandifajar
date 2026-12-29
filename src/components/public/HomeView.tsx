@@ -95,6 +95,7 @@ export async function HomeView({ locale }: HomeViewProps) {
           locale={locale}
           copy={copy.works}
           projects={featuredProjects}
+          cvUrl={cvUrl}
         />
         <SectionDivider
           label={copy.dividers.experience}

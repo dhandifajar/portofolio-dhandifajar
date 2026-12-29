@@ -13,6 +13,12 @@ interface SelectedWorksFlowingMenuProps {
   projects: ProjectRow[];
 }
 
+const FALLBACK_COVERS = [
+  "/images/work-cms-preview.jpg",
+  "/images/work-api-preview.jpg",
+  "/images/scroll-mask-editorial.jpg",
+];
+
 export function SelectedWorksFlowingMenu({
   locale,
   copy,
@@ -21,14 +27,14 @@ export function SelectedWorksFlowingMenu({
   const [hoveredIdx, setHoveredIdx] = useState(-1);
   const prefix = locale === "id" ? "/id" : "";
 
-  const items: FlowingMenuItem[] = projects.map((project) => {
+  const items: FlowingMenuItem[] = projects.map((project, idx) => {
     const title = pickLocalized(locale, project.title_en, project.title_id);
     const techSummary = project.tech_stack.slice(0, 3).join(" · ");
 
     return {
       text: title,
       link: `${prefix}/projects/${project.slug}`,
-      image: project.cover_url ?? undefined,
+      image: project.cover_url || FALLBACK_COVERS[idx % FALLBACK_COVERS.length],
       meta: `${project.year} · ${project.category.toUpperCase()}`,
       marquee: techSummary ? `${title}  ·  ${techSummary}` : title,
     };

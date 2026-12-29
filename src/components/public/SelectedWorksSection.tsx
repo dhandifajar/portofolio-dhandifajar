@@ -4,17 +4,20 @@ import type { Locale } from "@/types/i18n";
 import type { ProjectRow } from "@/types/database";
 import type { Dictionary } from "@/data/i18n";
 import { SelectedWorksFlowingMenu } from "./SelectedWorksFlowingMenu";
+import { SelectedWorksFolderDossier } from "./SelectedWorksFolderDossier";
 
 interface SelectedWorksSectionProps {
   locale: Locale;
   copy: Dictionary["works"];
   projects: ProjectRow[];
+  cvUrl: string | null;
 }
 
 export function SelectedWorksSection({
   locale,
   copy,
   projects,
+  cvUrl,
 }: SelectedWorksSectionProps) {
   const prefix = locale === "id" ? "/id" : "";
 
@@ -57,6 +60,17 @@ export function SelectedWorksSection({
             projects={projects}
           />
         )}
+
+        <SelectedWorksFolderDossier
+          locale={locale}
+          copy={copy.folderDossier}
+          cvUrl={cvUrl}
+          projectCount={projects.length}
+          previewImages={[
+            "/images/work-cms-preview.jpg",
+            "/images/work-api-preview.jpg",
+          ]}
+        />
       </div>
     </section>
   );
