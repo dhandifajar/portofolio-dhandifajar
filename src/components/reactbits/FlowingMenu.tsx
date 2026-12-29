@@ -656,9 +656,16 @@ function FlowingMenu({
   useEffect(() => {
     const loop = engine.current;
     return () => {
-      if (loop.raf) window.cancelAnimationFrame(loop.raf);
-      if (loop.measureRaf) window.cancelAnimationFrame(loop.measureRaf);
+      if (loop.raf) {
+        window.cancelAnimationFrame(loop.raf);
+        loop.raf = 0;
+      }
+      if (loop.measureRaf) {
+        window.cancelAnimationFrame(loop.measureRaf);
+        loop.measureRaf = 0;
+      }
       loop.timers.forEach(clearTimeout);
+      loop.timers = [];
     };
   }, []);
 
@@ -717,7 +724,13 @@ function FlowingMenu({
   };
 
   const linkHandlers = (item: FlowingMenuItem, index: number) => ({
-    onFocus: () => {
+    onPointerDown: (event: ReactPointerEvent<HTMLElement>) => {
+      if (event.pointerType !== 'touch') return;
+      stopIntro();
+      goToRef.current(index, halfOf(event.clientY, index));
+    },
+    onFocus: (event: ReactFocusEvent<HTMLElement>) => {
+      if (!event.currentTarget.matches(':focus-visible')) return;
       stopIntro();
       goToRef.current(index, 'top');
     },
