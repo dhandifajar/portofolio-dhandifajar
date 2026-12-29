@@ -7,6 +7,25 @@ export type ProjectCategory =
   | "mobile"
   | "opensource";
 
+export type ContactMessageStatus = "unread" | "read" | "replied" | "archived";
+
+export type ContactMessageTopic = "fulltime" | "project" | "consulting" | "general";
+
+export interface ContactMessageRow {
+  id: string;
+  receipt_code: string;
+  sender_name: string;
+  sender_email: string;
+  company: string | null;
+  topic: ContactMessageTopic;
+  message: string;
+  locale: "en" | "id";
+  status: ContactMessageStatus;
+  email_delivered: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface ImpactMetric {
   value: string;
   label_en: string;
@@ -118,12 +137,28 @@ export interface Database {
         Update: Partial<SiteSettingsRow>;
         Relationships: [];
       };
+      contact_messages: {
+        Row: ContactMessageRow;
+        Insert: Omit<
+          ContactMessageRow,
+          "id" | "status" | "email_delivered" | "created_at" | "updated_at"
+        > & {
+          id?: string;
+          status?: ContactMessageStatus;
+          email_delivered?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<ContactMessageRow>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
     Enums: {
       project_status: ProjectStatus;
       project_category: ProjectCategory;
+      contact_message_status: ContactMessageStatus;
     };
     CompositeTypes: Record<string, never>;
   };

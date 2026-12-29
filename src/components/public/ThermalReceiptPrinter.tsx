@@ -1,11 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { Check, Printer, Scissors } from "lucide-react";
 import type { Dictionary } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
+export interface ConfirmedMessageReceipt {
+  receiptCode: string;
+  senderName: string;
+  senderEmail: string;
+  company?: string;
+  topicLabel: string;
+  messageSnippet: string;
+  sentAt: string;
+}
+
+export interface ThermalReceiptPrinterHandle {
+  printConfirmation: (receipt: ConfirmedMessageReceipt) => void;
+}
+
 interface ThermalReceiptPrinterProps {
+  ref?: Ref<ThermalReceiptPrinterHandle>;
   email: string;
   isOpenToWork: boolean;
   copy: Dictionary["receipt"];
@@ -28,6 +43,7 @@ function ZigZagEdge({ flip = false }: { flip?: boolean }) {
 }
 
 export function ThermalReceiptPrinter({
+  ref,
   email,
   isOpenToWork,
   copy,
@@ -39,6 +55,9 @@ export function ThermalReceiptPrinter({
   >("idle");
   const [printKey, setPrintKey] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [activeReceipt, setActiveReceipt] = useState<ConfirmedMessageReceipt | null>(
+    null
+  );
 
   const clearTimers = useCallback(() => {
     if (printTimerRef.current !== null) {
@@ -75,6 +94,22 @@ export function ThermalReceiptPrinter({
       printTimerRef.current = null;
     }, 2200);
   }, [clearTimers]);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      printConfirmation: (receipt: ConfirmedMessageReceipt) => {
+        setActiveReceipt(receipt);
+        startPrint();
+      },
+    }),
+    [startPrint]
+  );
+
+  const handleManualPrint = () => {
+    setActiveReceipt(null);
+    startPrint();
+  };
 
   const handleTearOff = async () => {
     if (status !== "printed") return;
@@ -143,7 +178,7 @@ export function ThermalReceiptPrinter({
           </div>
           <button
             type="button"
-            onClick={startPrint}
+            onClick={handleManualPrint}
             disabled={status === "printing" || status === "tearing"}
             className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/[0.06] px-2.5 py-1 font-mono text-[9px] font-medium text-[#E7E5E4] transition-colors hover:border-[#F27A5E]/60 hover:text-white disabled:cursor-wait disabled:opacity-60"
           >
@@ -157,7 +192,7 @@ export function ThermalReceiptPrinter({
       </div>
 
       {/* Fixed-height Output Dispenser Bay (zero layout jump) */}
-      <div className="relative -mt-1.5 h-[396px] w-full max-w-[276px] overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-[#0E0D0C]/55 shadow-[inset_0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-[2px]">
+      <div className="relative -mt-1.5 h-[412px] w-full max-w-[276px] overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-[#0E0D0C]/55 shadow-[inset_0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-[2px]">
         {status === "idle" && (
           <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 px-5 text-center">
             <div
@@ -175,11 +210,11 @@ export function ThermalReceiptPrinter({
             </span>
             <button
               type="button"
-              onClick={startPrint}
-              className="relative z-10 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D9411E] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-white shadow-[0_10px_24px_-6px_rgba(217,65,30,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#B83214]"
+              onClick={handleManualPrint}
+              className="relative z-10 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D9411E] px-5 py-2.5 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-white shadow-[0_10px_24px_-6px_rgba(217,65,30,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#B83214]"
             >
               <Printer className="h-3.5 w-3.5" />
-              <span>{copy.print}</span>
+              <span>{copy.viewCandidateCard}</span>
             </button>
           </div>
         )}
@@ -215,91 +250,185 @@ export function ThermalReceiptPrinter({
                   <div className="h-2 w-full bg-gradient-to-b from-black/25 to-transparent" />
                 )}
 
-                <div className="flex flex-col gap-2.5 px-5 pt-3 pb-4 font-mono text-[10px]">
-                  <div className="text-center">
-                    <p className="text-xs font-bold tracking-[0.06em] text-[#161413]">
-                      DHANDI FAJAR &mdash; SWE
-                    </p>
-                    <p className="mt-0.5 text-[9px] text-[#78716C]">
-                      {copy.headerSub}
-                    </p>
-                  </div>
+                {activeReceipt ? (
+                  <div className="flex flex-col gap-2.5 px-5 pt-3 pb-4 font-mono text-[10px]">
+                    <div className="text-center">
+                      <p className="text-xs font-bold tracking-[0.06em] text-[#161413]">
+                        {copy.msgDispatched}
+                      </p>
+                      <p className="mt-0.5 text-[9px] font-semibold text-[#A82414]">
+                        #{activeReceipt.receiptCode} &middot; {activeReceipt.sentAt}
+                      </p>
+                    </div>
 
-                  <div className="border-t border-dashed border-[#A8A29E]" />
+                    <div className="border-t border-dashed border-[#A8A29E]" />
 
-                  <dl className="flex flex-col gap-1.5 text-[10px]">
-                    {[
-                      [copy.role, "Fullstack SWE"],
-                      ["FRONTEND", "Next.js / TS / UI"],
-                      ["BACKEND", "Node / APIs / RLS"],
-                      ["DATABASE", "Postgres / Supabase"],
-                      [copy.status, isOpenToWork ? copy.open : copy.busy],
-                    ].map(([label, val]) => (
-                      <div
-                        key={label}
-                        className="flex items-center justify-between gap-2"
-                      >
-                        <dt className="text-[#78716C]">{label}</dt>
-                        <dd
-                          className={cn(
-                            "font-semibold",
-                            label === copy.status && isOpenToWork
-                              ? "text-[#15803D]"
-                              : "text-[#161413]"
-                          )}
-                        >
-                          {val}
+                    <dl className="flex flex-col gap-1.5 text-[10px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="shrink-0 text-[#78716C]">{copy.msgFrom}</dt>
+                        <dd className="truncate font-semibold text-[#161413]">
+                          {activeReceipt.senderName}
                         </dd>
                       </div>
-                    ))}
-                  </dl>
+                      {activeReceipt.company ? (
+                        <div className="flex items-center justify-between gap-2">
+                          <dt className="shrink-0 text-[#78716C]">
+                            {copy.msgCompany}
+                          </dt>
+                          <dd className="truncate font-semibold text-[#161413]">
+                            {activeReceipt.company}
+                          </dd>
+                        </div>
+                      ) : null}
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="shrink-0 text-[#78716C]">
+                          {copy.msgReplyTo}
+                        </dt>
+                        <dd className="truncate font-semibold text-[#A82414]">
+                          {activeReceipt.senderEmail}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="shrink-0 text-[#78716C]">{copy.msgTopic}</dt>
+                        <dd className="truncate font-semibold text-[#161413]">
+                          {activeReceipt.topicLabel}
+                        </dd>
+                      </div>
+                    </dl>
 
-                  <div className="border-t border-dashed border-[#A8A29E]" />
+                    <div className="rounded bg-[#F3EFEA] px-2.5 py-2 text-[9.5px] leading-snug text-[#44403C]">
+                      <span className="mb-0.5 block text-[8.5px] font-bold tracking-[0.06em] text-[#78716C]">
+                        {copy.msgNote}
+                      </span>
+                      <p className="line-clamp-2 break-words">
+                        {activeReceipt.messageSnippet}
+                      </p>
+                    </div>
 
-                  <div className="flex items-center justify-between gap-2 text-[10px]">
-                    <span className="font-bold text-[#161413]">EMAIL</span>
-                    <span className="truncate font-semibold text-[#A82414]">
-                      {email}
-                    </span>
+                    <div className="flex items-center justify-between rounded bg-[#ECFDF3] px-2.5 py-1.5 text-[10px] font-bold text-[#15803D]">
+                      <span>{copy.status}</span>
+                      <span>{copy.msgDelivered}</span>
+                    </div>
+
+                    <div
+                      className="flex h-6 w-full items-stretch justify-between pt-1"
+                      aria-hidden="true"
+                    >
+                      {[
+                        3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 3, 2, 1, 4, 1, 2, 1, 3,
+                        1, 2, 3, 1, 2,
+                      ].map((w, i) => (
+                        <span
+                          key={i}
+                          className="bg-[#161413]"
+                          style={{ width: `${w}px` }}
+                        />
+                      ))}
+                    </div>
+
+                    <p className="text-center text-[8.5px] tracking-[0.12em] text-[#78716C]">
+                      {activeReceipt.receiptCode}-DHANDI-FAJAR
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={handleTearOff}
+                      disabled={status !== "printed"}
+                      className="mt-0.5 flex w-full cursor-pointer items-center justify-center gap-1.5 border-t-2 border-dashed border-[#A82414]/60 pt-2.5 text-[10px] font-bold tracking-[0.06em] text-[#A82414] transition-all hover:text-[#681107] disabled:cursor-wait disabled:opacity-40"
+                    >
+                      <Scissors className="h-3 w-3" />
+                      <span>
+                        {status === "printing" ? copy.printing : copy.msgTearHint}
+                      </span>
+                    </button>
                   </div>
+                ) : (
+                  <div className="flex flex-col gap-2.5 px-5 pt-3 pb-4 font-mono text-[10px]">
+                    <div className="text-center">
+                      <p className="text-xs font-bold tracking-[0.06em] text-[#161413]">
+                        DHANDI FAJAR &mdash; SWE
+                      </p>
+                      <p className="mt-0.5 text-[9px] text-[#78716C]">
+                        {copy.headerSub}
+                      </p>
+                    </div>
 
-                  <div className="flex items-center justify-between rounded bg-[#F3EFEA] px-2.5 py-1.5 text-[10px] font-bold">
-                    <span>{copy.total}</span>
-                    <span className="text-[#A82414]">{copy.ready}</span>
+                    <div className="border-t border-dashed border-[#A8A29E]" />
+
+                    <dl className="flex flex-col gap-1.5 text-[10px]">
+                      {[
+                        [copy.role, "Fullstack SWE"],
+                        ["FRONTEND", "Next.js / TS / UI"],
+                        ["BACKEND", "Node / APIs / RLS"],
+                        ["DATABASE", "Postgres / Supabase"],
+                        [copy.status, isOpenToWork ? copy.open : copy.busy],
+                      ].map(([label, val]) => (
+                        <div
+                          key={label}
+                          className="flex items-center justify-between gap-2"
+                        >
+                          <dt className="text-[#78716C]">{label}</dt>
+                          <dd
+                            className={cn(
+                              "font-semibold",
+                              label === copy.status && isOpenToWork
+                                ? "text-[#15803D]"
+                                : "text-[#161413]"
+                            )}
+                          >
+                            {val}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <div className="border-t border-dashed border-[#A8A29E]" />
+
+                    <div className="flex items-center justify-between gap-2 text-[10px]">
+                      <span className="font-bold text-[#161413]">EMAIL</span>
+                      <span className="truncate font-semibold text-[#A82414]">
+                        {email}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded bg-[#F3EFEA] px-2.5 py-1.5 text-[10px] font-bold">
+                      <span>{copy.total}</span>
+                      <span className="text-[#A82414]">{copy.ready}</span>
+                    </div>
+
+                    <div
+                      className="flex h-7 w-full items-stretch justify-between pt-1"
+                      aria-hidden="true"
+                    >
+                      {[
+                        3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 3, 2, 1, 4, 1, 2, 1, 3,
+                        1, 2, 3, 1, 2,
+                      ].map((w, i) => (
+                        <span
+                          key={i}
+                          className="bg-[#161413]"
+                          style={{ width: `${w}px` }}
+                        />
+                      ))}
+                    </div>
+
+                    <p className="text-center text-[8.5px] tracking-[0.14em] text-[#78716C]">
+                      ID-2026-DHANDI-FAJAR
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={handleTearOff}
+                      disabled={status !== "printed"}
+                      className="mt-1 flex w-full cursor-pointer items-center justify-center gap-1.5 border-t-2 border-dashed border-[#A82414]/60 pt-2.5 text-[10px] font-bold tracking-[0.06em] text-[#A82414] transition-all hover:text-[#681107] disabled:cursor-wait disabled:opacity-40"
+                    >
+                      <Scissors className="h-3 w-3" />
+                      <span>
+                        {status === "printing" ? copy.printing : copy.tearHint}
+                      </span>
+                    </button>
                   </div>
-
-                  <div
-                    className="flex h-7 w-full items-stretch justify-between pt-1"
-                    aria-hidden="true"
-                  >
-                    {[
-                      3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 3, 2, 1, 4, 1, 2, 1, 3,
-                      1, 2, 3, 1, 2,
-                    ].map((w, i) => (
-                      <span
-                        key={i}
-                        className="bg-[#161413]"
-                        style={{ width: `${w}px` }}
-                      />
-                    ))}
-                  </div>
-
-                  <p className="text-center text-[8.5px] tracking-[0.14em] text-[#78716C]">
-                    ID-2026-DHANDI-FAJAR
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={handleTearOff}
-                    disabled={status !== "printed"}
-                    className="mt-1 flex w-full cursor-pointer items-center justify-center gap-1.5 border-t-2 border-dashed border-[#A82414]/60 pt-2.5 text-[10px] font-bold tracking-[0.06em] text-[#A82414] transition-all hover:text-[#681107] disabled:cursor-wait disabled:opacity-40"
-                  >
-                    <Scissors className="h-3 w-3" />
-                    <span>
-                      {status === "printing" ? copy.printing : copy.tearHint}
-                    </span>
-                  </button>
-                </div>
+                )}
 
                 <ZigZagEdge flip />
               </div>
@@ -315,7 +444,7 @@ export function ThermalReceiptPrinter({
             </div>
             <button
               type="button"
-              onClick={startPrint}
+              onClick={handleManualPrint}
               className="cursor-pointer rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 font-mono text-[11px] text-[#FAF8F5] transition-colors hover:border-[#F27A5E] hover:text-[#F27A5E]"
             >
               {copy.reprint}

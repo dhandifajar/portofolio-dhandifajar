@@ -227,12 +227,42 @@ export interface Dictionary {
     printing: string;
     reprint: string;
     idlePrompt: string;
+    msgDispatched: string;
+    msgFrom: string;
+    msgCompany: string;
+    msgReplyTo: string;
+    msgTopic: string;
+    msgNote: string;
+    msgDelivered: string;
+    msgTearHint: string;
+    viewCandidateCard: string;
   };
   cta: {
     tag: string;
     titleSans: string;
     titleSerif: string;
     subtitle: string;
+    formTag: string;
+    topicLabel: string;
+    topics: {
+      id: "fulltime" | "project" | "consulting" | "general";
+      label: string;
+    }[];
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    companyLabel: string;
+    companyPlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitLabel: string;
+    submittingLabel: string;
+    successTitle: string;
+    successSub: string;
+    sendAnother: string;
+    genericError: string;
+    emailNote: string;
   };
   bannerCta: {
     eyebrow: string;
@@ -644,13 +674,45 @@ export const dictionary: Record<Locale, Dictionary> = {
       printing: "PRINTING...",
       reprint: "PRINT ANOTHER",
       idlePrompt: "PRESS PRINT TO DISPENSE",
+      msgDispatched: "MESSAGE DISPATCHED",
+      msgFrom: "FROM",
+      msgCompany: "COMPANY",
+      msgReplyTo: "REPLY TO",
+      msgTopic: "TOPIC",
+      msgNote: "NOTE",
+      msgDelivered: "DELIVERED ✓",
+      msgTearHint: "TEAR & COPY MY EMAIL",
+      viewCandidateCard: "PRINT SUMMARY CARD",
     },
     cta: {
-      tag: "[ LET'S TALK ]",
-      titleSans: "Let's build something",
-      titleSerif: "reliable.",
+      tag: "[ 07 / DIRECT CONTACT ]",
+      titleSans: "Send a message",
+      titleSerif: "directly.",
       subtitle:
-        "Open to Fullstack Software Engineer roles, technical discussions, and high-impact collaborations. Reach out directly — no forms required.",
+        "Hiring for a Fullstack SWE role or planning a build? Drop a note below — your confirmation receipt prints live on the right.",
+      formTag: "[ QUICK DISPATCH · NO LOGIN ]",
+      topicLabel: "TOPIC",
+      topics: [
+        { id: "fulltime", label: "Full-Time Role" },
+        { id: "project", label: "Project / MVP" },
+        { id: "consulting", label: "Technical Chat" },
+        { id: "general", label: "Other" },
+      ],
+      nameLabel: "Name",
+      namePlaceholder: "Rina Pratama",
+      emailLabel: "Work Email",
+      emailPlaceholder: "rina@company.com",
+      companyLabel: "Company / Role (optional)",
+      companyPlaceholder: "Tech Recruiter · Company Name",
+      messageLabel: "Message",
+      messagePlaceholder: "Share a brief intro, role details, or timeline...",
+      submitLabel: "Send & Print Receipt",
+      submittingLabel: "Dispatching...",
+      successTitle: "Message delivered",
+      successSub: "Saved directly to Dhandi's inbox · confirmation printed →",
+      sendAnother: "Send another message",
+      genericError: "Could not send right now. Please try again or copy my email.",
+      emailNote: "or reach out via",
     },
     bannerCta: {
       eyebrow: "[ 06 / LET'S TALK ]",
@@ -1151,13 +1213,45 @@ export const dictionary: Record<Locale, Dictionary> = {
       printing: "MENCETAK...",
       reprint: "CETAK ULANG",
       idlePrompt: "TEKAN CETAK UNTUK KELUARKAN STRUK",
+      msgDispatched: "PESAN TERKIRIM",
+      msgFrom: "DARI",
+      msgCompany: "PERUSAHAAN",
+      msgReplyTo: "BALAS KE",
+      msgTopic: "TOPIK",
+      msgNote: "PESAN",
+      msgDelivered: "TERKIRIM ✓",
+      msgTearHint: "ROBEK & SALIN EMAIL SAYA",
+      viewCandidateCard: "CETAK RINGKASAN CV",
     },
     cta: {
-      tag: "[ MARI BERDISKUSI ]",
-      titleSans: "Bangun sistem yang",
-      titleSerif: "andal.",
+      tag: "[ 07 / KONTAK LANGSUNG ]",
+      titleSans: "Kirim pesan",
+      titleSerif: "langsung.",
       subtitle:
-        "Terbuka untuk posisi Fullstack Software Engineer, diskusi teknis, dan kolaborasi berdampak tinggi. Hubungi langsung tanpa formulir panjang.",
+        "Membuka posisi Fullstack SWE atau ingin diskusi proyek? Tulis pesan singkat di bawah — struk konfirmasi langsung tercetak di kanan.",
+      formTag: "[ KIRIM CEPAT · TANPA LOGIN ]",
+      topicLabel: "TOPIK",
+      topics: [
+        { id: "fulltime", label: "Posisi Full-Time" },
+        { id: "project", label: "Proyek / MVP" },
+        { id: "consulting", label: "Diskusi Teknis" },
+        { id: "general", label: "Lainnya" },
+      ],
+      nameLabel: "Nama",
+      namePlaceholder: "Rina Pratama",
+      emailLabel: "Email Kantor",
+      emailPlaceholder: "rina@perusahaan.com",
+      companyLabel: "Perusahaan / Peran (opsional)",
+      companyPlaceholder: "Tech Recruiter · Nama Perusahaan",
+      messageLabel: "Pesan",
+      messagePlaceholder: "Ceritakan singkat tentang posisi, proyek, atau jadwal ngobrol...",
+      submitLabel: "Kirim & Cetak Struk",
+      submittingLabel: "Mengirim...",
+      successTitle: "Pesan terkirim",
+      successSub: "Tersimpan langsung ke inbox Dhandi · struk tercetak →",
+      sendAnother: "Kirim pesan lain",
+      genericError: "Belum bisa mengirim saat ini. Coba lagi atau salin email langsung.",
+      emailNote: "atau hubungi lewat",
     },
     bannerCta: {
       eyebrow: "[ 06 / MARI BERDISKUSI ]",
