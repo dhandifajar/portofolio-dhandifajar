@@ -3,7 +3,7 @@ import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import type { Locale } from "@/types/i18n";
 import type { ProjectRow } from "@/types/database";
 import type { Dictionary } from "@/data/i18n";
-import { SelectedWorksStack } from "./SelectedWorksStack";
+import { SelectedWorksFlowingMenu } from "./SelectedWorksFlowingMenu";
 
 interface SelectedWorksSectionProps {
   locale: Locale;
@@ -51,7 +51,7 @@ export function SelectedWorksSection({
             {copy.emptyState}
           </div>
         ) : (
-          <SelectedWorksStack
+          <SelectedWorksFlowingMenu
             locale={locale}
             copy={copy}
             projects={projects}
