@@ -414,12 +414,18 @@ function FlowingMenu({
           if (Math.abs(goal - state.spin) < 0.002) state.spin = goal;
           if (!state.covered && state.spin === 0) return;
           busy = true;
+          if (state.part <= 0) {
+            const w = rows.current[index]?.track?.firstElementChild?.getBoundingClientRect().width ?? 0;
+            if (w > 0) state.part = w;
+          }
           if (state.part <= 0 || reduced) return;
           const flow =
             s.direction === 'alternate' ? (index % 2 ? 1 : -1) : s.direction === 'right' ? 1 : -1;
           state.x += (flow * s.speed + push) * state.spin * elapsed;
           state.x = (((state.x % state.part) + state.part) % state.part) - state.part;
         });
+
+        if (b.shown && b.index >= 0 && !reduced) busy = true;
 
         paint();
         if (busy) loop.raf = window.requestAnimationFrame(frame);
@@ -467,6 +473,7 @@ function FlowingMenu({
       b.toBottom = bottom;
       const changed = b.index !== index;
       b.index = index;
+      marqueeAt(index).covered = true;
       markRows();
       if (changed) settingsRef.current.onActiveChange?.(index);
       startLoop();
@@ -514,7 +521,7 @@ function FlowingMenu({
           state.part = width;
           state.x = (((state.x % width) + width) % width) - width;
         }
-        return width > 0 ? Math.max(2, Math.ceil(total / width) + 1) : 3;
+        return width > 0 ? Math.max(4, Math.ceil(total / width) + 2) : 4;
       });
       const loop = engine.current;
       if (loop.measureRaf) window.cancelAnimationFrame(loop.measureRaf);
@@ -543,14 +550,25 @@ function FlowingMenu({
   useIsoLayoutEffect(() => {
     measureRef.current();
     const root = rootRef.current;
-    if (!root || typeof ResizeObserver === 'undefined') return undefined;
+    let active = true;
+    document.fonts?.ready.then(() => {
+      if (active) measureRef.current();
+    });
+    if (!root || typeof ResizeObserver === 'undefined') {
+      return () => {
+        active = false;
+      };
+    }
     const observer = new ResizeObserver(() => measureRef.current());
     observer.observe(root);
     rows.current.forEach((row) => {
       const part = row?.track?.firstElementChild;
       if (part) observer.observe(part);
     });
-    return () => observer.disconnect();
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
   }, [items, bandInset]);
 
   useIsoLayoutEffect(() => {
@@ -668,6 +686,9 @@ function FlowingMenu({
   const onPointerMove = (event: ReactPointerEvent<HTMLUListElement>) => {
     if (event.pointerType === 'touch') return;
     stopIntro();
+    if (!metrics.current.length || !metrics.current[0]?.height) {
+      measureRef.current();
+    }
     const c = cursor.current;
     const now = event.timeStamp;
     const gap = (now - c.t) / 1000;
@@ -761,6 +782,16 @@ function FlowingMenu({
                 rows.current[index] = { ...rows.current[index], item: node };
               }}
               className={ITEM}
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'touch') return;
+                stopIntro();
+                if (!metrics.current.length || !metrics.current[0]?.height) {
+                  measureRef.current();
+                }
+                if (index !== band.current.index) {
+                  goToRef.current(index, halfOf(event.clientY, index));
+                }
+              }}
             >
               {dividers && index > 0 && (
                 <span className={DIVIDER} data-intro-rule="" aria-hidden="true" />
@@ -809,15 +840,21 @@ function FlowingMenu({
                     rows.current[index] = { ...rows.current[index], track: node };
                   }}
                 >
-                  {Array.from({ length: copies[index] ?? 3 }, (_, copy) => (
+                  {Array.from({ length: copies[index] ?? 4 }, (_, copy) => (
                     <div className={PART} key={copy}>
-                      <span className={PART_TEXT}>{item.marquee ?? item.text}</span>
                       {item.image && (
-                        <span
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={item.image}
+                          alt=""
+                          aria-hidden="true"
+                          loading="eager"
+                          decoding="async"
+                          draggable={false}
                           className={IMAGE}
-                          style={{ backgroundImage: `url(${item.image})` }}
                         />
                       )}
+                      <span className={PART_TEXT}>{item.marquee ?? item.text}</span>
                     </div>
                   ))}
                 </div>
@@ -850,15 +887,21 @@ function FlowingMenu({
                   }}
                 >
                   {item &&
-                    Array.from({ length: copies[slots[slot]] ?? 3 }, (_, copy) => (
+                    Array.from({ length: copies[slots[slot]] ?? 4 }, (_, copy) => (
                       <div className={PART} key={copy}>
-                        <span className={PART_TEXT}>{item.marquee ?? item.text}</span>
                         {item.image && (
-                          <span
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={item.image}
+                            alt=""
+                            aria-hidden="true"
+                            loading="eager"
+                            decoding="async"
+                            draggable={false}
                             className={IMAGE}
-                            style={{ backgroundImage: `url(${item.image})` }}
                           />
                         )}
+                        <span className={PART_TEXT}>{item.marquee ?? item.text}</span>
                       </div>
                     ))}
                 </div>

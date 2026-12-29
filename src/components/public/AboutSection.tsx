@@ -3,7 +3,7 @@ import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import type { Locale } from "@/types/i18n";
 import { pickLocalized } from "@/types/i18n";
 import type { Dictionary } from "@/data/i18n";
-import { defaultSiteSettings, profileData, type SocialAccountItem } from "@/data/profile";
+import { profileData, type SocialAccountItem } from "@/data/profile";
 import { AboutMarkerStatement } from "./AboutMarkerStatement";
 import { LanyardShowcase } from "./LanyardShowcase";
 
@@ -100,14 +100,13 @@ export function AboutSection({
   linkedinUrl,
 }: AboutSectionProps) {
   const socialLinks: ResolvedSocialLink[] = [];
-  const resolvedGithubUrl = githubUrl || defaultSiteSettings.github_url;
 
-  if (resolvedGithubUrl) {
+  if (githubUrl) {
     socialLinks.push({
       platform: "github",
       label: "GitHub",
-      handle: parseGithubHandle(resolvedGithubUrl),
-      href: resolvedGithubUrl,
+      handle: parseGithubHandle(githubUrl),
+      href: githubUrl,
       external: true,
     });
   }

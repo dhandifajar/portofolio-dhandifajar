@@ -352,6 +352,10 @@ function createBoard(root: HTMLElement, ids: string[]): Board {
 
   const frame = (now: number) => {
     raf = 0;
+    if (document.hidden) {
+      last = 0;
+      return;
+    }
     const dt = Math.min((now - (last || now - 16)) / 1000, 1 / 24);
     last = now;
     carry += dt;

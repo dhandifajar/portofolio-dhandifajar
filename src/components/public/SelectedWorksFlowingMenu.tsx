@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import FlowingMenu, { type FlowingMenuItem } from "@/components/reactbits/FlowingMenu";
 import { pickLocalized, type Locale } from "@/types/i18n";
@@ -19,6 +19,19 @@ const FALLBACK_COVERS = [
   "/images/scroll-mask-editorial.jpg",
 ];
 
+function shortenMarqueeLabel(title: string): string {
+  const words = title
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[&—–:|/]+/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 0);
+  if (words.length <= 2) return words.join(" ").slice(0, 18);
+  const first = words[0];
+  const last = words[words.length - 1];
+  const compact = `${first} ${last}`;
+  return compact.length <= 18 ? compact : words.slice(0, 2).join(" ").slice(0, 18);
+}
+
 export function SelectedWorksFlowingMenu({
   locale,
   copy,
@@ -27,18 +40,21 @@ export function SelectedWorksFlowingMenu({
   const [hoveredIdx, setHoveredIdx] = useState(-1);
   const prefix = locale === "id" ? "/id" : "";
 
-  const items: FlowingMenuItem[] = projects.map((project, idx) => {
-    const title = pickLocalized(locale, project.title_en, project.title_id);
-    const techSummary = project.tech_stack.slice(0, 3).join(" · ");
-
-    return {
-      text: title,
-      link: `${prefix}/projects/${project.slug}`,
-      image: project.cover_url || FALLBACK_COVERS[idx % FALLBACK_COVERS.length],
-      meta: `${project.year} · ${project.category.toUpperCase()}`,
-      marquee: techSummary ? `${title}  ·  ${techSummary}` : title,
-    };
-  });
+  // Memoize items so hover index updates never re-trigger FlowingMenu ResizeObserver
+  const items = useMemo<FlowingMenuItem[]>(
+    () =>
+      projects.map((project, idx) => {
+        const title = pickLocalized(locale, project.title_en, project.title_id);
+        return {
+          text: title,
+          link: `${prefix}/projects/${project.slug}`,
+          image: project.cover_url || FALLBACK_COVERS[idx % FALLBACK_COVERS.length],
+          meta: `${project.year} · ${project.category.toUpperCase()}`,
+          marquee: shortenMarqueeLabel(title),
+        };
+      }),
+    [projects, locale, prefix]
+  );
 
   const activeProject =
     projects[hoveredIdx >= 0 && hoveredIdx < projects.length ? hoveredIdx : 0];
@@ -47,11 +63,11 @@ export function SelectedWorksFlowingMenu({
     : "";
 
   return (
-    <div className="overflow-hidden rounded-[24px] border border-[#D8CFC2] bg-[#FAF8F5] shadow-[0_18px_40px_-24px_rgba(22,20,19,0.16)]">
-      {/* Subtle Editorial Table Header */}
+    <div className="overflow-hidden rounded-[24px] border border-[#292524] bg-[#161413] text-[#FAF8F5] shadow-[0_24px_56px_-26px_rgba(22,20,19,0.52)]">
+      {/* Subtle Dark Editorial Table Header */}
       <div
         aria-hidden="true"
-        className="flex items-center justify-between gap-4 border-b border-[#E6E0D8] bg-[#F3EFEA]/70 px-5 py-2.5 font-mono text-[10px] font-medium tracking-[0.08em] text-[var(--ink-muted)] sm:px-9"
+        className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#1C1917] px-5 py-2.5 font-mono text-[10px] font-medium tracking-[0.08em] text-[#A8A29E] sm:px-9"
       >
         <div className="flex items-center gap-6">
           <span>{locale === "id" ? "NO." : "INDEX"}</span>
@@ -62,10 +78,10 @@ export function SelectedWorksFlowingMenu({
         </span>
       </div>
 
-      {/* Editorial FlowingMenu Showcase */}
+      {/* Editorial FlowingMenu Showcase (Warm Cream Liquid Hover Band) */}
       <div
-        className="min-h-[240px] w-full"
-        style={{ height: `${Math.max(2, projects.length) * 116}px` }}
+        className="min-h-[264px] w-full"
+        style={{ height: `${Math.max(2, projects.length) * 132}px` }}
       >
         <FlowingMenu
           items={items}
@@ -75,20 +91,20 @@ export function SelectedWorksFlowingMenu({
           dividers={true}
           dimInactive={true}
           imageShape="rounded"
-          carryContent={true}
-          bandInset={6}
-          bandRadius={14}
-          direction="alternate"
-          speed={55}
-          duration={0.55}
+          carryContent={false}
+          bandInset={0}
+          bandRadius={0}
+          direction="left"
+          speed={75}
+          duration={0.5}
           stretch={0.55}
           magnet={0.22}
-          followCursor={0.35}
-          bgColor="#FAF8F5"
-          textColor="#161413"
-          marqueeBgColor="#161413"
-          marqueeTextColor="#FAF8F5"
-          borderColor="rgba(22, 20, 19, 0.12)"
+          followCursor={0.45}
+          bgColor="#161413"
+          textColor="#FAF8F5"
+          marqueeBgColor="#F5EFE6"
+          marqueeTextColor="#161413"
+          borderColor="rgba(255, 255, 255, 0.1)"
           intro={true}
           ariaLabel={`${copy.titleSans} ${copy.titleSerif}`}
           onActiveChange={setHoveredIdx}
@@ -97,9 +113,9 @@ export function SelectedWorksFlowingMenu({
 
       {/* Live 1-Line Editorial Preview Footer for HR Scannability */}
       {activeProject && (
-        <div className="flex flex-col justify-between gap-3 border-t border-[#E6E0D8] bg-[#F3EFEA]/70 px-5 py-3.5 sm:flex-row sm:items-center sm:px-9">
+        <div className="flex flex-col justify-between gap-3 border-t border-white/10 bg-[#1C1917] px-5 py-3.5 sm:flex-row sm:items-center sm:px-9">
           <div className="flex min-w-0 flex-col gap-1.5">
-            <p className="line-clamp-1 text-[13px] leading-snug text-[var(--ink-secondary)]">
+            <p className="line-clamp-1 text-[13px] leading-snug text-[#D6D3D1]">
               {activeSummary}
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -107,7 +123,7 @@ export function SelectedWorksFlowingMenu({
                 ? activeProject.impact_metrics.slice(0, 2).map((metric, mIdx) => (
                     <span
                       key={mIdx}
-                      className="rounded-md bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-crimson)]"
+                      className="rounded-md border border-[#F5CC65]/25 bg-[#F5CC65]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#F5CC65]"
                     >
                       {metric.value} &middot;{" "}
                       {pickLocalized(locale, metric.label_en, metric.label_id)}
@@ -116,7 +132,7 @@ export function SelectedWorksFlowingMenu({
                 : activeProject.tech_stack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#E6E0D8] bg-[#FAF8F5] px-2 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]"
+                      className="rounded-md border border-white/12 bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] text-[#D6D3D1]"
                     >
                       {tech}
                     </span>
@@ -126,7 +142,7 @@ export function SelectedWorksFlowingMenu({
 
           <Link
             href={`${prefix}/projects/${activeProject.slug}`}
-            className="shrink-0 text-sm font-semibold text-[var(--accent-crimson)] transition-opacity hover:opacity-80"
+            className="shrink-0 text-sm font-semibold text-[#F5CC65] transition-colors hover:text-[#F27A5E]"
           >
             {copy.readCaseStudy}
           </Link>

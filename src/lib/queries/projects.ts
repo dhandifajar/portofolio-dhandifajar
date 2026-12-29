@@ -168,7 +168,12 @@ export const getSiteSettings = unstable_cache(
       return defaultSiteSettings;
     }
 
-    return data;
+    const row = data as SiteSettingsRow;
+    return {
+      ...row,
+      email: row.email || defaultSiteSettings.email,
+      github_url: row.github_url || defaultSiteSettings.github_url,
+    };
   },
   ["site-settings"],
   { tags: [CACHE_TAGS.siteSettings], revalidate: 3600 }
