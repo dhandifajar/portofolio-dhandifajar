@@ -225,6 +225,20 @@ export interface Dictionary {
     titleSans: string;
     titleSerif: string;
     subtitle: string;
+    consoleTag: string;
+    timelineLabel: string;
+    timelines: {
+      id: "asap" | "quarter" | "exploring";
+      label: string;
+      note: string;
+    }[];
+    statusOpen: string;
+    statusBusy: string;
+    locationPill: string;
+    previewLabel: string;
+    toLabel: string;
+    subjectLabel: string;
+    timingPrefix: string;
     deliverablesLabel: string;
     stackLabel: string;
     bestForLabel: string;
@@ -597,11 +611,25 @@ export const dictionary: Record<Locale, Dictionary> = {
         "Open to Fullstack Software Engineer roles, technical discussions, and high-impact collaborations. Reach out directly — no forms required.",
     },
     bannerCta: {
-      eyebrow: "[ HOW I CAN HELP ]",
-      titleSans: "Want to hear how",
-      titleSerif: "I can help?",
+      eyebrow: "[ 06 / LET'S TALK ]",
+      titleSans: "How we can",
+      titleSerif: "work together",
       subtitle:
-        "Pick a role or problem below to see concrete deliverables, relevant stack, and open a pre-filled message in one click.",
+        "Pick a track and timing on the console — your tailored scope and email brief update live.",
+      consoleTag: "[ 01 · SELECT TRACK ]",
+      timelineLabel: "[ 02 · TARGET TIMING ]",
+      timelines: [
+        { id: "asap", label: "ASAP", note: "Immediate start / intro this week" },
+        { id: "quarter", label: "This Quarter", note: "Planning within 1–3 months" },
+        { id: "exploring", label: "Exploring", note: "Early technical chat" },
+      ],
+      statusOpen: "OPEN TO WORK",
+      statusBusy: "LIMITED SLOTS",
+      locationPill: "INDONESIA · WIB",
+      previewLabel: "LIVE BRIEF PREVIEW",
+      toLabel: "TO",
+      subjectLabel: "SUBJ",
+      timingPrefix: "Target timing:",
       deliverablesLabel: "KEY DELIVERABLES",
       stackLabel: "CORE STACK",
       bestForLabel: "BEST FOR",
@@ -1062,11 +1090,25 @@ export const dictionary: Record<Locale, Dictionary> = {
         "Terbuka untuk posisi Fullstack Software Engineer, diskusi teknis, dan kolaborasi berdampak tinggi. Hubungi langsung tanpa formulir panjang.",
     },
     bannerCta: {
-      eyebrow: "[ BAGAIMANA SAYA MEMBANTU ]",
-      titleSans: "Ingin tahu bagaimana",
-      titleSerif: "saya bisa membantu?",
+      eyebrow: "[ 06 / MARI BERDISKUSI ]",
+      titleSans: "Cara kita bisa",
+      titleSerif: "berkolaborasi",
       subtitle:
-        "Pilih peran atau kebutuhan di bawah untuk melihat hasil kerja nyata, stack yang relevan, dan buka draf email siap kirim dalam satu klik.",
+        "Pilih jalur dan target waktu di konsol — cakupan kerja dan draf pesan langsung menyesuaikan.",
+      consoleTag: "[ 01 · PILIH JALUR ]",
+      timelineLabel: "[ 02 · TARGET WAKTU ]",
+      timelines: [
+        { id: "asap", label: "Segera", note: "Mulai cepat / ngobrol minggu ini" },
+        { id: "quarter", label: "Kuartal Ini", note: "Rencana dalam 1–3 bulan" },
+        { id: "exploring", label: "Eksplorasi", note: "Diskusi teknis awal" },
+      ],
+      statusOpen: "OPEN TO WORK",
+      statusBusy: "SLOT TERBATAS",
+      locationPill: "INDONESIA · WIB",
+      previewLabel: "PRATINJAU PESAN LANGSUNG",
+      toLabel: "KE",
+      subjectLabel: "SUBJEK",
+      timingPrefix: "Target waktu:",
       deliverablesLabel: "CAKUPAN KONTRIBUSI",
       stackLabel: "CORE STACK",
       bestForLabel: "COCOK UNTUK",

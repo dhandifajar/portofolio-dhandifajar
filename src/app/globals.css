@@ -118,19 +118,6 @@ body {
   animation: helloProgressFill 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes ctaFloatReverse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-4deg);
-  }
-  50% {
-    transform: translate3d(0, 6px, 0) rotate(-6deg);
-  }
-}
-
-.cta-float-pager {
-  animation: ctaFloatReverse 7.2s ease-in-out infinite;
-}
-
 .footer-checker-row-1 {
   height: 12px;
   width: 100%;

@@ -120,6 +120,7 @@ export async function HomeView({ locale }: HomeViewProps) {
           copy={copy.bannerCta}
           email={settings.email}
           cvUrl={cvUrl}
+          isOpenToWork={settings.is_open_to_work}
         />
         <SectionDivider
           label={copy.dividers.contact}
